@@ -138,3 +138,11 @@ p a:not(.btn),li a:not(.btn),dd a{text-decoration:underline;text-underline-offse
 .cells a,.list h2 a,.crumb a,.nav a{text-decoration:none}
 .cells a:hover,.list h2 a:hover{text-decoration:underline}
 .actions>a:not(.btn){display:inline-flex;align-items:center;min-height:44px}
+
+.field{flex:1 1 16rem;min-height:var(--control-height-lg);padding:0 var(--space-4);background:var(--bg-sunken);color:var(--text-heading);border:1px solid;border-color:var(--bg-sunken) var(--sb-line-strong) var(--sb-line-strong) var(--bg-sunken);border-radius:0;font:var(--text-md) var(--font-mono)}
+.field::placeholder{color:var(--text-muted)}
+.field:focus-visible{border-color:var(--sb-accent)}
+#q-results li small{font:var(--text-xs) var(--font-mono);color:var(--text-muted);letter-spacing:var(--tracking-label);text-transform:uppercase}
+[hidden]{display:none!important}
+.stack{display:flex;flex-direction:column;gap:var(--space-4)}
+.field::-webkit-search-cancel-button{display:none}

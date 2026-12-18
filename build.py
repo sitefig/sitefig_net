@@ -276,6 +276,42 @@ def clean(text):
     return " ".join(s for s in re.split(r"(?<=[.!?])\s+", str(text or "").strip()) if not PLACEHOLDER.search(s))
 
 
+KEYS = {}
+FINDER = ('<div id="finder" hidden>' + win("find.exe", '<div class="pad"><label for="q" class="lbl">Find a check</label>'
+          '<div class="actions"><input id="q" class="field" type="search" autocomplete="off" spellcheck="false" aria-describedby="q-hint q-status" placeholder="cookie, title, broken, contrast">'
+          '<button type="button" id="q-clear" class="btn" data-variant="secondary" hidden>Clear</button></div>'
+          '<p id="q-hint" class="mono muted">Type a few letters. Typos are fine.</p><p id="q-status" class="mono" role="status"></p>'
+          '<ul id="q-results" class="cells" style="margin:0" hidden></ul></div>') + "</div>")
+FINDER_JS = r"""<script>
+(function(){
+var box=document.getElementById('finder');if(!box)return;box.hidden=false;
+var q=document.getElementById('q'),clear=document.getElementById('q-clear'),out=document.getElementById('q-results'),st=document.getElementById('q-status'),all=document.getElementById('by-module');
+var norm=function(x){return x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()};
+var items=[].map.call(all.querySelectorAll('li[data-s]'),function(li){var t=norm(li.getAttribute('data-s'));return{li:li,text:t,words:t.split(/[^a-z0-9]+/).filter(Boolean),name:norm(li.textContent),nameWords:norm(li.textContent).split(/[^a-z0-9]+/).filter(Boolean),mod:li.getAttribute('data-m')}});
+function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++)d[i]=[i];for(j=0;j<=n;j++)d[0][j]=j;for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function seq(t,x){var i=0;for(var k=0;k<x.length&&i<t.length;k++)if(x[k]===t[i])i++;return i===t.length}
+function near(t,w){var tol=t.length>=9?2:t.length>=4?1:0;return Math.abs(w.length-t.length)<=tol&&lev(t,w)<=tol||t.length>=5&&lev(t,w.slice(0,t.length))<=1}
+function score(it,toks){var total=0;for(var i=0;i<toks.length;i++){var t=toks[i],s=0,w;
+if(it.text.indexOf(t)>-1){s=3;for(w=0;w<it.words.length;w++)if(it.words[w].indexOf(t)===0){s=4;break}if(it.name.indexOf(t)>-1)s+=3}
+else if(t.length>=4){for(w=0;w<it.nameWords.length;w++)if(near(t,it.nameWords[w])){s=4;break}
+if(!s)for(w=0;w<it.words.length;w++)if(near(t,it.words[w])){s=2;break}
+if(!s&&seq(t,it.name))s=1}
+if(!s)return 0;total+=s}return total}
+function run(){var v=norm(q.value).trim(),toks=v.split(/\s+/).filter(Boolean);clear.hidden=!v;
+if(!toks.length){out.hidden=true;out.textContent='';all.hidden=false;st.textContent='';return}
+var hits=[];items.forEach(function(it){var s=score(it,toks);if(s)hits.push([s,it])});
+hits.sort(function(a,b){return b[0]-a[0]||(a[1].name<b[1].name?-1:1)});
+out.textContent='';hits.slice(0,40).forEach(function(h){var li=document.createElement('li'),a=h[1].li.querySelector('a').cloneNode(true),sm=document.createElement('small');sm.textContent=h[1].mod;li.appendChild(a);li.appendChild(sm);out.appendChild(li)});
+out.hidden=!hits.length;all.hidden=true;
+st.textContent=hits.length?hits.length+(hits.length===1?' check found':' checks found')+(hits.length>40?', showing the best 40':''):'No check matches "'+q.value.trim()+'". Try fewer or shorter words.'}
+q.addEventListener('input',run);
+q.addEventListener('keydown',function(e){if(e.key==='Escape'){q.value='';run()}});
+clear.addEventListener('click',function(){q.value='';run();q.focus()});
+var m=/[?&]q=([^&]*)/.exec(location.search);if(m){q.value=decodeURIComponent(m[1].replace(/\+/g,' '));run()}
+})();
+</script>"""
+
+
 def check_pages(audits, rules, mapping):
     weeks = release_week(audits)
     live = []
@@ -315,12 +351,17 @@ def check_pages(audits, rules, mapping):
         page(f"/checks/{slug}/", f"{a['name']}: check and fix", (first or f"How to check and fix {a['name'].lower()}.")[:150],
              doc(f"checks/{slug}.md", body) + tail)
         live.append((a["module"], a["name"], f"/checks/{slug}/"))
-    body = ('<section class="hero col"><p class="lbl">Checks · 156 audits</p><h1>What sus.bot checks</h1>'
+        KEYS[f"/checks/{slug}/"] = " ".join([a["name"], MODULES[a["module"]], a["id"].replace(".", " ").replace("_", " "), *labels])
+    body = ('<section class="hero stack"><p class="lbl">Checks · 156 audits</p><h1>What sus.bot checks</h1>'
             '<p class="lead">Each page explains one check, what a failure costs and how to fix it.</p></section>')
+    body += FINDER
+    body += '<div id="by-module" class="col" style="gap:var(--space-8)">'
     for key, label in MODULES.items():
         items = [(h, t) for m, t, h in live if m == key]
         if items:
-            body += win(f"{label} · {len(items)}", '<ul class="cells">' + "".join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in items) + "</ul>")
+            body += win(f"{label} · {len(items)}", '<ul class="cells">' + "".join(
+                f'<li data-s="{e(KEYS[h])}" data-m="{e(label)}"><a href="{h}">{e(t)}</a></li>' for h, t in items) + "</ul>")
+    body += "</div>" + FINDER_JS
     page("/checks/", "All checks", "Every check sus.bot runs, with fix steps.", body)
     return len(live), {h for _, _, h in live}
 
@@ -343,7 +384,7 @@ def blog():
                 f"<article><h1>{e(meta['title'])}</h1>{markdown(md)}</article>"
                 f"<p class=\"actions\">{cta(meta.get('cta', 'free'), lang)} <a href=\"/pricing/\">{CTA[lang][2]}</a></p>")
         page(f"/blog/{meta['slug']}/", meta["title"], meta["description"], doc(f"blog/{meta['slug']}.md", body), lang)
-    body = '<section class="hero col"><p class="lbl">Blog</p><h1>How to launch, watch and document a website.</h1></section><ul class="list">'
+    body = '<section class="hero stack"><p class="lbl">Blog</p><h1>How to launch, watch and document a website.</h1></section><ul class="list">'
     for meta, _ in sorted(posts, key=lambda p: -int(p[0].get("week", 1))):
         lang = f' lang="{meta["lang"]}"' if meta.get("lang", "en") != "en" else ""
         body += (f'<li><article{lang} class="bev"><div class="tb"><span>post.md</span>{SQ}</div><div class="pad"><h2><a href="/blog/{e(meta["slug"])}/">{e(meta["title"])}</a></h2>'
