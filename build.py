@@ -48,6 +48,13 @@ WORDS = {
 NAV = [("/pricing/", "Pricing"), ("/checks/", "Checks"), ("/blog/", "Blog"), ("/connect/", "Connect"), ("https://docs.sitefig.net/", "Docs"), (f"{APP}/login/", "Log in")]
 FOOT = [("/go-live/", "Go-live check"), ("/watch/", "Watch"), ("/evidence/", "Evidence"), ("/portfolio/", "Portfolio"),
         ("/checklist/", "Checklist"), ("/your-data/", "What we keep"), (f"{APP}/privacy/", "Privacy"), (f"{APP}/terms/", "Terms"), ("/contact/", "Contact")]
+# Google Tag Manager, as the owner supplied it (2026-12-18).
+GTM = """<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TBBNJP25"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>"""
 SITEMAP = []
 CSS_NAME = "site.css"
 SQ = '<span aria-hidden="true"><i class="sq"></i><i class="sq"></i></span>'
@@ -81,6 +88,7 @@ def page(path, title, desc, body, lang="en", index=True):
 <title>{e(title)} - sus.bot</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{BASE}{path if not path.endswith('.html') else '/'}">
+{GTM}
 <link rel="icon" href="{rel}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{rel}{CSS_NAME}">
 <link rel="preload" href="{rel}fonts/space-grotesk-600-latin.woff2" as="font" type="font/woff2" crossorigin>
