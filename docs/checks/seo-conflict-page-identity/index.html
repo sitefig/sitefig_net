@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The page names itself differently in each place: check and fix - sus.bot</title>
+<meta name="description" content="Search engines build the headline of your result from the title, the H1, og:title and structured data. When these name different things, they pick one">
+<link rel="canonical" href="https://www.sitefig.net/checks/seo-conflict-page-identity/">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1" class="wrap">
+<p class="muted"><a href="/checks/">All checks</a>, Search</p><h1>The page names itself differently in each place: what we check and how to fix it</h1><h2>What is checked</h2><ul><li>Title and main heading cover different topics</li><li>Social share title taken from another page</li><li>Data name is a leftover template default</li><li>Social share address differs from preferred address</li><li>Social share image missing or from another page</li></ul><h2>Why it matters and what to do</h2><h3>Title, H1, social tags and schema name do not describe the same page</h3><p>Search engines build the headline of your result from the title, the H1, og:title and structured data. When these name different things, they pick one or write their own, and shared links show the wrong text or picture.</p><p>Give every label of the page the same subject. Wording may differ; the thing described may not.</p><p><strong>Set og:url from the canonical URL</strong> in the template that prints the head of the page</p><ol><li>Print both tags from one variable, so they cannot drift apart.</li><li>If og:url is a fixed text in the template, such as the home page address, replace it with the page&#x27;s own canonical URL.</li></ol><pre tabindex="0" role="region" aria-label="Code: Set og:url from the canonical URL, example 1"><code>&lt;link rel=&quot;canonical&quot; href=&quot;https://www.example.com/this-page&quot;&gt;
+&lt;meta property=&quot;og:url&quot; content=&quot;https://www.example.com/this-page&quot;&gt;</code></pre><p><strong>Give the page an og:image</strong></p><ol><li>Fill og:image from the page&#x27;s own main image, with an absolute address.</li><li>Where a page has no image, fall back to one default picture you chose for the site.</li></ol><p><strong>Fill every label from the page&#x27;s own content</strong></p><ol><li>Make the title and the H1 name that subject.</li><li>Set og:title and the name in the structured data from the same field as the title, not from a fixed template text.</li></ol><h2>Check your own site</h2><p>Create a free account and run this check on your own site.</p><p><a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><span class="muted">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a></p>
+</main>
+<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+</body>
+</html>

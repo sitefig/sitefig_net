@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Images: check and fix - sus.bot</title>
+<meta name="description" content="Broken images leave holes in the page. Heavy images slow it down. Images without alt text are invisible to image search and to screen reader users.">
+<link rel="canonical" href="https://www.sitefig.net/checks/seo-images/">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1" class="wrap">
+<p class="muted"><a href="/checks/">All checks</a>, Search</p><h1>Images: what we check and how to fix it</h1><h2>What is checked</h2><ul><li>Images without description text</li><li>Images without set size</li><li>Image files too large</li><li>Images not adapted to screen size</li><li>Images shown squashed or stretched</li><li>Outdated image format</li><li>Image does not load</li><li>Image address redirects elsewhere</li></ul><h2>Why it matters and what to do</h2><h3>An image is broken, heavier than needed or missing attributes</h3><p>Broken images leave holes in the page. Heavy images slow it down. Images without alt text are invisible to image search and to screen reader users.</p><p>Fix the image once at its source; every page that uses it is fixed with it.</p><p><strong>Repair the image address</strong></p><ol><li>If it redirects, write the address it ends at into the src.</li></ol><p><strong>Add an alt attribute</strong></p><ol><li>Write that in a few words in the alt attribute. Do not start with &quot;image of&quot;.</li><li>Decoration: set alt=&quot;&quot; so screen readers skip it.</li></ol><p><strong>Set width and height</strong> in The template or component that prints the img element</p><ol><li>Use the real pixel size of the file. CSS can still scale the image.</li></ol><pre tabindex="0" role="region" aria-label="Code: Set width and height, example 1"><code>&lt;img src=&quot;chair-800.webp&quot; width=&quot;800&quot; height=&quot;600&quot; alt=&quot;Oak dining chair with woven seat&quot;&gt;</code></pre><p><strong>Serve a smaller file</strong> in The template or component that prints the img element</p><ol><li>Export the image no wider than about twice the widest size it is shown at, in WebP or AVIF.</li><li>Export one or two smaller widths and list them in srcset.</li></ol><pre tabindex="0" role="region" aria-label="Code: Serve a smaller file, example 2"><code>&lt;img src=&quot;chair-800.webp&quot;
+     srcset=&quot;chair-400.webp 400w, chair-800.webp 800w, chair-1600.webp 1600w&quot;
+     sizes=&quot;(max-width: 600px) 100vw, 800px&quot;
+     width=&quot;800&quot; height=&quot;600&quot;
+     alt=&quot;Oak dining chair with woven seat&quot;&gt;</code></pre><h2>Standards and law this relates to</h2><ul><li><a href="https://www.w3.org/TR/WCAG22/#non-text-content">WCAG 2.2, Success Criterion 1.1.1 Non-text Content</a>: WCAG 2.2 SC 1.1.1 Non-text Content (Level A)</li></ul><p>An automated check cannot show that a site complies. It shows what to look at.</p><h2>Check your own site</h2><p>Create a free account and run this check on your own site.</p><p><a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><span class="muted">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a></p>
+</main>
+<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+</body>
+</html>

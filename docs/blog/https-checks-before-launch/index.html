@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTTPS checks to run before you switch over - sus.bot</title>
+<meta name="description" content="Redirects, certificates, mixed content and HSTS. What can go wrong with HTTPS on a new site and how to check.">
+<link rel="canonical" href="https://www.sitefig.net/blog/https-checks-before-launch/">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1" class="wrap">
+<article><h1>HTTPS checks to run before you switch over</h1><p>A padlock on the home page is a weak test. A new server can have a certificate that covers www but not the bare domain, images still loaded over HTTP, or an old address that answers without redirecting.</p>
+<h2>Redirect everything to HTTPS</h2>
+<p>Request your domain with http://, with and without www. Each should answer with a 301 to the HTTPS address. Without that, someone who types the address or follows an old link starts on an unencrypted connection, and a person on the same network can read the request and send them elsewhere.</p>
+<pre tabindex="0" role="region" aria-label="Code example 1"><code>curl -sI http://example.com/ | grep -iE &quot;^(HTTP|location)&quot;</code></pre>
+<p>Also search your content for internal links that still begin with http://.</p>
+<h2>Check the certificate on every host</h2>
+<p>For each host name you use, look for these faults:</p>
+<ul><li>the certificate is for a different name,</li><li>an intermediate certificate is missing from the chain,</li><li>it expires soon,</li><li>the server accepts old TLS versions or weak ciphers.</li></ul>
+<p>An incomplete chain is easy to miss, because a page can look fine in your own browser. In nginx, put your certificate and the intermediates in one file, your own first, and point ssl_certificate at it. Accept TLS 1.2 and 1.3.</p>
+<h2>Find mixed content</h2>
+<p>An HTTPS page that loads a script, stylesheet or image over HTTP sends part of itself without encryption. A form that posts to HTTP is worse, and so is a password field on an HTTP page. Change the addresses where they are written. If another server has no HTTPS, copy the file to your own site. The header Content-Security-Policy: upgrade-insecure-requests makes browsers ask for the HTTPS address of each file, which only helps when the file exists there.</p>
+<h2>Add HSTS with care</h2>
+<p>Strict-Transport-Security tells browsers to skip HTTP next time. A common value is a max-age of one year.</p>
+<p>Before you add includeSubDomains, list every subdomain and check that each has a valid certificate. If one does not, anyone who has visited your main site can no longer open that subdomain at all, and cannot click past the error. Include old test hosts in that list.</p>
+<p>Do not add preload at the same time. It is a separate decision, and getting off the preload list takes months.</p>
+<h2>Behind a CDN</h2>
+<p>If a CDN sits in front of your server, two places can set redirects and headers. Check what arrives in the browser, not what your server configuration says. A CDN setting for HSTS can add includeSubDomains without a line of it appearing in your own files. Set each rule in one place and note which one, so the next person knows where to look.</p>
+<h2>Test after DNS has moved</h2>
+<p>Certificates are often issued after the domain points at the new server, so the first minutes matter. Run the checks again once DNS has moved, then once more when the old server is switched off.</p>
+<p>sus.bot checks <a href="/checks/security-https-enforcement/">HTTPS enforcement</a>, <a href="/checks/security-tls/">TLS and certificates</a>, <a href="/checks/security-mixed-content/">mixed content</a> and <a href="/checks/security-conflict-hsts-vs-reality/">where HSTS and reality disagree</a>. Each finding names the host or page and the fix.</p>
+<p>The <a href="/go-live/">go-live check</a> is €49 once, excluding VAT, for 500 pages. You can ask your assistant which hosts fail and why. See <a href="/pricing/">pricing</a> and the <a href="/checklist/">checklist</a>.</p></article><p><span class="muted">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><a href="/pricing/">See all prices</a></p>
+</main>
+<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+</body>
+</html>

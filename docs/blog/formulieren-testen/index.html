@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulieren die verzonden lijken maar nooit aankomen - sus.bot</title>
+<meta name="description" content="Een fout in een formulier kost je aanvragen zonder dat je het merkt. Deze controles doe je voor de livegang.">
+<link rel="canonical" href="https://www.sitefig.net/blog/formulieren-testen/">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Ga naar de inhoud</a>
+<header><div class="wrap"><nav aria-label="Hoofdmenu"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a lang="en" href="/pricing/">Pricing</a></li><li><a lang="en" href="/checks/">Checks</a></li><li><a lang="en" href="/checklist/">Launch checklist</a></li><li><a lang="en" href="/blog/">Blog</a></li><li><a lang="en" href="/connect/">Connect your assistant</a></li><li><a lang="en" href="https://docs.sitefig.net/">Docs</a></li><li><a lang="en" href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1" class="wrap">
+<article><h1>Formulieren die verzonden lijken maar nooit aankomen</h1><p>De bezoeker vult het formulier in, drukt op verzenden en denkt dat het gelukt is. De aanvraag komt nooit aan en jij weet van niets. Dat is een gemiste klant.</p>
+<h2>Oorzaken</h2>
+<ul><li>Een veld zonder name-attribuut. De browser verstuurt de waarde dan niet.</li><li>Een action die een fout geeft, omdat de verwerking niet mee is verhuisd.</li><li>Een action die nog naar de testserver wijst.</li><li>Een mailto:-actie, die alleen werkt als de bezoeker een mailprogramma heeft ingesteld.</li></ul>
+<h2>Testen als een bezoeker</h2>
+<ol><li>Verstuur elk formulier met geldige gegevens en kijk of het aankomt waar iemand het leest. Controleer ook de map ongewenste mail.</li><li>Laat een verplicht veld leeg en lees de foutmelding. Zegt ze welk veld en hoe je het oplost?</li><li>Plak tekst in elk veld. Wie plakken blokkeert, maakt het lastig voor mensen met een wachtwoordmanager of motorische beperking.</li><li>Test op een telefoon.</li></ol>
+<p>Safari op iPhone zoomt in bij velden met tekst kleiner dan 16 pixels. Zet de lettergrootte van invoervelden daarom op minstens 16px. Zet zoomen niet uit, want sommige bezoekers hebben het nodig.</p>
+<h2>Privacy in dezelfde ronde</h2>
+<p>Kijk of het formulier via HTTPS verzendt, of er een link naar de privacyverklaring bij de knop staat, of het vinkje voor marketing leeg staat en of je alleen vraagt wat nodig is.</p>
+<h2>Controle op de hele site</h2>
+<p>sus.bot controleert <a href="/checks/qa-broken-forms/">formulieren die invoer verliezen</a>, <a href="/checks/qa-usability-rules/">geblokkeerd plakken</a> en <a href="/checks/privacy-forms/">privacy bij formulieren</a>. Of de mail in je postvak aankomt, kun je alleen zelf nagaan.</p>
+<p>De <a href="/go-live/">livegangcontrole</a> kost €49 excl. btw voor 500 pagina&#x27;s. Zie de <a href="/checklist/">checklist</a> en de <a href="/pricing/">prijzen</a>.</p></article><p><span class="muted">Betaalde plannen openen binnenkort.</span> <a class="btn" href="https://app.sitefig.net/signup/">Controleer je site gratis</a><a href="/pricing/">Bekijk alle prijzen (Engels)</a></p>
+</main>
+<footer><div class="wrap"><p>Prijzen zijn exclusief btw. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Voettekst"><ul><li><a lang="en" href="/go-live/">Go-live check</a></li><li><a lang="en" href="/watch/">Watch</a></li><li><a lang="en" href="/evidence/">Evidence</a></li><li><a lang="en" href="/portfolio/">Portfolio</a></li><li><a lang="en" href="/your-data/">What we keep</a></li><li><a lang="en" href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a lang="en" href="https://app.sitefig.net/terms/">Terms</a></li><li><a lang="en" href="/contact/">Contact</a></li></ul></nav></div></footer>
+</body>
+</html>

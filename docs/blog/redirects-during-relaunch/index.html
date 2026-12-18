@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redirects to get right during a relaunch - sus.bot</title>
+<meta name="description" content="New addresses need one-step redirects from the old ones. How to map them, avoid chains and keep links working.">
+<link rel="canonical" href="https://www.sitefig.net/blog/redirects-during-relaunch/">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1" class="wrap">
+<article><h1>Redirects to get right during a relaunch</h1><p>A relaunch often changes addresses. The new CMS builds URLs its own way, sections are renamed, old campaign pages are dropped. Everyone who saved an old link, and every site that points to you, still uses the old address.</p>
+<p>Without a redirect they reach an error, and the page loses its place in search.</p>
+<h2>Start from a list of what exists now</h2>
+<p>Before the new site goes live, collect every address the old one has. Use your sitemap, your CMS export, your analytics pages report and, if you have it, the list of pages that get clicks from search. Keep the file. After launch the old site is gone and you cannot rebuild the list from memory.</p>
+<p>For each address decide one of three things.</p>
+<ul><li>It moves. Note the new address.</li><li>It merges into another page. Note that page.</li><li>It is removed on purpose with no replacement. Answer with status 410.</li></ul>
+<h2>One step, status 301</h2>
+<p>Redirect each old address straight to its final destination with a 301 from the server. Every extra redirect adds a round trip before the page loads, and crawlers follow only a limited number of them.</p>
+<p>Chains appear when this year&#x27;s rules are stacked on top of the rules from the last redesign. Open the old rules, and rewrite any target that now redirects again. Avoid redirects done with a meta refresh or JavaScript.</p>
+<p>A basic rule in nginx looks like this:</p>
+<pre tabindex="0" role="region" aria-label="Code example 1"><code>location = /old-path {
+    return 301 https://www.example.com/new-path;
+}</code></pre>
+<h2>Do not send everything to the home page</h2>
+<p>A catch-all that sends every unknown address to the home page looks tidy and helps nobody. The visitor does not find what the link promised, and search engines treat a redirect to an unrelated page as a missing page. Send people to the page that answers the same need, or say the page is gone.</p>
+<h2>Fix your own links</h2>
+<p>Redirects are for outside visitors. Your menu, footer and body text should point at the final addresses. When many pages link to an old URL, it usually sits in a template, so one change fixes them all. Pick one form for the final slash and use it everywhere.</p>
+<h2>The four versions of your domain</h2>
+<p>Test http and https, with and without www. All of them should lead to your one chosen address in a single 301, keeping the path. If both a CDN and your server redirect, set the rule in one place only, because two places cause chains.</p>
+<h2>After launch</h2>
+<p>Request every address on your old list and record the final status. Then look at the sites that link to you: a popular page with inbound links and no redirect is the one to fix first.</p>
+<p>sus.bot reports <a href="/checks/seo-status-and-redirects/">status codes and redirects</a>, including chains, loops and internal links that still hit a redirect, and checks <a href="/checks/seo-host-canonicalisation/">which host variant wins</a>. The finding names the address, what it answered and where the chain ends.</p>
+<p>The <a href="/go-live/">go-live check</a> is €49 once, excluding VAT, for 500 pages checked now. Ask your assistant which internal links go through a redirect, and work from the answer. To follow what changes in the weeks after, look at <a href="/watch/">Watch</a>. The <a href="/checklist/">checklist</a> has the rest of release day.</p></article><p><span class="muted">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><a href="/pricing/">See all prices</a></p>
+</main>
+<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+</body>
+</html>

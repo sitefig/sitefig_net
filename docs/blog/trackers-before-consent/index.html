@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which third parties load before your visitor has chosen - sus.bot</title>
+<meta name="description" content="A cookie banner does not stop a tag by itself. How to find requests and device reads that happen before consent.">
+<link rel="canonical" href="https://www.sitefig.net/blog/trackers-before-consent/">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1" class="wrap">
+<article><h1>Which third parties load before your visitor has chosen</h1><p>A consent banner on screen says nothing about what the browser is doing behind it. Tags added to a template, fonts from another host, an embedded video or a chat widget can all send requests before the visitor has touched a button.</p>
+<p>The effect is direct: data leaves the browser before the visitor agreed.</p>
+<h2>What counts as activity before consent</h2>
+<p>Cookies are the familiar part. They are not the whole of it.</p>
+<ul><li>Requests to third-party hosts, including pixels and beacons.</li><li>Values written to local storage or IndexedDB.</li><li>Scripts that read device characteristics, such as fingerprinting calls or high-entropy client hints.</li><li>Embedded media and fonts served by another company.</li></ul>
+<p>A banner that only blocks cookies does not stop the last three.</p>
+<h2>The rules this relates to</h2>
+<p>Article 5(3) of the ePrivacy Directive says that storing information on a user&#x27;s device, or reading information already stored there, is allowed only with consent after clear information. It makes an exception for what is needed to transmit a communication or is strictly necessary for a service the user asked for.</p>
+<p>National law carries this out. In the Netherlands it is article 11.7a of the Telecommunications Act, which also has an exception for low-impact analytics. In Belgium it is article 10/2 of the Act of 30 July 2018. Where processing rests on consent, article 7 of the GDPR asks the controller to be able to demonstrate it.</p>
+<p>Whether a particular tag falls under an exception is a legal judgement. A crawler shows you what happened. It does not decide that question for you.</p>
+<h2>How to check by hand</h2>
+<ol><li>Open a private window with the developer tools already open on the network tab.</li><li>Load the page and do not touch the banner.</li><li>Sort requests by domain and write down every host that is not yours.</li><li>Open the storage panel and list cookies and local storage entries.</li><li>Repeat on a few page types. Product pages, checkout and campaign landing pages often load tags the home page does not.</li></ol>
+<p>Then reject all, reload and compare. A tag that fires after rejection is a different fault from one that fires before the choice, and both need their own fix.</p>
+<h2>How to fix it</h2>
+<p>For each host, pick one of three options: remove it, host the file yourself, or load it only after consent. Fonts can usually be served from your own domain. Videos and maps can show a placeholder and load after a click. Name the parties you keep in your privacy policy.</p>
+<p>Waiting for consent has to be set where the tag is loaded, in the tag manager or in the template. Changing the banner text does nothing for the request.</p>
+<h2>What the evidence file holds</h2>
+<p>sus.bot records <a href="/checks/privacy-trackers/">third parties and trackers</a>, <a href="/checks/privacy-conflict-banner-vs-behaviour/">what happens against the banner&#x27;s choice</a> and <a href="/checks/privacy-device-access/">device access</a>. For each host it can say when it was contacted and through which script it arrived.</p>
+<p>The <a href="/evidence/">Evidence plan</a> is €79 a month or €790 a year, excluding VAT, for 1,000 pages a month. Every crawl comes with a dated evidence file, and findings are linked to the standard or law article they relate to. That link points you to the text to read. It is not a legal verdict, and an automated check cannot certify anything. Your audit data stays in your account until you delete the project.</p></article><p><span class="muted">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><a href="/pricing/">See all prices</a></p>
+</main>
+<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+</body>
+</html>

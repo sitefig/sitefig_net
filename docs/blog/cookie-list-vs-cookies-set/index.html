@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does your cookie list match what the browser receives - sus.bot</title>
+<meta name="description" content="Published cookie lists drift from reality. How to compare the list with a scan and fix the differences.">
+<link rel="canonical" href="https://www.sitefig.net/blog/cookie-list-vs-cookies-set/">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1" class="wrap">
+<article><h1>Does your cookie list match what the browser receives</h1><p>A cookie list is what you tell visitors you do. It was probably written when the consent tool was installed. Since then a marketing tool arrived, another one left, and a plugin update started setting something new. The browser now shows something else.</p>
+<h2>Four kinds of difference</h2>
+<p>Compare the published list with what a crawl actually observes. You will find some of these.</p>
+<ul><li>A cookie is set but not listed.</li><li>A cookie is listed but never seen. It may still appear at checkout or after login, so ask before you delete the entry.</li><li>The listed lifetime differs from the real one.</li><li>The listed provider differs from the host that sets it.</li></ul>
+<p>There is a fifth, less visible: the purpose in the list contradicts what the cookie is known to do. A cookie filed under the wrong purpose is asked for under the wrong heading, or not asked for at all.</p>
+<h2>Also compare the privacy policy</h2>
+<p>The policy names who receives visitor data. Compare those names with the hosts the browser actually contacts. A vendor the browser contacts and the policy leaves out is a gap anyone can show with a network log. A vendor named and no longer used should come out, once the team that owned it confirms. A sentence saying no third parties are involved needs rewriting if there are any.</p>
+<h2>The articles this relates to</h2>
+<p>At the moment of collection, GDPR article 13(1)(e) asks the controller to tell people the recipients or categories of recipients of their data. Article 13(2)(a) asks for the storage period, or the criteria used to decide it. Article 5(1)(a) requires processing that is transparent to the person concerned.</p>
+<p>Storing and reading information on a device also relates to article 5(3) of the ePrivacy Directive, which requires consent with an exception for what is strictly necessary.</p>
+<h2>How to fix the list</h2>
+<ol><li>Find what sets each unlisted cookie, using the page where it was seen.</li><li>Add it with purpose, provider and lifetime, or stop setting it.</li><li>Give it the right category in the consent tool, so its script waits for the matching consent.</li><li>Correct lifetimes to the observed values, or change the cookie to match the list.</li><li>If your consent platform generates the list, run its scan again and compare. Do not assume it found everything.</li></ol>
+<p>Then give the list of hosts and vendors to whoever keeps the processing register, so the register and the policy move together.</p>
+<p>Keep the old version of the list with its date, so you can show what was published when.</p>
+<h2>Keeping it true</h2>
+<p>A one-off clean-up lasts until the next marketing request. Repeat the comparison on a schedule, and after any change to the tag manager.</p>
+<p>sus.bot checks <a href="/checks/privacy-conflict-declaration-vs-scan/">the declaration against the scan</a>, <a href="/checks/privacy-cookies/">cookies and storage</a> and <a href="/checks/privacy-conflict-policy-vs-vendors/">the policy against the vendors contacted</a>. With the <a href="/evidence/">Evidence plan</a> you get 1,000 pages a month and a dated evidence file with every crawl, for €79 a month or €790 a year, excluding VAT. The findings are linked to the article they relate to; whether your setup meets it is a judgement for you or your adviser. See <a href="/pricing/">pricing</a>.</p></article><p><span class="muted">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><a href="/pricing/">See all prices</a></p>
+</main>
+<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The visible label and the accessible name differ: check and fix - sus.bot</title>
+<meta name="description" content="Someone who uses voice control says the words on the screen and the control may not respond, because the name does not contain them as shown.">
+<link rel="canonical" href="https://www.sitefig.net/checks/accessibility-conflict-label-vs-name/">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1" class="wrap">
+<p class="muted"><a href="/checks/">All checks</a>, Accessibility</p><h1>The visible label and the accessible name differ: what we check and how to fix it</h1><h2>What is checked</h2><ul><li>Spoken name lacks the visible label</li><li>Hidden label replaces visible text</li><li>Spoken name in another language</li><li>Icon button named by icon, not action</li><li>Placeholder used as only label</li></ul><h2>Why it matters and what to do</h2><h3>The visible label of a control is not part of its accessible name</h3><p>Someone who uses voice control says the words on the screen and the control may not respond, because the name does not contain them as shown.</p><p>Worth checking which text is meant; we assume the visible one. Make the accessible name start with the visible label, word for word, and add any extra words after it.</p><p><strong>Let the visible text be the name</strong> in The component that prints the control, so every page that uses it is fixed</p><pre tabindex="0" role="region" aria-label="Code: Let the visible text be the name, example 1"><code>&lt;!-- before --&gt;
+&lt;button aria-label=&quot;Submit form&quot;&gt;Send request&lt;/button&gt;
+&lt;!-- after: no aria-label, or one that starts with the visible words --&gt;
+&lt;button&gt;Send request&lt;/button&gt;
+&lt;button aria-label=&quot;Send request for a quote&quot;&gt;Send request&lt;/button&gt;</code></pre><h3>A form field gets its name from the placeholder only</h3><p>The hint is gone once someone starts typing. People with memory or attention difficulties, and anyone checking a filled form, can no longer see what each field asked for. Placeholder text is also often too pale to read.</p><p>Give the field a visible label and keep the placeholder for an example of the input, if you keep it at all.</p><p><strong>Add a label element tied to the field</strong> in The form component or template</p><pre tabindex="0" role="region" aria-label="Code: Add a label element tied to the field, example 2"><code>&lt;!-- before --&gt;
+&lt;input type=&quot;email&quot; name=&quot;email&quot; placeholder=&quot;E-mail address&quot;&gt;
+&lt;!-- after --&gt;
+&lt;label for=&quot;email&quot;&gt;E-mail address&lt;/label&gt;
+&lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; placeholder=&quot;name@example.com&quot;&gt;</code></pre><h2>Standards and law this relates to</h2><ul><li><a href="https://www.w3.org/TR/WCAG22/#labels-or-instructions">WCAG 2.2, Success Criterion 3.3.2 Labels or Instructions</a>: WCAG 2.2 SC 3.3.2 Labels or Instructions (Level A)</li><li><a href="https://www.w3.org/TR/WCAG22/#info-and-relationships">WCAG 2.2, Success Criterion 1.3.1 Info and Relationships</a>: WCAG 2.2 SC 1.3.1 Info and Relationships (Level A)</li><li><a href="https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf">ETSI EN 301 549 V3.2.1 (2021-03), clause 9 (web) and clause 11 (software)</a>: EN 301 549 V3.2.1 (2021-03)</li><li><a href="https://eur-lex.europa.eu/eli/dir/2016/2102/oj">Directive (EU) 2016/2102, Article 4</a>: Web Accessibility Directive, Article 4: accessibility requirements</li><li><a href="https://eur-lex.europa.eu/eli/dir/2019/882/oj">Directive (EU) 2019/882, Article 4</a>: European Accessibility Act, Article 4: accessibility requirements</li></ul><p>An automated check cannot show that a site complies. It shows what to look at.</p><h2>Check your own site</h2><p>Create a free account and run this check on your own site.</p><p><a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><span class="muted">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a></p>
+</main>
+<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+</body>
+</html>

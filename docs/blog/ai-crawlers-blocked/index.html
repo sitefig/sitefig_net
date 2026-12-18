@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When AI assistants cannot read your site - sus.bot</title>
+<meta name="description" content="robots.txt may allow a crawler that your CDN refuses. How to check what AI crawlers actually get.">
+<link rel="canonical" href="https://www.sitefig.net/blog/ai-crawlers-blocked/">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1" class="wrap">
+<article><h1>When AI assistants cannot read your site</h1><p>People ask AI assistants for suppliers, products and answers. An assistant that cannot fetch or read a page cannot quote it or link to it. Whether you want that traffic is your decision. The trouble is when the site does something other than what you decided.</p>
+<h2>Two places decide</h2>
+<p>robots.txt states your wish. The CDN or firewall enforces something, and it may not agree. Both mismatches happen:</p>
+<ul><li>robots.txt allows a crawler and the edge answers 403 or a challenge. The crawler never reads the site.</li><li>robots.txt forbids a crawler and the server serves it anyway. It may take content you meant to keep back, since robots.txt refuses nobody by itself.</li></ul>
+<p>Bot settings in a CDN are often switched on by default or by a colleague. Open the security settings for bots and AI crawlers and compare them with your file.</p>
+<h2>Search crawlers and training crawlers</h2>
+<p>Some vendors run separate crawlers for search and for training. You can allow one and refuse the other. Give each its own group in robots.txt and read the vendor&#x27;s documentation for what each name does. If you allow one and block the other by accident, you may lose the visibility you wanted while keeping nothing back.</p>
+<h2>Content that needs JavaScript</h2>
+<p>A crawler may be let through and still see an empty page. If most of the text is missing from the HTML source and appears only after scripts run, a crawler that does not run them gets little. View the source, not the rendered page, and look for your main text. Server rendering or static generation fixes this.</p>
+<h2>Other signals</h2>
+<p>Meta robots tags and X-Robots-Tag headers can name a crawler too. Remove any that are not meant. If you publish AI usage signals, make them say the same as robots.txt. A contradiction leaves a company to read either one as your wish.</p>
+<h2>Refusing is also a choice</h2>
+<p>Blocking a crawler can be the right call, for example when you do not want your text used for training. Then do it where requests are answered, at the firewall, CDN or web server, as well as in robots.txt. Where the vendor publishes the addresses its crawler uses, compare them with your logs to tell the real crawler from an impostor using its name.</p>
+<p>Write down why you refused or allowed each one, so the next person does not reverse it by accident.</p>
+<h2>Keep it under watch</h2>
+<p>This is a moving target. CDN defaults change, new crawler names appear and a firewall rule added during an attack stays behind. A quarterly look is better than nothing, a monthly comparison is better.</p>
+<ol><li>Decide per crawler: allow or refuse.</li><li>Write that into robots.txt.</li><li>Make the CDN agree.</li><li>Check the text is in the HTML.</li><li>Recheck after changes at the CDN or host.</li></ol>
+<h2>What sus.bot checks</h2>
+<p>sus.bot tests <a href="/checks/ai-crawler-access/">crawler access</a>, <a href="/checks/ai-conflict-robots-vs-firewall/">robots.txt against the firewall</a>, <a href="/checks/ai-conflict-source-vs-rendered/">text that only exists after JavaScript</a> and <a href="/checks/ai-usage-signals/">usage signals</a>. It reports what the server answered. It cannot promise that any assistant will cite you.</p>
+<p>The <a href="/watch/">Watch plan</a> repeats the crawl monthly for 500 pages and shows what changed, at €19 a month or €190 a year, excluding VAT. See <a href="/pricing/">pricing</a>. For other silent changes, read <a href="/blog/what-changes-after-launch/">what changes after launch</a>.</p></article><p><span class="muted">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><a href="/pricing/">See all prices</a></p>
+</main>
+<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+</body>
+</html>

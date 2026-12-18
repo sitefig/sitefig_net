@@ -1,0 +1,9 @@
+# sus.bot
+
+> Website audits that your AI assistant can read, through an MCP connector.
+
+- https://www.sitefig.net/pricing/
+- https://www.sitefig.net/checks/
+- https://www.sitefig.net/checklist/
+- https://www.sitefig.net/connect/
+- https://www.sitefig.net/your-data/

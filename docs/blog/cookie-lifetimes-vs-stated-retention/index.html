@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookie lifetimes that run longer than you say - sus.bot</title>
+<meta name="description" content="Renewing expiry dates and endless local storage can outlast your stated period. How to measure and fix it.">
+<link rel="canonical" href="https://www.sitefig.net/blog/cookie-lifetimes-vs-stated-retention/">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1" class="wrap">
+<article><h1>Cookie lifetimes that run longer than you say</h1><p>Your cookie list says six months. The browser says two years. Or the list says six months and the expiry date moves forward on every visit, so a regular visitor is recognised for as long as they keep coming back.</p>
+<p>A cookie or stored identifier that outlives the published period keeps recognising people after you said you would stop.</p>
+<h2>Where the difference comes from</h2>
+<ul><li>A vendor script sets its own lifetime and the list was copied from an old vendor page.</li><li>A cookie is rewritten on each page load, which resets its expiry.</li><li>A value in local storage has no expiry at all, because local storage does not expire on its own.</li><li>A cookie described as a session cookie has a date and survives closing the browser.</li><li>The stored consent choice is kept longer than the banner or policy says.</li></ul>
+<h2>The articles this relates to</h2>
+<p>GDPR article 5(1)(e) limits how long personal data are kept in a form that identifies people, to no longer than needed for the purpose. Article 13(2)(a) asks the controller to tell people the storage period, or the criteria used to set it. A published period is a statement people can check.</p>
+<h2>Measure it</h2>
+<ol><li>Clear the browser and load your site with consent accepted.</li><li>Read the expiry of each cookie in the storage panel and subtract today&#x27;s date.</li><li>Note local storage and IndexedDB identifiers.</li><li>Come back a few days later and read the expiry again. A later date means it renews.</li><li>Compare with the published list.</li></ol>
+<p>Measure in more than one browser and record which you used.</p>
+<p>Write down the date, browser and pages for each measurement, so you can repeat it the same way.</p>
+<h2>Fix it</h2>
+<p>For cookies your own code sets, set the expiry to the stated period and write the cookie only when it does not exist yet. For local storage, store a date with the value and delete both when the period is over.</p>
+<p>For vendor cookies, look for a lifetime setting in the tool. If there is none, say the real period in the list, including that it restarts on each visit. For the consent choice, set the tool&#x27;s storage time to the stated period so visitors are asked again when you said they would be.</p>
+<p>The honest fix is one of two: shorten the lifetime, or state the real one.</p>
+<h2>Keep the list and the code together</h2>
+<p>The period in the list drifts when a developer changes an expiry and nobody tells the author of the text. Note next to each entry who sets the cookie and where. When a release touches that code, the list is part of the change.</p>
+<h2>With a dated record</h2>
+<p>sus.bot compares <a href="/checks/privacy-conflict-retention/">observed retention with what the site states</a> and lists <a href="/checks/privacy-cookies/">cookies and storage</a>. Findings show the stated and observed values side by side so you can verify them yourself.</p>
+<p>The <a href="/evidence/">Evidence plan</a> costs €79 a month or €790 a year, excluding VAT, for 1,000 pages a month, with a dated evidence file in every crawl. It relates findings to articles and does not decide legal questions. See <a href="/pricing/">pricing</a> and <a href="/blog/cookie-list-vs-cookies-set/">your cookie list against reality</a>.</p></article><p><span class="muted">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><a href="/pricing/">See all prices</a></p>
+</main>
+<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+</body>
+</html>

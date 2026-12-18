@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Links to domains that lapsed or changed hands - sus.bot</title>
+<meta name="description" content="An old partner link or script can point at a domain someone else now owns. How to find and remove them.">
+<link rel="canonical" href="https://www.sitefig.net/blog/lapsed-domains-you-still-link-to/">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1" class="wrap">
+<article><h1>Links to domains that lapsed or changed hands</h1><p>Your older pages link to suppliers, partners, event sites and tools. Some of those companies have closed or renamed. Their domains expire, and someone else can register them.</p>
+<p>Whoever registers a lapsed domain decides what your link shows. For a script it is worse: the new owner&#x27;s code runs on your pages, with access to everything a visitor types there.</p>
+<h2>Three levels of trouble</h2>
+<ul><li>A dead link. The domain no longer exists, or its certificate is one browsers refuse. Visitors reach an error or a warning page from your site.</li><li>A link that now redirects to a different domain. It may be a normal rebrand, or it may not.</li><li>A script, stylesheet or frame loaded from a domain that lapsed or changed owner. Treat this as urgent.</li></ul>
+<p>Looking only at status codes finds the first. It can miss the other two, because the new owner&#x27;s server may answer with status 200.</p>
+<h2>What to do</h2>
+<p>For a script from a lapsed domain, delete the tag that loads it now. If it repeats on every page it sits in a template or the tag manager. If the site still needs the library, download a known good copy and serve it yourself.</p>
+<p>For a link, point it at the new home of the content or an archived copy, or remove the sentence around it. A link that repeats on every page sits in a template, so one change is enough.</p>
+<p>For a redirect to another domain, open it and read what you land on. A company that merged is fine. A casino page is not.</p>
+<h2>Protect the scripts you keep</h2>
+<p>For a script from another host that should never change, add an integrity hash so the browser refuses a file that differs:</p>
+<pre tabindex="0" role="region" aria-label="Code example 1"><code>&lt;script src=&quot;https://cdn.example.org/lib-1.2.3.js&quot;
+        integrity=&quot;sha384-...&quot; crossorigin=&quot;anonymous&quot;&gt;&lt;/script&gt;</code></pre>
+<p>Put the real hash of the file in place of the dots. A hash suits versioned files. It will break a script its vendor updates in place, so for those the question is whether you need the vendor at all.</p>
+<h2>Old links deserve a second look</h2>
+<p>A link broken for one day is often a passing fault. A link broken for weeks tells visitors and search engines that nobody looks after the page. Keeping the date a link first failed separates the two, so you work on the ones that will not fix themselves.</p>
+<h2>Keep a list of what you load</h2>
+<p>Write down every external script, stylesheet, font and frame on the site, with the reason it is there and who asked for it. When a domain turns up in a finding, the list answers in a minute whether anyone still needs it. Items nobody can explain are candidates for removal, which also means fewer parties that receive your visitors&#x27; requests.</p>
+<h2>Check monthly</h2>
+<p>Domains expire on their own schedule, not yours, so a yearly review leaves a long window. sus.bot checks <a href="/checks/security-outbound-links/">outbound links</a>, <a href="/checks/security-javascript-libraries/">script libraries</a> and <a href="/checks/qa-broken-links/">broken links</a>. External links get a light check for validity and legitimacy. They are not audited.</p>
+<p>The <a href="/watch/">Watch plan</a> runs a fresh crawl every month for 500 pages, with what changed and fix verification: €19 a month or €190 a year, excluding VAT. Ask your assistant which external domains are new, dead or redirecting. See <a href="/pricing/">pricing</a>.</p></article><p><span class="muted">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><a href="/pricing/">See all prices</a></p>
+</main>
+<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+</body>
+</html>

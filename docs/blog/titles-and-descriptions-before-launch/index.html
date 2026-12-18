@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page titles and descriptions before a site goes live - sus.bot</title>
+<meta name="description" content="Templates often print the same title on every page. What to check in titles, descriptions and share previews.">
+<link rel="canonical" href="https://www.sitefig.net/blog/titles-and-descriptions-before-launch/">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1" class="wrap">
+<article><h1>Page titles and descriptions before a site goes live</h1><p>The title is the headline of your search result and the label of the browser tab. A new site often ships with titles built by a template that nobody looked at with real content in it: the same text on hundreds of pages, or only the site name.</p>
+<h2>Titles</h2>
+<p>Look for four faults.</p>
+<ul><li>Missing, empty or doubled. A theme that prints its own title element next to the one from the CMS gives two. In WordPress, declare title-tag support and remove any title element or wp_title() call from header.php, keeping wp_head() in the head.</li><li>Too short, or only a URL or site name.</li><li>Too wide, so the end is cut off in results. Width is what matters, so a title with many wide letters is cut sooner than its character count suggests.</li><li>Shared between pages. Search engines cannot tell those pages apart and may show only one.</li></ul>
+<p>Build the title from the page&#x27;s own name first, then the section, then the site name. For paginated lists add the page number. Because one template usually causes a whole group of duplicates, fix the template and the group disappears.</p>
+<h2>Meta descriptions</h2>
+<p>The description is the text under your title in search results. Without one you do not choose what searchers read before they click. Write one or two sentences that say what the visitor gets on this page.</p>
+<p>Check for two description tags too. View the source, search for name=&quot;description&quot; and note what surrounds each tag. A comment or neighbouring tag often names the plugin or theme that printed it. Switch one source off and keep the one filled from the page&#x27;s own field. Do not fill every page from a site-wide default.</p>
+<h2>Share previews</h2>
+<p>When someone pastes your link into a chat app or social network, the preview is built from Open Graph tags. Print og:title, og:type, og:image and og:url in the head, plus a twitter:card tag. Use an absolute address for the image, and fill og:url from the same value as the canonical tag. A common mistake is a fixed og:url pointing at the home page, so every shared article previews as the home page.</p>
+<h2>Order of work</h2>
+<ol><li>Fix templates that produce duplicates.</li><li>Write titles by hand for your most visited and most valuable pages.</li><li>Add descriptions to those same pages.</li><li>Test one link in a chat app.</li></ol>
+<p>Leave the long tail for after launch. A sensible template covers it well enough to start.</p>
+<h2>Languages</h2>
+<p>On a multilingual site, check titles and descriptions per language. A template often translates the body and leaves the head in the default language, so visitors see an English result for a Dutch page.</p>
+<h2>Find them all at once</h2>
+<p>sus.bot reports <a href="/checks/seo-title/">titles</a>, <a href="/checks/seo-meta-description/">meta descriptions</a> and <a href="/checks/seo-structured-data/">share and structured data tags</a> across the crawled pages, grouped so that you can see which template is behind a fault. Ask your assistant to list duplicate titles by template and you have your work list. It can also draft replacements from the page text, which you should read before publishing.</p>
+<p>The <a href="/go-live/">go-live check</a> covers 500 pages for €49, excluding VAT, with a fix list in launch order. There is a free 10-page option on <a href="/pricing/">pricing</a> and a <a href="/checklist/">checklist</a> for release day.</p></article><p><span class="muted">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><a href="/pricing/">See all prices</a></p>
+</main>
+<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+</body>
+</html>

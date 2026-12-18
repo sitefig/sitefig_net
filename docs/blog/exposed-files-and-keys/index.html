@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Files and keys that should not be public on launch day - sus.bot</title>
+<meta name="description" content="Backups, .env files, source maps, API keys and debug output. What to remove before a site goes live.">
+<link rel="canonical" href="https://www.sitefig.net/blog/exposed-files-and-keys/">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1" class="wrap">
+<article><h1>Files and keys that should not be public on launch day</h1><p>Deploys copy folders. A folder can hold a database dump made last week, a .git directory, an .env file or a zip of the old site. If the web server serves it, anyone who guesses the name can download it.</p>
+<h2>Open files and listings</h2>
+<p>Check for configuration files, backups, source maps you did not mean to publish, and directory listings. Remove them from the web root, or move them outside it. A server rule that refuses addresses containing /.git or /.env helps, but it does not cover backups and dumps. Those have to be deleted.</p>
+<p>If a file that was public held a password or a key, change it. Deleting the file does not undo a download.</p>
+<p>Only test sites you own or are asked to test. sus.bot runs its exposed-file check on verified domains only, and requests a short published list of paths.</p>
+<h2>Keys in the page source</h2>
+<p>View the source and the scripts your site sends. A secret key in either is readable by everyone, who can then use the service in your name and at your cost.</p>
+<ol><li>Revoke the key at the provider first.</li><li>Create a new one and keep it on the server, in an environment variable or a secrets store.</li><li>If the browser has to call the service, route the call through your server, or use a key the provider lets you restrict to your domain.</li><li>Check the provider&#x27;s usage log.</li></ol>
+<p>Removing the key from the page without revoking it is not enough, because copies of the page exist. Look in data that the framework hands to the browser for hydration too, since server values can slip in there.</p>
+<h2>Development mode left on</h2>
+<p>A development build is larger and slower and carries internals meant for developers. A development server on the live site may serve your source code. If the site is started with vite, next dev or webpack serve, replace it with the production build and a production server. Check that no development file is loaded from a CDN.</p>
+<h2>Error output</h2>
+<p>A stack trace on a page names file paths, database tables, library versions and sometimes a query with its values. Show visitors a plain error page, write the details to a log, and then fix the error. Turn off debug mode in the application settings.</p>
+<p>Check the old hosts too, since a forgotten copy of the site can hold the same files.</p>
+<h2>When to check</h2>
+<p>Run these after the production deploy, on the live host. The test environment is allowed to be noisy, production is not. Then run them again after the next release, since the deploy script is what put the file there.</p>
+<p>sus.bot reports <a href="/checks/security-exposure/">exposed files, secrets, debug output and development builds</a>, with the address and the fix. Secret values belong in your vault, so read the finding, then rotate.</p>
+<p>The <a href="/go-live/">go-live check</a> covers 500 pages for €49, excluding VAT, and the results stay in your account. It runs in your AI assistant, which sends what it reads to its own model provider, so keep that in mind for security findings. Your audit data stays in your account until you delete the project. See <a href="/pricing/">pricing</a> and the <a href="/checklist/">checklist</a>.</p></article><p><span class="muted">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><a href="/pricing/">See all prices</a></p>
+</main>
+<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+</body>
+</html>

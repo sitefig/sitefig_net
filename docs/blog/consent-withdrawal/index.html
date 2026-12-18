@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test what happens when a visitor withdraws consent - sus.bot</title>
+<meta name="description" content="Cookies and tags often survive after consent is taken back. A test you can run and what to change.">
+<link rel="canonical" href="https://www.sitefig.net/blog/consent-withdrawal/">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1" class="wrap">
+<article><h1>Test what happens when a visitor withdraws consent</h1><p>Teams test the accept button. Some test reject. Few test the third path: a visitor accepts, browses, changes their mind and withdraws.</p>
+<p>A frequent result is that the banner closes and nothing else happens. The visitor took the consent back and the identifier set with it is still in the browser.</p>
+<h2>The rule it relates to</h2>
+<p>Article 7(3) of the GDPR gives the right to withdraw consent at any time. People must be told so before they consent, and withdrawing must be as easy as giving consent. So two questions matter: can the visitor find the way back, and does the site act on it?</p>
+<h2>A test in eight steps</h2>
+<ol><li>Open a private window with developer tools open.</li><li>Accept all categories.</li><li>Visit two or three pages.</li><li>Note cookies, local storage entries and third-party hosts.</li><li>Find the control to change your choice. Count the clicks.</li><li>Withdraw everything.</li><li>Reload and visit more pages.</li><li>Compare with step 4.</li></ol>
+<p>Look for cookies that should have been removed and requests to vendors that should have stopped.</p>
+<h2>Why tags keep firing</h2>
+<p>A tag that was allowed on the first page may read the consent state only once. It has to check on every page load. In a tag manager, look at the trigger: a rule that fires on &quot;consent given&quot; has no matching rule to hold the tag back after the choice changes.</p>
+<h2>Why cookies stay</h2>
+<p>Some consent tools can delete the cookies of a category when its consent is withdrawn. Others only block future scripts. Where your tool cannot delete an item, such as a value in local storage, delete it in your own code on the withdrawal event. A cookie set for another domain cannot be removed by your code, so stopping the requests to that vendor is what you can do.</p>
+<h2>While you test</h2>
+<p>Check the related faults. Does the choice survive a move to a subdomain, or is it asked again? Does a banner that says no cookies are used match reality? Do trackers fire after a reject?</p>
+<h2>Give the way back a visible place</h2>
+<p>Put a link to the choice settings where people look for it, such as the footer of every page. A control that only appears in the first banner, and disappears once dismissed, leaves the visitor with nothing to use except clearing the browser. Count the steps to accept and the steps to withdraw, and compare the two numbers.</p>
+<h2>Record the result</h2>
+<p>Write down the date, the pages tested, what remained and what was changed. If someone asks later, a dated record shows what you checked at that time. Repeat after any change to the consent tool or the tag manager.</p>
+<h2>Automated testing</h2>
+<p>sus.bot <a href="/checks/privacy-consent-banner/">exercises the banner</a> and compares <a href="/checks/privacy-conflict-banner-vs-behaviour/">the offered choice with what the site does</a>, including cookies that stay after withdrawal.</p>
+<p>The <a href="/evidence/">Evidence plan</a> costs €79 a month or €790 a year, excluding VAT, and covers 1,000 pages a month, with a dated evidence file in every crawl. It shows behaviour observed by the crawl; it does not decide whether your consent meets the law. See <a href="/pricing/">pricing</a> and <a href="/blog/trackers-before-consent/">trackers that load before any choice</a>.</p></article><p><span class="muted">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><a href="/pricing/">See all prices</a></p>
+</main>
+<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+</body>
+</html>

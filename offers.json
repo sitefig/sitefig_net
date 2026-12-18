@@ -1,0 +1,19 @@
+{
+  "currency": "eur",
+  "vat": "prices exclude VAT",
+  "brand": "sus.bot",
+  "base_url": "https://sus.bot",
+  "offers": [
+    {"id": "free", "name": "Free", "for": "anyone", "pages": 10, "cadence": "once", "once": 0,
+     "delivery": "when you press Crawl now", "includes": ["All modules", "A connector to your results", "Fix steps for every finding"]},
+    {"id": "golive", "name": "Go-live check", "for": "someone about to launch a site", "pages": 500, "cadence": "once", "once": 49,
+     "delivery": "at once", "includes": ["500 pages checked now", "Results kept in your account", "Fix list in launch order"]},
+    {"id": "watch", "name": "Watch", "for": "site owners after launch", "pages": 500, "cadence": "month", "month": 19, "year": 190,
+     "delivery": "a fresh crawl every month", "includes": ["500 pages a month", "What changed since last month", "Fix verification"]},
+    {"id": "evidence", "name": "Evidence", "for": "privacy and compliance owners", "pages": 1000, "cadence": "month", "month": 79, "year": 790,
+     "delivery": "a dated evidence file with every crawl", "includes": ["1,000 pages a month", "Dated evidence file", "Findings linked to the standard or law article they relate to"]},
+    {"id": "portfolio", "name": "Portfolio", "for": "agencies with many sites", "pages": 5000, "cadence": "month", "month": 199, "year": 1990,
+     "delivery": "many sites combined in one view", "includes": ["5,000 pages a month", "All client sites side by side", "Everything in Evidence"]}
+  ],
+  "golive_credit_on_yearly": 49
+}

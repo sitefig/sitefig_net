@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sitemap and robots.txt checks for launch day - sus.bot</title>
+<meta name="description" content="What a launch sitemap should list, what robots.txt should say, and how the two can contradict each other.">
+<link rel="canonical" href="https://www.sitefig.net/blog/sitemap-and-robots-txt-before-launch/">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1" class="wrap">
+<article><h1>Sitemap and robots.txt checks for launch day</h1><p>Two small files tell crawlers how to read your site. The sitemap says which pages exist and when they changed. robots.txt says what may be fetched. Both are usually generated, which is why nobody opens them.</p>
+<h2>What belongs in the sitemap</h2>
+<p>List every indexable, canonical page that answers 200, exactly once, and nothing else. That rules out:</p>
+<ul><li>addresses that redirect or return an error,</li><li>pages with noindex,</li><li>pages whose canonical points somewhere else,</li><li>addresses blocked in robots.txt,</li><li>files that are not pages, and addresses on another domain.</li></ul>
+<p>An entry that cannot be indexed wastes a crawl and makes the rest of the list less believable. If a whole page type is missing, such as a new content type or a new language, the generator is leaving it out. Add it in the generator&#x27;s settings. Do not edit the XML by hand, because the next build will overwrite your edit.</p>
+<p>For lastmod, use the date the content last changed. A build time gives every page the same date and tells crawlers nothing. If you do not store a real date, leave the field out.</p>
+<h2>Make sure it can be read</h2>
+<p>Open the sitemap address in a browser. It should answer 200 and be valid XML; an unescaped ampersand in an address is a common error and has to be written as its XML escape code. A sitemap that grows past the size limits needs to be split, with an index file that names the parts.</p>
+<h2>What robots.txt should do</h2>
+<p>It has to answer, be readable and name the sitemap with a full address:</p>
+<pre tabindex="0" role="region" aria-label="Code example 1"><code>User-agent: *
+Disallow:
+
+Sitemap: https://www.example.com/sitemap.xml</code></pre>
+<p>Crawlers follow the file as they read it, not as you meant it. A misspelled directive or a rule outside a User-agent group may be ignored. If the address returns a server error, fix that first. If you want no rules at all, publish an allow-everything file or let the address answer 404.</p>
+<p>Check that the Disallow line from the test site is gone.</p>
+<h2>Where the two disagree</h2>
+<p>The sitemap asks for a page to be indexed. A noindex tag, a canonical to another URL or a robots rule on the same page says the opposite. For each case, decide whether the page should be found. If yes, remove the block. If no, remove the entry. Do it in the generator so the decision sticks.</p>
+<h2>The canonical tag</h2>
+<p>While you are there, look at the head of a few pages. There should be exactly one canonical tag with the full https:// address of the page. Two tags usually means a theme and a plugin each print one. A missing tag lets search engines choose, and tracking parameters can end up in results.</p>
+<p>Read both files again after the final deploy, on the public domain.</p>
+<h2>Check it on the live site</h2>
+<p>sus.bot reads <a href="/checks/seo-sitemap/">the sitemap</a>, <a href="/checks/seo-robots-txt/">robots.txt</a> and <a href="/checks/seo-canonical/">canonical tags</a>, and compares each sitemap entry with what <a href="/checks/seo-conflict-sitemap-vs-page/">the page itself says</a>. The results name the entries that break, so you can ask your assistant which page type causes most of them.</p>
+<p>The <a href="/go-live/">go-live check</a> is €49, excluding VAT, for 500 pages checked now. The <a href="/checklist/">checklist</a> puts these files in launch order.</p></article><p><span class="muted">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><a href="/pricing/">See all prices</a></p>
+</main>
+<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+</body>
+</html>

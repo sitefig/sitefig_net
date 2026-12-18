@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Host and protocol variants: check and fix - sus.bot</title>
+<meta name="description" content="Visitors can land on the unencrypted version, and search engines may index both.">
+<link rel="canonical" href="https://www.sitefig.net/checks/seo-host-canonicalisation/">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1" class="wrap">
+<p class="muted"><a href="/checks/">All checks</a>, Search</p><h1>Host and protocol variants: what we check and how to fix it</h1><h2>What is checked</h2><ul><li>Several site address versions all load</li><li>Redirect between versions not permanent</li><li>Chain of redirects between versions</li><li>Site also loads by IP address</li></ul><h2>Why it matters and what to do</h2><h3>A static host serves the site over plain HTTP as well as HTTPS</h3><p>Visitors can land on the unencrypted version, and search engines may index both.</p><p>Turn on the host&#x27;s redirect from HTTP to HTTPS.</p><p><strong></strong></p><h3>The http, https, www and non-www versions do not all redirect cleanly to one address</h3><p>The http, https, www and non-www versions of the address do not lead to one place in one step.</p><p>Pick one address. Send each other version to it with a single 301 redirect.</p><p><strong>Choose one address</strong></p><ol><li>Decide which address is the real one: https, and either with or without www.</li><li>Redirect the other versions straight to it with status 301, keeping the path. Run this rule again to get the exact lines for each.</li><li>If a CDN or the host&#x27;s control panel also redirects, set the rule in one place only. Two places cause chains.</li></ol><h3>The site also answers on its bare IP address</h3><p>A link or a scraper using the IP address gives search engines a second copy of every page. Owners usually find out when pages appear in results under the IP address.</p><p>Make requests without your host name redirect to the real address, or refuse them.</p><p><strong>Add a catch-all server block in nginx</strong> in a new server block; replace www.example.com with your address. This block covers http. If the IP address also answers on https, the server block that listens on 443 with default_server needs the same return line.</p><pre tabindex="0" role="region" aria-label="Code: Add a catch-all server block in nginx, example 1"><code>server {
+    listen 80 default_server;
+    server_name _;
+    return 301 https://www.example.com$request_uri;
+}</code></pre><p><strong>Do not serve the site for unknown host names</strong></p><ol><li>Find which site the server shows when the request names no known host. On most servers it is the first one configured.</li><li>Put a default site in front that redirects to your real address with status 301, or returns an error.</li><li>We could not detect what serves the site, so we cannot give the exact setting.</li></ol><h2>Standards and law this relates to</h2><ul><li><a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls">Google Search Central, How to specify a canonical URL with rel=&quot;canonical&quot; and other methods</a>: Google guidance on canonical URLs</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/301-redirects">Google Search Central, Redirects and Google Search</a>: Google redirects guidance</li></ul><p>An automated check cannot show that a site complies. It shows what to look at.</p><h2>Check your own site</h2><p>Create a free account and run this check on your own site.</p><p><a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><span class="muted">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a></p>
+</main>
+<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+</body>
+</html>

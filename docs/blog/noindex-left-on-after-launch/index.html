@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check for a leftover noindex before you launch - sus.bot</title>
+<meta name="description" content="One setting from the test site can keep a new website out of search. Where noindex hides and how to check for it.">
+<link rel="canonical" href="https://www.sitefig.net/blog/noindex-left-on-after-launch/">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1" class="wrap">
+<article><h1>Check for a leftover noindex before you launch</h1><p>A test site should stay out of search results, so someone switches indexing off. Then the site goes live and the switch stays where it was. The pages load, the forms work, nobody notices, and search engines do exactly what the site asked them to do.</p>
+<p>The cost is plain: the whole site stays out of search results, or drops out of them over the next weeks.</p>
+<h2>Three places the instruction can live</h2>
+<p>A noindex on nearly every page usually comes from one source. Look in these places.</p>
+<ul><li>A setting in the CMS or site builder. WordPress has one that discourages search engines from indexing the site. It is often ticked during the build and never cleared.</li><li>The server or CDN configuration, which can add an X-Robots-Tag header to every response. You will not see it in the page source.</li><li>A page template that prints a robots meta tag with the value noindex in the head.</li></ul>
+<p>Checking only the page source misses the header. Check both.</p>
+<h2>How to check one page by hand</h2>
+<ol><li>Open the page, view the source and search for name=&quot;robots&quot;.</li><li>Ask for the headers and look for x-robots-tag:</li></ol>
+<pre tabindex="0" role="region" aria-label="Code example 1"><code>curl -sI https://www.example.com/ | grep -i x-robots-tag</code></pre>
+<ol><li>Repeat for a product page, an article and a page in each language. Templates differ, and a home page that looks right says little about the rest.</li></ol>
+<p>If you find it, remove it where it is set. Editing single pages does not help when a template or a server rule adds the tag back. If some paths should stay out of search, such as internal search results, limit the rule to those paths.</p>
+<h2>The robots.txt trap</h2>
+<p>A second file causes related trouble. robots.txt tells crawlers which addresses they may fetch. A test site often carries Disallow: /, and that line can travel to production with the deploy.</p>
+<p>There is also a combination that surprises people. If robots.txt blocks a page that carries noindex, a crawler cannot fetch the page and so never reads the noindex. The page can stay in search results, shown without a description, for as long as other pages link to it. To get such a page removed, allow crawling first, wait until it has dropped out, and only then block it again if you still want to.</p>
+<p>Also look at what the rules block besides pages. If a Disallow line covers the folder with your stylesheets or scripts, crawlers cannot fetch files the page needs in order to render. Narrow the rule, or add an Allow line with a longer path under the same User-agent line. The longer rule wins.</p>
+<h2>Make it part of the release</h2>
+<p>Put the check in your launch list, after the final deploy and not before it. A staging setting can arrive with the release itself, so a check done on the staging copy proves nothing about production.</p>
+<p>Run it again a week later. Plugins, hosting panels and CDN rules change without a code change.</p>
+<h2>What sus.bot reports</h2>
+<p>sus.bot checks <a href="/checks/seo-indexability/">indexability</a> across the pages it crawls and reads <a href="/checks/seo-robots-txt/">robots.txt</a>. It reports when almost every page asks not to be indexed, how many of those carry the instruction in the header, and which robots.txt line blocks a page or a file. You connect the crawl to your AI assistant, so you can ask &quot;which pages are set to noindex, and where does it come from?&quot; and get the addresses.</p>
+<p>The <a href="/go-live/">go-live check</a> covers 500 pages for €49, excluding VAT, and the results stay in your account. To try it first, see <a href="/pricing/">pricing</a>. The <a href="/checklist/">launch checklist</a> lists the other things to verify on release day.</p></article><p><span class="muted">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><a href="/pricing/">See all prices</a></p>
+</main>
+<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+</body>
+</html>

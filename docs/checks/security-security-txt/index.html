@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>security.txt: check and fix - sus.bot</title>
+<meta name="description" content="Someone who finds a flaw in your site looks here for where to report it. Without a current file with a contact, the report goes to a general mailbox, ">
+<link rel="canonical" href="https://www.sitefig.net/checks/security-security-txt/">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1" class="wrap">
+<p class="muted"><a href="/checks/">All checks</a>, Security</p><h1>security.txt: what we check and how to fix it</h1><h2>What is checked</h2><ul><li>No security contact file</li><li>Security contact file has expired</li><li>Security file has no contact address</li><li>Security file is not signed</li></ul><h2>Why it matters and what to do</h2><h3>security.txt is missing, expired, without contact or unsigned</h3><p>Someone who finds a flaw in your site looks here for where to report it. Without a current file with a contact, the report goes to a general mailbox, to nobody, or to the public.</p><p>Publish /.well-known/security.txt with a Contact and an Expires date less than a year ahead, and put a reminder in the calendar to renew it.</p><p><strong>Publish a current security.txt</strong> in a plain text file served at /.well-known/security.txt over HTTPS</p><ol><li>Use your own address and host. The mailbox must be read by someone who can act on a report.</li><li>Set Expires less than a year ahead and renew the file before that date.</li><li>Optional: sign the file with an OpenPGP cleartext signature (gpg --clearsign) and publish the signed version.</li></ol><pre tabindex="0" role="region" aria-label="Code: Publish a current security.txt, example 1"><code>Contact: mailto:security@example.com
+Expires: 2027-10-13T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://www.example.com/.well-known/security.txt</code></pre><h2>Standards and law this relates to</h2><ul><li><a href="https://www.rfc-editor.org/rfc/rfc9116.html">IETF RFC 9116</a>: RFC 9116: A File Format to Aid in Security Vulnerability Disclosure (security.txt)</li><li><a href="https://www.rfc-editor.org/rfc/rfc8615">RFC 8615, Section 3</a>: RFC 8615, Well-Known Uniform Resource Identifiers</li><li><a href="https://eur-lex.europa.eu/eli/dir/2022/2555/oj">Directive (EU) 2022/2555, Article 21(2)(e)</a>: NIS2, Article 21(2)(e): security in acquisition, development and maintenance, incl. vulnerability handling</li><li><a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj">Regulation (EU) 2024/2847, Annex I, Part II, points (1) to (5)</a>: Cyber Resilience Act, Annex I Part II: vulnerability handling requirements</li></ul><p>An automated check cannot show that a site complies. It shows what to look at.</p><h2>Check your own site</h2><p>Create a free account and run this check on your own site.</p><p><a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><span class="muted">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a></p>
+</main>
+<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broken links and the 404 page at launch - sus.bot</title>
+<meta name="description" content="Find dead links, empty hrefs and a 404 page that answers 200 before your visitors do.">
+<link rel="canonical" href="https://www.sitefig.net/blog/broken-links-and-404-page/">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1" class="wrap">
+<article><h1>Broken links and the 404 page at launch</h1><p>A new site is full of links that were typed by hand or copied from the old one. Some point at pages that were renamed during the build. Some still point at localhost. A visitor who follows one reaches an error and has to search again, or leaves.</p>
+<h2>Kinds of broken link</h2>
+<ul><li>The target returns 404 or 410.</li><li>The host cannot be found, times out or has a certificate error.</li><li>The page loads but the anchor after # does not exist. Give the section that id, or remove the fragment.</li><li>The address is empty or malformed, or points to a local machine or a file path. A local address also shows outsiders a name from your internal network.</li><li>A typo, such as a missing letter in a path. These are the cheapest to fix.</li></ul>
+<p>A link to unsubscribe, cancel or delete an account deserves its own look. If it is broken, the person cannot do what you promised.</p>
+<h2>Confirm before you delete</h2>
+<p>Automated checkers can be refused by bot protection. Before removing an external link, open it yourself, ideally on another network. If it loads for you and fails only for the checker, leave it.</p>
+<h2>Where to fix</h2>
+<p>If many pages share one broken link, it is in a template, menu or footer. Change it there once. Editing pages one by one wastes an afternoon and misses some.</p>
+<h2>The 404 page</h2>
+<p>Ask your site for an address that cannot exist:</p>
+<pre tabindex="0" role="region" aria-label="Code example 1"><code>curl -s -o /dev/null -w &quot;%{http_code}\n&quot; https://www.example.com/no-such-page-xyz</code></pre>
+<p>The answer should be 404. If it is 200, search engines are told the page exists. This often happens with single page applications and with catch-all rules that send unknown addresses to the home page. Remove the catch-all and make the handler send status 404.</p>
+<p>Then look at the page itself. It should use your own design and offer a way on: the menu, a search field or links to the main sections. The stock error page of a framework or web server leaves the visitor with nowhere to go.</p>
+<h2>Links inside documents</h2>
+<p>PDF and Office files carry their own links, and they are easy to forget because nobody edits them after publishing. A price list that points to last year&#x27;s order form sends people to an error just as a page would. Open the source file, fix the link, export again and replace the file at the same address, so existing links to the document keep working.</p>
+<h2>Before and after DNS</h2>
+<p>Check links on staging, then again on the live domain. Absolute links that pointed at the staging host pass the first test and fail the second.</p>
+<p>Note which links you chose to leave, so the next person does not chase them again.</p>
+<h2>A crawl that lists them</h2>
+<p>sus.bot follows internal links and reports <a href="/checks/qa-broken-links/">broken links</a> with the page and link text, and tests <a href="/checks/qa-error-pages/">what unknown addresses answer</a>. Targets on other sites get a validity check.</p>
+<p>The free plan covers all modules and starts when you press Crawl now. For a whole launch, the <a href="/go-live/">go-live check</a> covers 500 pages at once for €49, excluding VAT. See <a href="/pricing/">pricing</a> and the <a href="/checklist/">checklist</a>. If old addresses are moving, pair this with <a href="/blog/redirects-during-relaunch/">redirects during a relaunch</a>.</p></article><p><a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><a href="/pricing/">See all prices</a></p>
+</main>
+<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+</body>
+</html>

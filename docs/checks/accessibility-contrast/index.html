@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour contrast: check and fix - sus.bot</title>
+<meta name="description" content="People with low vision, and anyone reading on a phone in sunlight, cannot read this text.">
+<link rel="canonical" href="https://www.sitefig.net/checks/accessibility-contrast/">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1" class="wrap">
+<p class="muted"><a href="/checks/">All checks</a>, Accessibility</p><h1>Colour contrast: what we check and how to fix it</h1><h2>What is checked</h2><ul><li>Text contrast too low</li><li>Large text contrast too low</li><li>Buttons and icons contrast too low</li><li>Text hard to read over image</li><li>Keyboard marker contrast too low</li></ul><h2>Why it matters and what to do</h2><h3>Text contrast failures reported by the scanners</h3><p>People with low vision, and anyone reading on a phone in sunlight, cannot read this text.</p><p>Change the text colour or the background until the ratio is at least 4.5 to 1, or 3 to 1 for large text. Change it where the colour is defined, so every use is fixed.</p><p><strong>Darken the text colour where it is defined</strong></p><ol><li>Find the rule or token that sets the colour.</li><li>Pick the nearest colour that reaches the ratio against the background in use.</li><li>For text on an image, put a solid or semi-opaque layer behind the text.</li></ol><pre tabindex="0" role="region" aria-label="Code: Darken the text colour where it is defined, example 1"><code>/* before: 2.8 to 1 on white */
+.note { color: #999999; }
+/* after: 4.6 to 1 on white */
+.note { color: #757575; }</code></pre><h3>Low contrast of controls, icons, focus indicators and PDF text, measured from pixels</h3><p>People with low vision cannot see where a field or button is, or what an icon shows.</p><p>Change it where the colour is defined, so every use is fixed.</p><p><strong>Darken the boundary and keep a visible focus style</strong> in The stylesheet rule or design token that sets the colour</p><ol><li>Find the rule or token that sets the colour; one colour pair is usually used in many places.</li><li>For text in a PDF, change the colour in the source document and export again.</li></ol><pre tabindex="0" role="region" aria-label="Code: Darken the boundary and keep a visible focus style, example 2"><code>/* before: border 1.6 to 1 on white, focus outline removed */
+input { border: 1px solid #cccccc; }
+input:focus { outline: none; }
+/* after: border 4.5 to 1 on white, focus outline 2px */
+input { border: 1px solid #767676; }
+input:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 2px; }</code></pre><h2>Standards and law this relates to</h2><ul><li><a href="https://www.w3.org/TR/WCAG22/#non-text-contrast">WCAG 2.2, Success Criterion 1.4.11 Non-text Contrast</a>: WCAG 2.2 SC 1.4.11 Non-text Contrast (Level AA)</li><li><a href="https://www.w3.org/TR/WCAG22/#contrast-minimum">WCAG 2.2, Success Criterion 1.4.3 Contrast (Minimum)</a>: WCAG 2.2 SC 1.4.3 Contrast (Minimum) (Level AA)</li><li><a href="https://www.w3.org/TR/WCAG22/#focus-visible">WCAG 2.2, Success Criterion 2.4.7 Focus Visible</a>: WCAG 2.2 SC 2.4.7 Focus Visible (Level AA)</li><li><a href="https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf">ETSI EN 301 549 V3.2.1 (2021-03), clause 9 (web) and clause 11 (software)</a>: EN 301 549 V3.2.1 (2021-03)</li><li><a href="https://eur-lex.europa.eu/eli/dir/2016/2102/oj">Directive (EU) 2016/2102, Article 4</a>: Web Accessibility Directive, Article 4: accessibility requirements</li><li><a href="https://eur-lex.europa.eu/eli/dir/2019/882/oj">Directive (EU) 2019/882, Article 4</a>: European Accessibility Act, Article 4: accessibility requirements</li></ul><p>An automated check cannot show that a site complies. It shows what to look at.</p><h2>Check your own site</h2><p>Create a free account and run this check on your own site.</p><p><a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><span class="muted">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a></p>
+</main>
+<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+</body>
+</html>

@@ -1,0 +1,344 @@
+[
+ {
+  "slug": "website-launch-checklist",
+  "lang": "en",
+  "plan": "golive",
+  "title": "Website launch checklist: check your own site against it",
+  "description": "A go-live checklist you can read without signing up. Then check your site free.",
+  "h1": "Check your site before it goes live",
+  "intro": "Most launch checklists are a list you tick from memory. This one can be run against your site. The crawl looks at the pages, and your AI assistant tells you what to fix first.",
+  "points": [
+   "Titles, redirects, broken links and indexing settings",
+   "Cookie banner behaviour and trackers that load before consent",
+   "Security headers, certificates and exposed files",
+   "Keyboard, contrast and alternative text problems"
+  ],
+  "cta": "Check your site free",
+  "cta_plan": "free",
+  "second": "Read the whole checklist",
+  "second_href": "/checklist/"
+ },
+ {
+  "slug": "go-live-check",
+  "lang": "en",
+  "plan": "golive",
+  "title": "Go-live check: 500 pages, 49 EUR once",
+  "description": "A full pre-launch check of up to 500 pages, that your AI assistant reads through a connector. 49 EUR once, excluding VAT.",
+  "h1": "One full check before you launch",
+  "intro": "Pay once. We crawl up to 500 pages now and keep the results in your account. Ask your assistant what blocks the launch.",
+  "points": [
+   "500 pages, all modules",
+   "A fix list in launch order",
+   "The results stays with you",
+   "49 EUR once, excluding VAT, no subscription"
+  ],
+  "cta": "Buy the go-live check",
+  "cta_plan": "golive",
+  "second": "Try it free first",
+  "second_href": "https://app.sitefig.net/signup/"
+ },
+ {
+  "slug": "after-launch-monitoring",
+  "lang": "en",
+  "plan": "watch",
+  "title": "Watch your site after launch",
+  "description": "A fresh crawl every month and a list of what changed. 19 EUR a month, excluding VAT.",
+  "h1": "Know what broke since last month",
+  "intro": "Sites change after launch: a plugin update, a new tag, a moved page. Watch crawls every month and shows the difference.",
+  "points": [
+   "500 pages a month",
+   "New, fixed and returned findings",
+   "Verify a fix when you have made it",
+   "19 EUR a month or 190 EUR a year, excluding VAT"
+  ],
+  "cta": "Start Watch",
+  "cta_plan": "watch",
+  "second": "See all prices",
+  "second_href": "/pricing/"
+ },
+ {
+  "slug": "accessibility-evidence",
+  "lang": "en",
+  "plan": "evidence",
+  "title": "Dated accessibility findings you can file",
+  "description": "A monthly, dated record of accessibility findings, linked to the standard they relate to. 79 EUR a month, excluding VAT.",
+  "h1": "A dated record of what you checked and fixed",
+  "intro": "When someone asks what you knew and when, a dated file helps. It is a record of automated checks. It is not a certificate.",
+  "points": [
+   "1,000 pages a month",
+   "Each finding linked to the success criterion or article it relates to",
+   "A dated file with every crawl",
+   "Questions that need a person are marked as such"
+  ],
+  "cta": "Start Evidence",
+  "cta_plan": "evidence",
+  "second": "Check your site free",
+  "second_href": "https://app.sitefig.net/signup/"
+ },
+ {
+  "slug": "privacy-evidence",
+  "lang": "en",
+  "plan": "evidence",
+  "title": "Record what your site sets before and after consent",
+  "description": "Cookies, trackers and consent banner behaviour, checked monthly and kept in a dated file.",
+  "h1": "See what loads before the visitor says yes",
+  "intro": "The crawl visits with consent ignored, accepted and rejected, and records the difference.",
+  "points": [
+   "Cookies and trackers per consent choice",
+   "Banner behaviour against what it says",
+   "Declared cookies against observed cookies",
+   "A dated file each month, 79 EUR a month excluding VAT"
+  ],
+  "cta": "Start Evidence",
+  "cta_plan": "evidence",
+  "second": "Check your site free",
+  "second_href": "https://app.sitefig.net/signup/"
+ },
+ {
+  "slug": "agency-audits",
+  "lang": "en",
+  "plan": "portfolio",
+  "title": "Audit every client site and read them side by side",
+  "description": "5,000 pages a month across your client sites, combined in one view. 199 EUR a month, excluding VAT.",
+  "h1": "All your client sites, one question",
+  "intro": "Ask your assistant which client needs attention this week. Every site sits side by side.",
+  "points": [
+   "5,000 pages a month across many sites",
+   "Compare sites and months",
+   "Evidence files per client",
+   "199 EUR a month or 1,990 EUR a year, excluding VAT"
+  ],
+  "cta": "Start Portfolio",
+  "cta_plan": "portfolio",
+  "second": "Check one client site free",
+  "second_href": "https://app.sitefig.net/signup/"
+ },
+ {
+  "slug": "nl-website-launch-checklist",
+  "lang": "nl",
+  "plan": "golive",
+  "title": "Checklist website live zetten: controleer je eigen site",
+  "description": "Een checklist voor livegang die je zonder account kunt lezen. Controleer daarna je site gratis.",
+  "h1": "Controleer je site voor de livegang",
+  "intro": "Een lijst afvinken uit het hoofd mist dingen. Deze lijst kun je op je eigen site uitvoeren.",
+  "points": [
+   "Titels, redirects, gebroken links en indexering",
+   "Cookiebanner en trackers die laden voor toestemming",
+   "Beveiligingsheaders, certificaten en openliggende bestanden",
+   "Toetsenbord, contrast en alternatieve teksten"
+  ],
+  "cta": "Controleer je site gratis",
+  "cta_plan": "free",
+  "second": "Lees de hele checklist (Engels)",
+  "second_href": "/checklist/"
+ },
+ {
+  "slug": "nl-go-live-check",
+  "lang": "nl",
+  "plan": "golive",
+  "title": "Livegangcheck: 500 pagina's voor 49 EUR",
+  "description": "Een volledige controle voor de livegang, voor je AI-assistent. 49 EUR eenmalig, excl. btw.",
+  "h1": "Eén volledige controle voor je live gaat",
+  "intro": "Betaal één keer. We crawlen tot 500 pagina's en bewaren de resultaten in je account.",
+  "points": [
+   "500 pagina's, alle modules",
+   "Een herstellijst in volgorde van livegang",
+   "De resultaten blijven in je account",
+   "49 EUR eenmalig excl. btw, geen abonnement"
+  ],
+  "cta": "Koop de livegangcheck",
+  "cta_plan": "golive",
+  "second": "Eerst gratis proberen",
+  "second_href": "https://app.sitefig.net/signup/"
+ },
+ {
+  "slug": "fr-website-launch-checklist",
+  "lang": "fr",
+  "plan": "golive",
+  "title": "Checklist de mise en ligne : vérifiez votre site",
+  "description": "Une liste de mise en ligne à lire sans compte, puis votre site vérifié gratuitement.",
+  "h1": "Vérifiez votre site avant sa mise en ligne",
+  "intro": "Une liste cochée de mémoire oublie des choses. Celle-ci s'exécute sur votre site.",
+  "points": [
+   "Titres, redirections, liens cassés et indexation",
+   "Bandeau cookies et traceurs chargés avant le consentement",
+   "En-têtes de sécurité, certificats et fichiers exposés",
+   "Clavier, contraste et textes alternatifs"
+  ],
+  "cta": "Vérifier votre site gratuitement",
+  "cta_plan": "free",
+  "second": "Lire toute la liste (en anglais)",
+  "second_href": "/checklist/"
+ },
+ {
+  "slug": "fr-go-live-check",
+  "lang": "fr",
+  "plan": "golive",
+  "title": "Contrôle avant mise en ligne : 500 pages, 49 EUR",
+  "description": "Un contrôle complet avant la mise en ligne, livré pour votre assistant IA. 49 EUR une fois, hors TVA.",
+  "h1": "Un contrôle complet avant la mise en ligne",
+  "intro": "Payez une fois. Nous explorons jusqu'à 500 pages et gardons les résultats dans votre compte.",
+  "points": [
+   "500 pages, tous les modules",
+   "Une liste de corrections dans l'ordre de la mise en ligne",
+   "Les résultats restent dans votre compte",
+   "49 EUR une fois hors TVA, sans abonnement"
+  ],
+  "cta": "Acheter le contrôle",
+  "cta_plan": "golive",
+  "second": "D'abord essayer gratuitement",
+  "second_href": "https://app.sitefig.net/signup/"
+ },
+ {
+  "slug": "nl-toegankelijkheid-bewijs",
+  "lang": "nl",
+  "plan": "evidence",
+  "title": "Gedateerd dossier van toegankelijkheidsbevindingen",
+  "description": "Elke maand een gedateerd overzicht van toegankelijkheidsbevindingen. 79 EUR per maand, excl. btw.",
+  "h1": "Leg vast wat je controleerde en herstelde",
+  "intro": "Een gedateerd dossier van automatische controles. Het is geen certificaat.",
+  "points": [
+   "1.000 pagina's per maand",
+   "Elke bevinding gekoppeld aan het criterium waarop ze betrekking heeft",
+   "Een gedateerd bestand bij elke crawl",
+   "Vragen die een mens moet beoordelen zijn gemarkeerd"
+  ],
+  "cta": "Start Evidence",
+  "cta_plan": "evidence",
+  "second": "Controleer je site gratis",
+  "second_href": "https://app.sitefig.net/signup/"
+ },
+ {
+  "slug": "nl-after-launch-monitoring",
+  "lang": "nl",
+  "plan": "watch",
+  "title": "Volg je site na de livegang",
+  "description": "Elke maand een nieuwe crawl en een lijst van wat veranderde. 19 EUR per maand, excl. btw.",
+  "h1": "Weet wat er sinds vorige maand stukging",
+  "intro": "Sites veranderen na de livegang: een plugin-update, een nieuwe tag, een verplaatste pagina.",
+  "points": [
+   "500 pagina's per maand",
+   "Nieuwe, opgeloste en teruggekeerde bevindingen",
+   "Controleer een herstelling zodra ze klaar is",
+   "19 EUR per maand of 190 EUR per jaar, excl. btw"
+  ],
+  "cta": "Start Watch",
+  "cta_plan": "watch",
+  "second": "Bekijk alle prijzen",
+  "second_href": "/pricing/"
+ },
+ {
+  "slug": "nl-privacy-evidence",
+  "lang": "nl",
+  "plan": "evidence",
+  "title": "Leg vast wat je site plaatst voor en na toestemming",
+  "description": "Cookies, trackers en gedrag van de cookiebanner, maandelijks in een gedateerd dossier.",
+  "h1": "Zie wat laadt voor de bezoeker ja zegt",
+  "intro": "De crawl bezoekt met toestemming genegeerd, aanvaard en geweigerd en noteert het verschil.",
+  "points": [
+   "Cookies en trackers per keuze",
+   "Wat de banner doet tegenover wat hij zegt",
+   "Vermelde cookies tegenover waargenomen cookies",
+   "Elke maand een gedateerd bestand, 79 EUR excl. btw"
+  ],
+  "cta": "Start Evidence",
+  "cta_plan": "evidence",
+  "second": "Controleer je site gratis",
+  "second_href": "https://app.sitefig.net/signup/"
+ },
+ {
+  "slug": "nl-agency-audits",
+  "lang": "nl",
+  "plan": "portfolio",
+  "title": "Controleer al je klantensites naast elkaar",
+  "description": "5.000 pagina's per maand over al je klantensites, in één overzicht. 199 EUR per maand, excl. btw.",
+  "h1": "Alle klantensites, één vraag",
+  "intro": "Vraag je assistent welke klant deze week aandacht nodig heeft.",
+  "points": [
+   "5.000 pagina's per maand over meerdere sites",
+   "Vergelijk sites en maanden",
+   "Dossiers per klant",
+   "199 EUR per maand of 1.990 EUR per jaar, excl. btw"
+  ],
+  "cta": "Start Portfolio",
+  "cta_plan": "portfolio",
+  "second": "Controleer een klantensite gratis",
+  "second_href": "https://app.sitefig.net/signup/"
+ },
+ {
+  "slug": "fr-after-launch-monitoring",
+  "lang": "fr",
+  "plan": "watch",
+  "title": "Surveillez votre site après la mise en ligne",
+  "description": "Une nouvelle exploration chaque mois et la liste des changements. 19 EUR par mois, hors TVA.",
+  "h1": "Sachez ce qui a cassé depuis le mois dernier",
+  "intro": "Un site change après sa mise en ligne : mise à jour d'extension, nouvelle balise, page déplacée.",
+  "points": [
+   "500 pages par mois",
+   "Constats nouveaux, corrigés et revenus",
+   "Vérifiez une correction une fois faite",
+   "19 EUR par mois ou 190 EUR par an, hors TVA"
+  ],
+  "cta": "Commencer Watch",
+  "cta_plan": "watch",
+  "second": "Voir tous les prix",
+  "second_href": "/pricing/"
+ },
+ {
+  "slug": "fr-accessibility-evidence",
+  "lang": "fr",
+  "plan": "evidence",
+  "title": "Constats d'accessibilité datés à conserver",
+  "description": "Un relevé mensuel daté, lié au critère concerné. 79 EUR par mois, hors TVA.",
+  "h1": "Gardez la trace de ce que vous avez contrôlé",
+  "intro": "Un dossier daté de contrôles automatiques. Ce n'est pas un certificat.",
+  "points": [
+   "1 000 pages par mois",
+   "Chaque constat lié au critère qu'il concerne",
+   "Un fichier daté avec chaque crawl",
+   "Les questions à juger par une personne sont signalées"
+  ],
+  "cta": "Commencer Evidence",
+  "cta_plan": "evidence",
+  "second": "Vérifier votre site gratuitement",
+  "second_href": "https://app.sitefig.net/signup/"
+ },
+ {
+  "slug": "fr-privacy-evidence",
+  "lang": "fr",
+  "plan": "evidence",
+  "title": "Notez ce que votre site dépose avant et après consentement",
+  "description": "Cookies, traceurs et comportement du bandeau, contrôlés chaque mois et datés.",
+  "h1": "Voyez ce qui se charge avant le oui du visiteur",
+  "intro": "L'exploration visite avec le consentement ignoré, accepté et refusé, et note la différence.",
+  "points": [
+   "Cookies et traceurs par choix",
+   "Ce que fait le bandeau face à ce qu'il annonce",
+   "Cookies déclarés face aux cookies observés",
+   "Un fichier daté chaque mois, 79 EUR hors TVA"
+  ],
+  "cta": "Commencer Evidence",
+  "cta_plan": "evidence",
+  "second": "Vérifier votre site gratuitement",
+  "second_href": "https://app.sitefig.net/signup/"
+ },
+ {
+  "slug": "fr-agency-audits",
+  "lang": "fr",
+  "plan": "portfolio",
+  "title": "Auditez tous vos sites clients côte à côte",
+  "description": "5 000 pages par mois sur vos sites clients, réunis. 199 EUR par mois, hors TVA.",
+  "h1": "Tous vos sites clients, une seule question",
+  "intro": "Demandez à votre assistant quel client demande de l'attention cette semaine.",
+  "points": [
+   "5 000 pages par mois sur plusieurs sites",
+   "Comparez les sites et les mois",
+   "Un dossier par client",
+   "199 EUR par mois ou 1 990 EUR par an, hors TVA"
+  ],
+  "cta": "Commencer Portfolio",
+  "cta_plan": "portfolio",
+  "second": "Vérifier un site client gratuitement",
+  "second_href": "https://app.sitefig.net/signup/"
+ }
+]

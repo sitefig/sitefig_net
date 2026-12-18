@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What changes on a website after launch - sus.bot</title>
+<meta name="description" content="Releases, plugin updates and content edits change a live site. What to compare each month and why.">
+<link rel="canonical" href="https://www.sitefig.net/blog/what-changes-after-launch/">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1" class="wrap">
+<article><h1>What changes on a website after launch</h1><p>A site that passed every check on launch day does not stay that way. A plugin updates overnight. A colleague renames a page. A developer ships a small release that also carries a robots.txt line from a test branch. Nobody sends an email about it.</p>
+<p>Changes made by a release, a plugin or a colleague go unseen until the numbers fall. By then the cause is weeks old.</p>
+<h2>Compare two crawls, not one</h2>
+<p>A single audit tells you the state today. Comparing it with the previous one tells you what moved, which is a much shorter list. These changes deserve a look.</p>
+<ul><li>A page changed status, broke or disappeared.</li><li>A page that could be indexed now cannot.</li><li>The canonical address, title, description or main heading changed.</li><li>Rules were added to or removed from robots.txt.</li><li>A measurement or advertising tag is gone from pages that had it.</li></ul>
+<p>For every item the first question is the same: was this meant? If yes, close it. If no, restore the previous value.</p>
+<h2>Why robots.txt gets its own check</h2>
+<p>One line in that file can close the whole site to search engines, or open an area you kept out on purpose. Such changes often arrive with a release and nobody notices for weeks. When a rule appears that you do not recognise, ask who deployed it before you edit anything.</p>
+<h2>Missing tags leave a permanent gap</h2>
+<p>If an analytics tag drops off a template, visits to those pages are not counted from that day. You cannot fill the gap afterwards, and the report shows a fall in traffic that did not happen. The sooner you see it, the smaller the hole. Write down the dates of any gap so that next year&#x27;s reader of the report knows what they are looking at.</p>
+<h2>Returning problems</h2>
+<p>Some faults come back. A fix made by hand in a generated file is overwritten by the next build. A content editor copies an old block with its broken link. Keeping the history of each finding shows you which ones returned after being fixed, so you can change the source instead of patching the output again.</p>
+<h2>Pages that vanish</h2>
+<p>Watch for addresses that existed last month and are gone now. Bookmarks, links from other sites and search results for them end in an error. If the page was removed on purpose, redirect it to the closest replacement. If nobody meant to remove it, publish it again at the same address.</p>
+<h2>A monthly rhythm</h2>
+<ol><li>Read the changes first, before the full list.</li><li>Handle anything that affects indexing, forms or checkout.</li><li>Verify last month&#x27;s fixes actually hold.</li><li>Then pick from the older open items.</li></ol>
+<p>This takes less time than a yearly clean-up, because each cause is still fresh and the person who made the change remembers it.</p>
+<h2>How Watch does this</h2>
+<p>The <a href="/watch/">Watch plan</a> crawls 500 pages a month and runs a fresh crawl every month, with what changed since last month and fix verification. It costs €19 a month or €190 a year, excluding VAT. If you bought a <a href="/go-live/">go-live check</a> first, €49 is credited on a yearly plan.</p>
+<p>You ask your assistant &quot;what changed since last month?&quot; and get the pages. The underlying checks include <a href="/checks/seo-change-monitoring/">change monitoring</a>, <a href="/checks/seo-robots-txt/">robots.txt</a> and <a href="/checks/qa-finding-lifecycle/">finding history</a>. Plans are compared on <a href="/pricing/">pricing</a>.</p></article><p><span class="muted">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><a href="/pricing/">See all prices</a></p>
+</main>
+<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+</body>
+</html>

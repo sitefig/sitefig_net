@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What looks like structure is not marked up as structure: check and fix - sus.bot</title>
+<meta name="description" content="A screen reader announces a real list with its number of items and lets its user move through a real table by row and column. Lines with typed bullets">
+<link rel="canonical" href="https://www.sitefig.net/checks/accessibility-conflict-visual-vs-semantic-structure/">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1" class="wrap">
+<p class="muted"><a href="/checks/">All checks</a>, Accessibility</p><h1>What looks like structure is not marked up as structure: what we check and how to fix it</h1><h2>What is checked</h2><ul><li>Text styled as heading without heading markup</li><li>Heading markup used only for styling</li><li>Visual list or table without markup</li><li>Layout table with header markup</li><li>Emphasis carries meaning without markup</li></ul><h2>Why it matters and what to do</h2><h3>Layout and markup disagree: unmarked lists and tables, text missing on mobile, blocks moved by CSS</h3><p>A screen reader announces a real list with its number of items and lets its user move through a real table by row and column. Lines with typed bullets, or columns made with spaces and line breaks, come out as one run of text.</p><p>Worth checking by eye; we assume the look of the page shows the structure that was meant. Mark a list as ul or ol with li, and a table of data as table with th for the headers.</p><p><strong>Use list and table elements</strong> in The template, or the editor&#x27;s list and table buttons for content written by hand</p><pre tabindex="0" role="region" aria-label="Code: Use list and table elements, example 1"><code>&lt;!-- before --&gt;
+&lt;p&gt;- Free delivery&lt;br&gt;- 30 days return&lt;/p&gt;
+&lt;!-- after --&gt;
+&lt;ul&gt;
+  &lt;li&gt;Free delivery&lt;/li&gt;
+  &lt;li&gt;30 days return&lt;/li&gt;
+&lt;/ul&gt;</code></pre><p><strong>Keep the content at every width</strong></p><ol><li>Find the CSS rule that hides the block at small widths.</li><li>Remove it, or replace the block by a control (details and summary, or a button) that opens the same text.</li></ol><p><strong>Order the markup as it is read</strong> in The template that prints the region</p><pre tabindex="0" role="region" aria-label="Code: Order the markup as it is read, example 2"><code>/* before: the markup has the answer first and CSS swaps the two */
+.faq { display: flex; flex-direction: column-reverse; }
+/* after: question first in the markup, no reversal */
+.faq { display: flex; flex-direction: column; }</code></pre><h3>Text that looks like a heading without heading markup, and heading markup on long text</h3><p>Screen reader users move through a page by its list of headings. A whole paragraph marked as a heading fills that list with noise and is read out in full each time.</p><p>Worth checking by eye. If the text is a paragraph, mark it as one and give it its size with CSS.</p><p><strong>Use heading elements for headings and CSS for size</strong> in The template, or the editor&#x27;s style menu for content written by hand</p><pre tabindex="0" role="region" aria-label="Code: Use heading elements for headings and CSS for size, example 3"><code>&lt;!-- before --&gt;
+&lt;p&gt;&lt;strong&gt;Opening hours&lt;/strong&gt;&lt;/p&gt;
+&lt;h3&gt;We are closed on public holidays and during the first week of August.&lt;/h3&gt;
+&lt;!-- after --&gt;
+&lt;h2&gt;Opening hours&lt;/h2&gt;
+&lt;p class=&quot;lead&quot;&gt;We are closed on public holidays and during the first week of August.&lt;/p&gt;</code></pre><h2>Standards and law this relates to</h2><ul><li><a href="https://www.w3.org/TR/WCAG22/#info-and-relationships">WCAG 2.2, Success Criterion 1.3.1 Info and Relationships</a>: WCAG 2.2 SC 1.3.1 Info and Relationships (Level A)</li><li><a href="https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf">ETSI EN 301 549 V3.2.1 (2021-03), clause 9 (web) and clause 11 (software)</a>: EN 301 549 V3.2.1 (2021-03)</li><li><a href="https://eur-lex.europa.eu/eli/dir/2016/2102/oj">Directive (EU) 2016/2102, Article 4</a>: Web Accessibility Directive, Article 4: accessibility requirements</li><li><a href="https://eur-lex.europa.eu/eli/dir/2019/882/oj">Directive (EU) 2019/882, Article 4</a>: European Accessibility Act, Article 4: accessibility requirements</li></ul><p>An automated check cannot show that a site complies. It shows what to look at.</p><h2>Check your own site</h2><p>Create a free account and run this check on your own site.</p><p><a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><span class="muted">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a></p>
+</main>
+<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+</body>
+</html>

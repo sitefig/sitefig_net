@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hreflang and language versions: check and fix - sus.bot</title>
+<meta name="description" content="When hreflang is broken, search engines show the wrong language or country version to visitors, or treat the versions as duplicates of each other.">
+<link rel="canonical" href="https://www.sitefig.net/checks/seo-hreflang/">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1" class="wrap">
+<p class="muted"><a href="/checks/">All checks</a>, Search</p><h1>Hreflang and language versions: what we check and how to fix it</h1><h2>What is checked</h2><ul><li>Invalid language or region code</li><li>Page missing from its own language list</li><li>Other language page does not link back</li><li>Language version broken or redirected</li><li>Language version not its preferred address</li><li>No default language version</li><li>Language list conflicts with page language</li><li>Same language listed twice</li></ul><h2>Why it matters and what to do</h2><h3>The hreflang annotations of a page are incomplete or point at the wrong URL</h3><p>When hreflang is broken, search engines show the wrong language or country version to visitors, or treat the versions as duplicates of each other.</p><p>On every language version list all versions, itself included, with valid codes and with the final, canonical address of each.</p><p><strong>Print the same complete set on every version</strong> in The template that prints the &lt;head&gt;, or the sitemap if hreflang is declared there</p><ol><li>Generate the set from one list of translations per page, so every version prints the same lines.</li><li>Use the address each version names as its own canonical, answering 200 without a redirect.</li><li>Declare each language and region code once.</li><li>Make the html lang attribute of each version match its hreflang code.</li></ol><pre tabindex="0" role="region" aria-label="Code: Print the same complete set on every version, example 1"><code>&lt;link rel=&quot;alternate&quot; hreflang=&quot;nl-BE&quot; href=&quot;https://www.example.com/nl/stoelen&quot;&gt;
+&lt;link rel=&quot;alternate&quot; hreflang=&quot;fr-BE&quot; href=&quot;https://www.example.com/fr/chaises&quot;&gt;
+&lt;link rel=&quot;alternate&quot; hreflang=&quot;x-default&quot; href=&quot;https://www.example.com/en/chairs&quot;&gt;</code></pre><h2>Standards and law this relates to</h2><ul><li><a href="https://developers.google.com/search/docs/specialty/international/localized-versions">Google Search Central, Tell Google about localized versions of your page</a>: Google guidance on localized versions (hreflang)</li><li><a href="https://www.rfc-editor.org/rfc/rfc5646">RFC 5646, Tags for Identifying Languages</a>: RFC 5646 (BCP 47), Tags for Identifying Languages</li></ul><p>An automated check cannot show that a site complies. It shows what to look at.</p><h2>Check your own site</h2><p>Create a free account and run this check on your own site.</p><p><a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><span class="muted">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a></p>
+</main>
+<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+</body>
+</html>

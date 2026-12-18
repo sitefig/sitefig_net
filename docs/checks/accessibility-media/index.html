@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio and video: check and fix - sus.bot</title>
+<meta name="description" content="Some visitors do not get what this audio or video tells, or cannot stop it.">
+<link rel="canonical" href="https://www.sitefig.net/checks/accessibility-media/">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1" class="wrap">
+<p class="muted"><a href="/checks/">All checks</a>, Accessibility</p><h1>Audio and video: what we check and how to fix it</h1><h2>What is checked</h2><ul><li>No captions</li><li>No text transcript</li><li>No audio description for video</li><li>Sound plays automatically</li><li>No way to pause</li></ul><h2>Why it matters and what to do</h2><h3>Audio and video without captions, transcript or a way to stop them</h3><p>Some visitors do not get what this audio or video tells, or cannot stop it.</p><p>Add captions to video and a transcript to audio. Do not start media with sound by itself, and keep the player&#x27;s controls visible.</p><p><strong>Add a caption track and keep the controls</strong> in The template or embed code that prints the player</p><ol><li>For a video hosted on a video platform, add the captions on the platform; the embed then offers them.</li><li>For audio, publish the transcript on the same page or link to it next to the player.</li><li>Remove autoplay, or mute the media and keep a visible pause control.</li></ol><pre tabindex="0" role="region" aria-label="Code: Add a caption track and keep the controls, example 1"><code>&lt;!-- before --&gt;
+&lt;video src=&quot;/media/tour.mp4&quot; autoplay&gt;&lt;/video&gt;
+&lt;!-- after --&gt;
+&lt;video src=&quot;/media/tour.mp4&quot; controls&gt;
+  &lt;track kind=&quot;captions&quot; src=&quot;/media/tour.en.vtt&quot; srclang=&quot;en&quot; label=&quot;English&quot;&gt;
+&lt;/video&gt;</code></pre><h2>Standards and law this relates to</h2><ul><li><a href="https://www.w3.org/TR/WCAG22/#audio-only-and-video-only-prerecorded">WCAG 2.2, Success Criterion 1.2.1 Audio-only and Video-only (Prerecorded)</a>: WCAG 2.2 SC 1.2.1 Audio-only and Video-only (Prerecorded) (Level A)</li><li><a href="https://www.w3.org/TR/WCAG22/#captions-prerecorded">WCAG 2.2, Success Criterion 1.2.2 Captions (Prerecorded)</a>: WCAG 2.2 SC 1.2.2 Captions (Prerecorded) (Level A)</li><li><a href="https://www.w3.org/TR/WCAG22/#audio-description-or-media-alternative-prerecorded">WCAG 2.2, Success Criterion 1.2.3 Audio Description or Media Alternative (Prerecorded)</a>: WCAG 2.2 SC 1.2.3 Audio Description or Media Alternative (Prerecorded) (Level A)</li><li><a href="https://www.w3.org/TR/WCAG22/#audio-description-prerecorded">WCAG 2.2, Success Criterion 1.2.5 Audio Description (Prerecorded)</a>: WCAG 2.2 SC 1.2.5 Audio Description (Prerecorded) (Level AA)</li><li><a href="https://www.w3.org/TR/WCAG22/#audio-control">WCAG 2.2, Success Criterion 1.4.2 Audio Control</a>: WCAG 2.2 SC 1.4.2 Audio Control (Level A)</li><li><a href="https://www.w3.org/TR/WCAG22/#pause-stop-hide">WCAG 2.2, Success Criterion 2.2.2 Pause, Stop, Hide</a>: WCAG 2.2 SC 2.2.2 Pause, Stop, Hide (Level A)</li><li><a href="https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf">ETSI EN 301 549 V3.2.1 (2021-03), clause 9 (web) and clause 11 (software)</a>: EN 301 549 V3.2.1 (2021-03)</li><li><a href="https://eur-lex.europa.eu/eli/dir/2016/2102/oj">Directive (EU) 2016/2102, Article 4</a>: Web Accessibility Directive, Article 4: accessibility requirements</li></ul><p>An automated check cannot show that a site complies. It shows what to look at.</p><h2>Check your own site</h2><p>Create a free account and run this check on your own site.</p><p><a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><span class="muted">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a></p>
+</main>
+<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+</body>
+</html>

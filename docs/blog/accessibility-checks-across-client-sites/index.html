@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility checks across client sites - sus.bot</title>
+<meta name="description" content="How an agency can test many sites the same way, fix shared causes first and report honestly to clients.">
+<link rel="canonical" href="https://www.sitefig.net/blog/accessibility-checks-across-client-sites/">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1" class="wrap">
+<article><h1>Accessibility checks across client sites</h1><p>The European Accessibility Act applies to listed consumer services after 28 June 2025, so a client may well ask whether their site is all right. An honest answer needs the same method on every site and a clear line between what a tool tested and what a person did not yet check.</p>
+<h2>Agree on the method</h2>
+<p>Decide once, for all clients:</p>
+<ul><li>which level you test against, normally WCAG level A and AA,</li><li>which page types are in the sample: home, list, detail, form, checkout, account, documents,</li><li>how you record manual decisions,</li><li>what you say about untested criteria.</li></ul>
+<p>A criterion without findings is not the same as a criterion that passed. Write that in every report, so nobody reads silence as approval.</p>
+<h2>Weigh agreement between scanners</h2>
+<p>Different engines report different things. A failure that two or more scanners agree on is a good place to start, because it is less likely to be a false alarm. Items one engine cannot decide go on a review list for a person.</p>
+<h2>Fix in the shared layer</h2>
+<p>Agencies reuse components. A form field without a label, a focus outline removed in the base stylesheet, a carousel without a pause button: these travel from project to project. Fix them in your starter or component library, then update the client sites that use it. One decision per template is usually enough for review questions too.</p>
+<h2>Do not forget documents</h2>
+<p>Menus, price lists and annual reports are often PDF files. An untagged or scanned PDF cannot be read properly by a screen reader. Export again from the source file with real headings, table header rows, alternative texts, a title and a language. Where you can, publish the content as a web page.</p>
+<h2>Check what only appears after a click</h2>
+<p>A scan of the loaded page misses the menu, the dialog, the accordion and the error messages of a form. Some failures only show once these are used. Include them in the method, and test at phone width as well as on a desktop, because the two layouts often use different components.</p>
+<h2>Overlays</h2>
+<p>Some clients already run an accessibility overlay widget. Test with and without it. The widget changes what scanners see, and the widget itself can have failures. Report both results and let the client decide with facts in hand.</p>
+<h2>Report to the client</h2>
+<p>Keep the report short: what fails, on which templates, what you will change, and what still needs a person. Never write that the site is approved or meets the law. You can say which findings relate to which success criterion.</p>
+<p>Keep the earlier reports. They show what was tested before and what changed since.</p>
+<h2>Tooling</h2>
+<p>sus.bot checks <a href="/checks/accessibility-automated/">automated failures</a>, <a href="/checks/accessibility-pdf/">PDF files</a>, <a href="/checks/accessibility-office-documents/">Office files</a> and <a href="/checks/accessibility-conflict-overlay-vs-source/">overlays against the source</a>.</p>
+<p>With <a href="/portfolio/">Portfolio</a> you get 5,000 pages a month across your sites, all client sites side by side, and everything in the Evidence plan, for €199 a month or €1,990 a year, excluding VAT. Ask your assistant which failure affects the most client sites and start there. Details are on <a href="/pricing/">pricing</a>, and <a href="/blog/european-accessibility-act-websites/">the Act itself is explained here</a>.</p></article><p><span class="muted">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><a href="/pricing/">See all prices</a></p>
+</main>
+<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+</body>
+</html>

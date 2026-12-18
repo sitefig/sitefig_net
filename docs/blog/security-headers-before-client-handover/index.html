@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security basics to check before you hand over a client site - sus.bot</title>
+<meta name="description" content="Headers, session cookies and version banners. A handover check agencies can run the same way every time.">
+<link rel="canonical" href="https://www.sitefig.net/blog/security-headers-before-client-handover/">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1" class="wrap">
+<article><h1>Security basics to check before you hand over a client site</h1><p>The day you hand a site to a client is the day they assume it is safe to run. A short, repeatable security check before that day can avoid an awkward call later.</p>
+<p>This is a basic hygiene check of what the site shows to a visitor. It is not a penetration test, and you should say so.</p>
+<h2>Response headers</h2>
+<p>Look at what HTML pages send, including error pages and login pages. A header present on the home page and missing on checkout is a common gap.</p>
+<ul><li>Content-Security-Policy, with default-src, object-src and base-uri set.</li><li>X-Content-Type-Options: nosniff.</li><li>A frame protection rule.</li><li>Referrer-Policy and Permissions-Policy.</li><li>Strict-Transport-Security on HTTPS responses.</li></ul>
+<h2>Session cookies</h2>
+<p>A session cookie holds the login. Set it with Secure, HttpOnly and SameSite=Lax, without a Domain attribute unless several subdomains share one login, and with the shortest lifetime the site can live with. Change these where the cookie is created, which is usually in the application or framework settings.</p>
+<h2>Cross-origin access</h2>
+<p>Look at responses that carry an Access-Control-Allow-Origin header. A response that lets any website read it is fine for a public font, and not fine for anything that depends on who is logged in. Limit it to the origins that need it. Also check that a page which sets a cookie cannot be stored in a shared cache, where one visitor&#x27;s response could be served to another.</p>
+<h2>Version banners</h2>
+<p>Headers such as Server or X-Powered-By can name the exact version you run, and a stranger can look up published flaws for it. Removing the number fixes none of those flaws. It only stops advertising them. Update the software as well.</p>
+<h2>Scripts from other hosts</h2>
+<p>For a script that should never change, add an integrity hash so the browser refuses a modified file. For vendor scripts that update in place this does not work, so decide whether the vendor is needed at all.</p>
+<h2>The rest of the handover</h2>
+<ol><li>No development build or debug output in production.</li><li>No backup files or .env in the web root.</li><li>No keys in page source.</li><li>Third-party scripts listed, each with someone who knows why it is there.</li><li>Certificate renewal automated and tested.</li><li>Domain registrar access in the client&#x27;s name.</li></ol>
+<p>Write the result down with the date and give it to the client. It shows what was true at handover, which helps both sides when something changes later.</p>
+<p>Test as a logged-out visitor and again as a logged-in one, because the headers and cookies can differ between the two.</p>
+<h2>Make it standard</h2>
+<p>Put these settings in your starter project and server template, so a new site passes before anyone checks. Then the handover run only finds what is specific to this client.</p>
+<h2>Across the portfolio</h2>
+<p>sus.bot checks <a href="/checks/security-headers/">headers</a>, <a href="/checks/security-cookie-flags/">cookie flags</a>, <a href="/checks/security-exposure/">exposure</a> and <a href="/checks/security-conflict-headers-across-site/">headers that differ across the site</a>.</p>
+<p><a href="/portfolio/">Portfolio</a> covers 5,000 pages a month with all client sites side by side and everything in the Evidence plan, for €199 a month or €1,990 a year, excluding VAT. Ask your assistant which clients lack a given header and fix the shared cause once. See <a href="/pricing/">pricing</a> and <a href="/blog/exposed-files-and-keys/">exposed files and keys</a>.</p></article><p><span class="muted">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><a href="/pricing/">See all prices</a></p>
+</main>
+<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+</body>
+</html>
