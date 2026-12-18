@@ -66,6 +66,8 @@ def doc(label, inner):
 
 def page(path, title, desc, body, lang="en", index=True):
     w = WORDS[lang]
+    # Relative asset links work from a folder on disk and from any path; the 404 page is served at any depth, so it keeps the root.
+    rel = "/" if path.endswith(".html") else "../" * len([x for x in path.split("/") if x])
     nav_lang = "" if lang == "en" else ' lang="en"'
     menu = links(NAV, path).replace("<a ", "<a" + nav_lang + " ")
     foot = links(FOOT, path).replace("<a ", "<a" + nav_lang + " ")
@@ -77,8 +79,9 @@ def page(path, title, desc, body, lang="en", index=True):
 <title>{e(title)} - sus.bot</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{BASE}{path if not path.endswith('.html') else '/'}">
-<link rel="stylesheet" href="/site.css">
-<link rel="preload" href="/fonts/space-grotesk-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="{rel}favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{rel}site.css">
+<link rel="preload" href="{rel}fonts/space-grotesk-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 {'' if index else '<meta name="robots" content="noindex">'}
 </head>
 <body>
@@ -558,7 +561,8 @@ def main():
     shutil.rmtree(DIST, ignore_errors=True)
     DIST.mkdir(parents=True)
     shutil.copytree(ASSETS / "fonts", DIST / "fonts")
-    (DIST / "site.css").write_text((ASSETS / "fonts.css").read_text() + (ASSETS / "site.css").read_text())
+    (DIST / "site.css").write_text((ASSETS / "fonts.css").read_text().replace("url(/fonts/", "url(fonts/") + (ASSETS / "site.css").read_text())
+    (DIST / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#121316"/><rect x="8" y="8" width="16" height="16" fill="#ffd60a"/></svg>')
     (DIST / ".nojekyll").write_text("")
     (DIST / "CNAME").write_text("www.sitefig.net\n")
     audits, rules, mapping = load()
