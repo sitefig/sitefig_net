@@ -8,6 +8,7 @@ Optional CONTACT_EMAIL puts a mail address on /contact/.
 The build fails on a second h1, a skipped heading level, a duplicate id or an em dash.
 """
 import csv
+import hashlib
 import html
 import json
 import re
@@ -48,6 +49,7 @@ NAV = [("/pricing/", "Pricing"), ("/checks/", "Checks"), ("/blog/", "Blog"), ("/
 FOOT = [("/go-live/", "Go-live check"), ("/watch/", "Watch"), ("/evidence/", "Evidence"), ("/portfolio/", "Portfolio"),
         ("/checklist/", "Checklist"), ("/your-data/", "What we keep"), (f"{APP}/privacy/", "Privacy"), (f"{APP}/terms/", "Terms"), ("/contact/", "Contact")]
 SITEMAP = []
+CSS_NAME = "site.css"
 SQ = '<span aria-hidden="true"><i class="sq"></i><i class="sq"></i></span>'
 
 
@@ -80,7 +82,7 @@ def page(path, title, desc, body, lang="en", index=True):
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{BASE}{path if not path.endswith('.html') else '/'}">
 <link rel="icon" href="{rel}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{rel}site.css">
+<link rel="stylesheet" href="{rel}{CSS_NAME}">
 <link rel="preload" href="{rel}fonts/space-grotesk-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 {'' if index else '<meta name="robots" content="noindex">'}
 </head>
@@ -561,7 +563,12 @@ def main():
     shutil.rmtree(DIST, ignore_errors=True)
     DIST.mkdir(parents=True)
     shutil.copytree(ASSETS / "fonts", DIST / "fonts")
-    (DIST / "site.css").write_text((ASSETS / "fonts.css").read_text().replace("url(/fonts/", "url(fonts/") + (ASSETS / "site.css").read_text())
+    css = (ASSETS / "fonts.css").read_text().replace("url(/fonts/", "url(fonts/") + (ASSETS / "site.css").read_text()
+    # The name carries a hash of the content, so a page never pairs with an older stylesheet from a cache (GitHub Pages caches for hours).
+    global CSS_NAME
+    CSS_NAME = f"site.{hashlib.sha256(css.encode()).hexdigest()[:8]}.css"
+    (DIST / CSS_NAME).write_text(css)
+    (DIST / "site.css").write_text(css)   # for pages cached before the hashed name
     (DIST / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#121316"/><rect x="8" y="8" width="16" height="16" fill="#ffd60a"/></svg>')
     (DIST / ".nojekyll").write_text("")
     (DIST / "CNAME").write_text("www.sitefig.net\n")
