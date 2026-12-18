@@ -7,19 +7,22 @@
 <meta name="description" content="De nouvelles adresses demandent des redirections depuis les anciennes. Évitez erreurs et longues chaînes après la mise en ligne.">
 <link rel="canonical" href="https://www.sitefig.net/blog/redirections-refonte/">
 <link rel="stylesheet" href="/site.css">
+<link rel="preload" href="/fonts/space-grotesk-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
-<header><div class="wrap"><nav aria-label="Menu principal"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a lang="en" href="/pricing/">Pricing</a></li><li><a lang="en" href="/checks/">Checks</a></li><li><a lang="en" href="/checklist/">Launch checklist</a></li><li><a lang="en" href="/blog/">Blog</a></li><li><a lang="en" href="/connect/">Connect your assistant</a></li><li><a lang="en" href="https://docs.sitefig.net/">Docs</a></li><li><a lang="en" href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
-<main id="main" tabindex="-1" class="wrap">
-<article><h1>Gérer les redirections lors d&#x27;une refonte de site</h1><p>Une refonte change souvent les adresses. Les favoris, les liens d&#x27;autres sites et les résultats de recherche pointent encore vers les anciennes. Sans redirection, le visiteur arrive sur une page d&#x27;erreur et la page perd sa place dans les résultats.</p>
+<div class="shell">
+<header class="bev top"><a class="brand" href="/"><i aria-hidden="true"></i>sitefig</a>
+<nav aria-label="Menu principal"><ul class="nav"><li><a lang="en" href="/pricing/">Pricing</a></li><li><a lang="en" href="/checks/">Checks</a></li><li><a lang="en" href="/blog/">Blog</a></li><li><a lang="en" href="/connect/">Connect</a></li><li><a lang="en" href="https://docs.sitefig.net/">Docs</a></li><li><a lang="en" href="https://app.sitefig.net/login/">Log in</a></li><li><a class="btn" data-variant="secondary" data-size="sm" href="https://app.sitefig.net/signup/">Try it for free</a></li></ul></nav></header>
+<main id="main" tabindex="-1">
+<section class="bev "><div class="tb"><span>blog/redirections-refonte.md</span><span aria-hidden="true"><i class="sq"></i><i class="sq"></i></span></div><div class="doc"><p class="crumb"><a href="/blog/" hreflang="fr">Blog</a></p><article><h1>Gérer les redirections lors d&#x27;une refonte de site</h1><p>Une refonte change souvent les adresses. Les favoris, les liens d&#x27;autres sites et les résultats de recherche pointent encore vers les anciennes. Sans redirection, le visiteur arrive sur une page d&#x27;erreur et la page perd sa place dans les résultats.</p>
 <h2>Faites d&#x27;abord une liste</h2>
 <p>Rassemblez toutes les adresses actuelles à partir du sitemap, de l&#x27;export du CMS et des statistiques avant la mise en ligne du nouveau site. Ensuite, l&#x27;ancien site n&#x27;existe plus. Décidez pour chaque adresse :</p>
 <ul><li>déplacée : notez la nouvelle adresse ;</li><li>fusionnée : notez la page qui l&#x27;a reprise ;</li><li>supprimée volontairement sans remplacement : répondez avec le statut 410.</li></ul>
 <h2>Une seule étape avec le statut 301</h2>
 <p>Redirigez chaque ancienne adresse directement vers la destination finale. Chaque étape de plus prend du temps, et les robots d&#x27;exploration n&#x27;en suivent qu&#x27;un nombre limité. Regardez aussi les règles d&#x27;une refonte précédente, car c&#x27;est là que naissent les chaînes.</p>
-<pre tabindex="0" role="region" aria-label="Code example 1"><code>location = /ancien-chemin {
+<pre class="ins" tabindex="0" role="region" aria-label="Code example 1"><code>location = /ancien-chemin {
     return 301 https://www.example.com/nouveau-chemin;
 }</code></pre>
 <p>N&#x27;envoyez pas tout vers la page d&#x27;accueil. Le visiteur n&#x27;y trouve pas ce que le lien promettait, et les moteurs de recherche traitent ce renvoi comme une page manquante.</p>
@@ -27,8 +30,9 @@
 <p>Adaptez le menu, le pied de page et les textes pour qu&#x27;ils pointent directement vers la nouvelle adresse. Testez aussi http et https, avec et sans www. Les quatre doivent arriver à la même adresse en une étape.</p>
 <h2>Après la mise en ligne</h2>
 <p>Demandez chaque ancienne adresse et notez le résultat. sus.bot signale les <a href="/checks/seo-status-and-redirects/">codes de statut et les redirections</a>, dont les chaînes, les boucles et les liens internes qui redirigent encore.</p>
-<p>Le <a href="/go-live/">contrôle avant mise en ligne</a> coûte 49 EUR hors TVA pour 500 pages et les résultats restent dans votre compte. Voyez la <a href="/checklist/">checklist</a>, les <a href="/pricing/">tarifs</a> et <a href="/blog/noindex-apres-mise-en-ligne/">le noindex après la mise en ligne</a>.</p></article><p><span class="muted">Les offres payantes ouvrent bientôt.</span> <a class="btn" href="https://app.sitefig.net/signup/">Vérifier votre site gratuitement</a><a href="/pricing/">Voir tous les prix (en anglais)</a></p>
+<p>Le <a href="/go-live/">contrôle avant mise en ligne</a> coûte 49 EUR hors TVA pour 500 pages et les résultats restent dans votre compte. Voyez la <a href="/checklist/">checklist</a>, les <a href="/pricing/">tarifs</a> et <a href="/blog/noindex-apres-mise-en-ligne/">le noindex après la mise en ligne</a>.</p></article><p class="actions"><span class="actions"><span class="muted mono">Les offres payantes ouvrent bientôt.</span> <a class="btn" href="https://app.sitefig.net/signup/">Vérifier votre site gratuitement</a></span> <a href="/pricing/">Voir tous les prix (en anglais)</a></p></div></section>
 </main>
-<footer><div class="wrap"><p>Les prix sont hors TVA. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Pied de page"><ul><li><a lang="en" href="/go-live/">Go-live check</a></li><li><a lang="en" href="/watch/">Watch</a></li><li><a lang="en" href="/evidence/">Evidence</a></li><li><a lang="en" href="/portfolio/">Portfolio</a></li><li><a lang="en" href="/your-data/">What we keep</a></li><li><a lang="en" href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a lang="en" href="https://app.sitefig.net/terms/">Terms</a></li><li><a lang="en" href="/contact/">Contact</a></li></ul></nav></div></footer>
+<footer class="foot"><span>Sitefig SARL-S · 29 BLD Prince Henri, L-1724 Luxembourg · © 2026 · Les prix sont hors TVA.</span><nav aria-label="Pied de page"><ul class="nav"><li><a lang="en" href="/go-live/">Go-live check</a></li><li><a lang="en" href="/watch/">Watch</a></li><li><a lang="en" href="/evidence/">Evidence</a></li><li><a lang="en" href="/portfolio/">Portfolio</a></li><li><a lang="en" href="/checklist/">Checklist</a></li><li><a lang="en" href="/your-data/">What we keep</a></li><li><a lang="en" href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a lang="en" href="https://app.sitefig.net/terms/">Terms</a></li><li><a lang="en" href="/contact/">Contact</a></li></ul></nav></footer>
+</div>
 </body>
 </html>

@@ -7,18 +7,21 @@
 <meta name="description" content="A missing DMARC record or a lapsed domain hurts more than a slow page. What to check and who fixes it.">
 <link rel="canonical" href="https://www.sitefig.net/blog/spf-dmarc-and-domain-expiry/">
 <link rel="stylesheet" href="/site.css">
+<link rel="preload" href="/fonts/space-grotesk-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
-<main id="main" tabindex="-1" class="wrap">
-<article><h1>Mail records and domain expiry to watch every month</h1><p>Website owners watch the site and forget the two things around it: the domain registration and the DNS records that say who may send mail in your name. Both sit with whoever set them up, and both fail quietly.</p>
+<div class="shell">
+<header class="bev top"><a class="brand" href="/"><i aria-hidden="true"></i>sitefig</a>
+<nav aria-label="Main"><ul class="nav"><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li><li><a class="btn" data-variant="secondary" data-size="sm" href="https://app.sitefig.net/signup/">Try it for free</a></li></ul></nav></header>
+<main id="main" tabindex="-1">
+<section class="bev "><div class="tb"><span>blog/spf-dmarc-and-domain-expiry.md</span><span aria-hidden="true"><i class="sq"></i><i class="sq"></i></span></div><div class="doc"><p class="crumb"><a href="/blog/">Blog</a></p><article><h1>Mail records and domain expiry to watch every month</h1><p>Website owners watch the site and forget the two things around it: the domain registration and the DNS records that say who may send mail in your name. Both sit with whoever set them up, and both fail quietly.</p>
 <h2>Mail that pretends to be you</h2>
 <p>Without working rules, anyone can send mail that shows your domain as the sender, and the receiving server has no instruction to refuse it. Customers get invoices and password messages that look like yours.</p>
 <p>SPF lists the systems allowed to send for your domain. Publish exactly one SPF record, list your senders and end it with -all. Two records, or too many DNS lookups, make SPF fail even for your own mail.</p>
 <p>DMARC tells receivers what to do with mail that fails and where to send reports. Publish it, read the reports, then move the policy from none to quarantine to reject. A policy left at none only observes.</p>
-<pre tabindex="0" role="region" aria-label="Code example 1"><code>_dmarc.example.com.  TXT  &quot;v=DMARC1; p=none; rua=mailto:dmarc@example.com&quot;</code></pre>
+<pre class="ins" tabindex="0" role="region" aria-label="Code example 1"><code>_dmarc.example.com.  TXT  &quot;v=DMARC1; p=none; rua=mailto:dmarc@example.com&quot;</code></pre>
 <p>DKIM signs each message. Send yourself a mail from every system that sends as your domain and look for a DKIM-Signature header. Where it is missing, switch on signing in that service and publish the key record it gives you.</p>
 <h2>Before you tighten</h2>
 <p>Add every real sender first: the newsletter tool, the invoicing system, the helpdesk, the web form. Tightening a policy with one forgotten sender will send that mail to junk.</p>
@@ -33,8 +36,9 @@
 <p>Test a domain change the same way as a release. After you move mail to a new provider or add a sending tool, send a message to an outside mailbox and read its headers to see whether SPF, DKIM and DMARC passed.</p>
 <h2>Monthly, not once</h2>
 <p>Senders are added by departments without telling anyone, and cards expire. sus.bot checks <a href="/checks/security-email-authentication/">mail authentication</a> and <a href="/checks/security-domain/">domain registration</a>.</p>
-<p>The <a href="/watch/">Watch plan</a> runs a fresh crawl every month for 500 pages with what changed and fix verification, at €19 a month or €190 a year, excluding VAT. Ask your assistant &quot;are our mail records still right, and when does the domain expire?&quot; See <a href="/pricing/">pricing</a> and <a href="/blog/lapsed-domains-you-still-link-to/">lapsed domains you still link to</a>.</p></article><p><span class="muted">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><a href="/pricing/">See all prices</a></p>
+<p>The <a href="/watch/">Watch plan</a> runs a fresh crawl every month for 500 pages with what changed and fix verification, at €19 a month or €190 a year, excluding VAT. Ask your assistant &quot;are our mail records still right, and when does the domain expire?&quot; See <a href="/pricing/">pricing</a> and <a href="/blog/lapsed-domains-you-still-link-to/">lapsed domains you still link to</a>.</p></article><p class="actions"><span class="actions"><span class="muted mono">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a></span> <a href="/pricing/">See all prices</a></p></div></section>
 </main>
-<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+<footer class="foot"><span>Sitefig SARL-S · 29 BLD Prince Henri, L-1724 Luxembourg · © 2026 · Prices exclude VAT.</span><nav aria-label="Footer"><ul class="nav"><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/checklist/">Checklist</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></footer>
+</div>
 </body>
 </html>

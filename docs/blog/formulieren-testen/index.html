@@ -7,13 +7,16 @@
 <meta name="description" content="Een fout in een formulier kost je aanvragen zonder dat je het merkt. Deze controles doe je voor de livegang.">
 <link rel="canonical" href="https://www.sitefig.net/blog/formulieren-testen/">
 <link rel="stylesheet" href="/site.css">
+<link rel="preload" href="/fonts/space-grotesk-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 </head>
 <body>
 <a class="skip" href="#main">Ga naar de inhoud</a>
-<header><div class="wrap"><nav aria-label="Hoofdmenu"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a lang="en" href="/pricing/">Pricing</a></li><li><a lang="en" href="/checks/">Checks</a></li><li><a lang="en" href="/checklist/">Launch checklist</a></li><li><a lang="en" href="/blog/">Blog</a></li><li><a lang="en" href="/connect/">Connect your assistant</a></li><li><a lang="en" href="https://docs.sitefig.net/">Docs</a></li><li><a lang="en" href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
-<main id="main" tabindex="-1" class="wrap">
-<article><h1>Formulieren die verzonden lijken maar nooit aankomen</h1><p>De bezoeker vult het formulier in, drukt op verzenden en denkt dat het gelukt is. De aanvraag komt nooit aan en jij weet van niets. Dat is een gemiste klant.</p>
+<div class="shell">
+<header class="bev top"><a class="brand" href="/"><i aria-hidden="true"></i>sitefig</a>
+<nav aria-label="Hoofdmenu"><ul class="nav"><li><a lang="en" href="/pricing/">Pricing</a></li><li><a lang="en" href="/checks/">Checks</a></li><li><a lang="en" href="/blog/">Blog</a></li><li><a lang="en" href="/connect/">Connect</a></li><li><a lang="en" href="https://docs.sitefig.net/">Docs</a></li><li><a lang="en" href="https://app.sitefig.net/login/">Log in</a></li><li><a class="btn" data-variant="secondary" data-size="sm" href="https://app.sitefig.net/signup/">Try it for free</a></li></ul></nav></header>
+<main id="main" tabindex="-1">
+<section class="bev "><div class="tb"><span>blog/formulieren-testen.md</span><span aria-hidden="true"><i class="sq"></i><i class="sq"></i></span></div><div class="doc"><p class="crumb"><a href="/blog/" hreflang="nl">Blog</a></p><article><h1>Formulieren die verzonden lijken maar nooit aankomen</h1><p>De bezoeker vult het formulier in, drukt op verzenden en denkt dat het gelukt is. De aanvraag komt nooit aan en jij weet van niets. Dat is een gemiste klant.</p>
 <h2>Oorzaken</h2>
 <ul><li>Een veld zonder name-attribuut. De browser verstuurt de waarde dan niet.</li><li>Een action die een fout geeft, omdat de verwerking niet mee is verhuisd.</li><li>Een action die nog naar de testserver wijst.</li><li>Een mailto:-actie, die alleen werkt als de bezoeker een mailprogramma heeft ingesteld.</li></ul>
 <h2>Testen als een bezoeker</h2>
@@ -23,8 +26,9 @@
 <p>Kijk of het formulier via HTTPS verzendt, of er een link naar de privacyverklaring bij de knop staat, of het vinkje voor marketing leeg staat en of je alleen vraagt wat nodig is.</p>
 <h2>Controle op de hele site</h2>
 <p>sus.bot controleert <a href="/checks/qa-broken-forms/">formulieren die invoer verliezen</a>, <a href="/checks/qa-usability-rules/">geblokkeerd plakken</a> en <a href="/checks/privacy-forms/">privacy bij formulieren</a>. Of de mail in je postvak aankomt, kun je alleen zelf nagaan.</p>
-<p>De <a href="/go-live/">livegangcontrole</a> kost €49 excl. btw voor 500 pagina&#x27;s. Zie de <a href="/checklist/">checklist</a> en de <a href="/pricing/">prijzen</a>.</p></article><p><span class="muted">Betaalde plannen openen binnenkort.</span> <a class="btn" href="https://app.sitefig.net/signup/">Controleer je site gratis</a><a href="/pricing/">Bekijk alle prijzen (Engels)</a></p>
+<p>De <a href="/go-live/">livegangcontrole</a> kost €49 excl. btw voor 500 pagina&#x27;s. Zie de <a href="/checklist/">checklist</a> en de <a href="/pricing/">prijzen</a>.</p></article><p class="actions"><span class="actions"><span class="muted mono">Betaalde plannen openen binnenkort.</span> <a class="btn" href="https://app.sitefig.net/signup/">Controleer je site gratis</a></span> <a href="/pricing/">Bekijk alle prijzen (Engels)</a></p></div></section>
 </main>
-<footer><div class="wrap"><p>Prijzen zijn exclusief btw. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Voettekst"><ul><li><a lang="en" href="/go-live/">Go-live check</a></li><li><a lang="en" href="/watch/">Watch</a></li><li><a lang="en" href="/evidence/">Evidence</a></li><li><a lang="en" href="/portfolio/">Portfolio</a></li><li><a lang="en" href="/your-data/">What we keep</a></li><li><a lang="en" href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a lang="en" href="https://app.sitefig.net/terms/">Terms</a></li><li><a lang="en" href="/contact/">Contact</a></li></ul></nav></div></footer>
+<footer class="foot"><span>Sitefig SARL-S · 29 BLD Prince Henri, L-1724 Luxembourg · © 2026 · Prijzen zijn exclusief btw.</span><nav aria-label="Voettekst"><ul class="nav"><li><a lang="en" href="/go-live/">Go-live check</a></li><li><a lang="en" href="/watch/">Watch</a></li><li><a lang="en" href="/evidence/">Evidence</a></li><li><a lang="en" href="/portfolio/">Portfolio</a></li><li><a lang="en" href="/checklist/">Checklist</a></li><li><a lang="en" href="/your-data/">What we keep</a></li><li><a lang="en" href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a lang="en" href="https://app.sitefig.net/terms/">Terms</a></li><li><a lang="en" href="/contact/">Contact</a></li></ul></nav></footer>
+</div>
 </body>
 </html>

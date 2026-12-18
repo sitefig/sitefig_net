@@ -7,13 +7,16 @@
 <meta name="description" content="What a launch sitemap should list, what robots.txt should say, and how the two can contradict each other.">
 <link rel="canonical" href="https://www.sitefig.net/blog/sitemap-and-robots-txt-before-launch/">
 <link rel="stylesheet" href="/site.css">
+<link rel="preload" href="/fonts/space-grotesk-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header><div class="wrap"><nav aria-label="Main"><ul><li><a class="brand" href="/">sus.bot</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/checklist/">Launch checklist</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect your assistant</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav></div></header>
-<main id="main" tabindex="-1" class="wrap">
-<article><h1>Sitemap and robots.txt checks for launch day</h1><p>Two small files tell crawlers how to read your site. The sitemap says which pages exist and when they changed. robots.txt says what may be fetched. Both are usually generated, which is why nobody opens them.</p>
+<div class="shell">
+<header class="bev top"><a class="brand" href="/"><i aria-hidden="true"></i>sitefig</a>
+<nav aria-label="Main"><ul class="nav"><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li><li><a class="btn" data-variant="secondary" data-size="sm" href="https://app.sitefig.net/signup/">Try it for free</a></li></ul></nav></header>
+<main id="main" tabindex="-1">
+<section class="bev "><div class="tb"><span>blog/sitemap-and-robots-txt-before-launch.md</span><span aria-hidden="true"><i class="sq"></i><i class="sq"></i></span></div><div class="doc"><p class="crumb"><a href="/blog/">Blog</a></p><article><h1>Sitemap and robots.txt checks for launch day</h1><p>Two small files tell crawlers how to read your site. The sitemap says which pages exist and when they changed. robots.txt says what may be fetched. Both are usually generated, which is why nobody opens them.</p>
 <h2>What belongs in the sitemap</h2>
 <p>List every indexable, canonical page that answers 200, exactly once, and nothing else. That rules out:</p>
 <ul><li>addresses that redirect or return an error,</li><li>pages with noindex,</li><li>pages whose canonical points somewhere else,</li><li>addresses blocked in robots.txt,</li><li>files that are not pages, and addresses on another domain.</li></ul>
@@ -23,7 +26,7 @@
 <p>Open the sitemap address in a browser. It should answer 200 and be valid XML; an unescaped ampersand in an address is a common error and has to be written as its XML escape code. A sitemap that grows past the size limits needs to be split, with an index file that names the parts.</p>
 <h2>What robots.txt should do</h2>
 <p>It has to answer, be readable and name the sitemap with a full address:</p>
-<pre tabindex="0" role="region" aria-label="Code example 1"><code>User-agent: *
+<pre class="ins" tabindex="0" role="region" aria-label="Code example 1"><code>User-agent: *
 Disallow:
 
 Sitemap: https://www.example.com/sitemap.xml</code></pre>
@@ -36,8 +39,9 @@ Sitemap: https://www.example.com/sitemap.xml</code></pre>
 <p>Read both files again after the final deploy, on the public domain.</p>
 <h2>Check it on the live site</h2>
 <p>sus.bot reads <a href="/checks/seo-sitemap/">the sitemap</a>, <a href="/checks/seo-robots-txt/">robots.txt</a> and <a href="/checks/seo-canonical/">canonical tags</a>, and compares each sitemap entry with what <a href="/checks/seo-conflict-sitemap-vs-page/">the page itself says</a>. The results name the entries that break, so you can ask your assistant which page type causes most of them.</p>
-<p>The <a href="/go-live/">go-live check</a> is €49, excluding VAT, for 500 pages checked now. The <a href="/checklist/">checklist</a> puts these files in launch order.</p></article><p><span class="muted">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a><a href="/pricing/">See all prices</a></p>
+<p>The <a href="/go-live/">go-live check</a> is €49, excluding VAT, for 500 pages checked now. The <a href="/checklist/">checklist</a> puts these files in launch order.</p></article><p class="actions"><span class="actions"><span class="muted mono">Paid plans open soon.</span> <a class="btn" href="https://app.sitefig.net/signup/">Check your site free</a></span> <a href="/pricing/">See all prices</a></p></div></section>
 </main>
-<footer><div class="wrap"><p>Prices exclude VAT. sus.bot is a product of Sitefig SARL-S, Luxembourg.</p><nav aria-label="Footer"><ul><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div></footer>
+<footer class="foot"><span>Sitefig SARL-S · 29 BLD Prince Henri, L-1724 Luxembourg · © 2026 · Prices exclude VAT.</span><nav aria-label="Footer"><ul class="nav"><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/checklist/">Checklist</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></footer>
+</div>
 </body>
 </html>
