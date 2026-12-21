@@ -194,3 +194,6 @@ p a:not(.btn),li a:not(.btn),dd a{text-decoration:underline;text-underline-offse
 main>section:is(.hero,.col,.stack),main>.hero{background:var(--sb-white);padding:var(--space-8) var(--space-6);border:1px solid var(--sb-line-subtle)}
 .foot{background:var(--sb-white);padding:var(--space-4) var(--space-6);border:1px solid var(--sb-line-subtle)}
 @media (max-width:40rem){main>section:is(.hero,.col,.stack),main>.hero{padding:var(--space-5) var(--space-4)}}
+
+/* a window that holds a grid of bordered boxes: no padding, the boxes run edge to edge. clip-path hides the last right and bottom box borders so the window border is the only edge. */
+.cells{margin:0;border:0;clip-path:inset(0 1px 1px 0)}
