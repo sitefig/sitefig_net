@@ -1,0 +1,130 @@
+{
+ "connect": {
+  "slug": "connect",
+  "title": "Connect sus.bot to your AI assistant",
+  "description": "Your assistant is good at planning and writing, but it cannot see your website. Connect sus.bot and ask what is broken, what to fix first and whether the fix worked.",
+  "h1": "Your AI assistant cannot see your website. Connect sus.bot and it can.",
+  "intro": "We crawl your site and hand your assistant the findings. You ask in plain words. It answers with the pages, the evidence and a fix.",
+  "ask": ["What is wrong with this site?", "What should I fix first, and why?", "Draft the ticket for the developer.", "I released a fix. Did it work?"],
+  "story_title": "A week with twelve client sites",
+  "story": [
+   ["Once upon a time", "A marketing lead looked after a dozen client websites. Reports, client replies and the weekly plan already ran through her AI assistant."],
+   ["Every day", "She copied numbers from one audit tool, pasted screenshots into another and explained each site to her assistant. The assistant could not see the sites. It knew only what she told it."],
+   ["One day", "She connected sus.bot. She asked what was wrong with one client site. The assistant answered with findings: two sitemaps listing pages that return 404, a template with three H1s, author archives open to indexing."],
+   ["Because of that", "She stopped asking for a list of 70 issues. She asked what to fix first. The assistant ranked the findings, grouped them by template and drafted the developer ticket."],
+   ["Until finally", "Client reports, tickets and Monday check-ins drew on the same data across every site, with no dashboard in between."]
+  ],
+  "short": "Connect sus.bot, and your assistant can see your site. Ask what is broken, what to fix first and whether the fix worked."
+ },
+ "modules": [
+  {
+   "slug": "seo", "key": "seo", "name": "SEO",
+   "title": "SEO audit your AI assistant can read",
+   "description": "Crawl-based SEO checks grouped by template. Ask your assistant which technical mistakes hold your pages back.",
+   "h1": "Find the technical mistakes that hide good content",
+   "intro": "Pages that cannot be crawled, sitemaps that list dead URLs, duplicate titles and slow templates cost rankings. They also eat the week of whoever has to find them.",
+   "for": "in-house SEO managers and site owners",
+   "problem": "You spend the week finding problems instead of fixing them. A traffic drop shows up in the monthly report, after the damage.",
+   "points": ["Crawlability, indexing settings, robots.txt and sitemaps", "Titles, descriptions, headings and canonical tags", "Redirects, status codes and broken internal links", "Findings grouped by template and ranked by impact"],
+   "ask": "What changed in indexing since last month, and which template causes most of it?",
+   "success": "You spot an issue the day it appears and report wins instead of losses.",
+   "story_title": "Tom, in-house SEO manager",
+   "story": "Tom used to spend Mondays hunting for what broke. Now he asks his assistant for a ranked list and spends the week on strategy."
+  },
+  {
+   "slug": "content", "key": "content", "name": "Content quality",
+   "title": "Content quality audit: update, merge or remove",
+   "description": "Find outdated, thin and duplicate pages and broken links. Ask your assistant what to update, merge or remove.",
+   "h1": "Know which pages to update, merge or remove",
+   "intro": "Every page you publish stays online, and some get worse. Old prices, dead links, three posts for one keyword and a news item from 2022 all tell visitors the site is not looked after.",
+   "for": "content leads, agencies and small teams that publish every week",
+   "problem": "Small teams publish fast and never get time to clean up. A donor or customer finds the page from 2021 before you do.",
+   "points": ["Duplicate and copied titles and descriptions", "Thin pages with almost no text", "Posts that compete for the same topic", "Broken links and stale pages"],
+   "ask": "Which pages should we update, merge or remove, and in what order?",
+   "success": "Each page says one clear thing, and the important ones are easy to find.",
+   "story_title": "Amira, content lead at an NGO",
+   "story": "Amira's team publishes every week. sus.bot tells her assistant which old pages are letting them down, so the site stays as current as the cause."
+  },
+  {
+   "slug": "qa", "key": "qa", "name": "Quality assurance",
+   "title": "Website QA after every release",
+   "description": "Crawl the whole site after a release or a migration and compare it with the last crawl. Ask your assistant whether anything broke.",
+   "h1": "Did today's release break anything?",
+   "intro": "You test what you changed. Nobody tests the rest. A plugin update can break a template, a menu link or a checkout step three clicks away from the page you touched.",
+   "for": "developers, shop owners, web managers and CTOs who rely on outside agencies",
+   "problem": "You learn something broke when a customer emails a screenshot. Customers should not be your testers.",
+   "points": ["404s, redirect chains and broken images", "Forms and checkout steps that return errors", "Changes since the last crawl, page by page", "Checks after a migration, a plugin update or an agency delivery"],
+   "ask": "Crawl the site again and tell me what is different from the last crawl.",
+   "success": "Problems are caught within hours of a release, before customers notice.",
+   "story_title": "Lukas, e-commerce operations lead",
+   "story": "After every release, Lukas asks one question: did we break anything? His assistant checks the whole shop and answers before customers can.",
+   "extra_title": "Where teams use it",
+   "extra": [
+    "After a release: a fresh crawl compared with the last one shows new 404s, form errors and images that no longer load.",
+    "After a migration: old URLs, redirect chains, insecure http images and a robots.txt that still carries staging rules. A loaded homepage does not mean a finished migration.",
+    "In peak season: discontinued products still linked from a gift guide, missing product images, a slow category page. Re-check each morning.",
+    "On large sites: broken links grouped by faculty or team, so each editor gets only their own pages.",
+    "After an agency delivery: an independent crawl that shows what changed and which release introduced it, so \"done\" can be checked."
+   ]
+  },
+  {
+   "slug": "accessibility", "key": "accessibility", "name": "Accessibility",
+   "title": "Accessibility audit grouped by template",
+   "description": "Find missing alt text, unlabelled fields, contrast failures and mouse-only controls. Fix a template once and clear many pages.",
+   "h1": "See where visitors get stuck before they write in",
+   "intro": "You cannot see barriers you have never had to face. Some visitors meet them on every page: images without alt text, buttons that need a mouse, grey text on grey, form fields with no label.",
+   "for": "digital leads, municipal and public service web teams, agencies",
+   "problem": "You do not know where you stand and you worry that someone cannot buy a ticket or submit a form. The site looks fine to the people who built it.",
+   "points": ["Missing alt text, unlabelled form fields and low contrast", "Controls that do not work with a keyboard", "Findings grouped by template, so one fix clears many pages", "A re-check after each publish"],
+   "ask": "Which templates cause most of the accessibility errors, and what do editors need to change?",
+   "success": "Barriers are caught when pages are published, and you can report progress.",
+   "note": "An automated check finds part of the barriers. It does not show that a site is accessible or compliant.",
+   "story_title": "Sofia, digital lead at a public transport operator",
+   "story": "Sofia's passengers include people who use screen readers and keyboards. Her assistant, with sus.bot connected, shows her where they would get stuck, before they do."
+  },
+  {
+   "slug": "privacy", "key": "privacy", "name": "Privacy",
+   "title": "Privacy audit: what your pages load, send and store",
+   "description": "Your cookie banner says one thing, your site may do another. List every cookie and third party, page by page.",
+   "h1": "Your cookie banner says one thing. Your site might do another.",
+   "intro": "Nobody checks what loads behind the banner: an analytics script that fires before anyone clicks accept, a video embed that contacts ad networks, a form that posts to a service nobody remembers.",
+   "for": "data protection officers, compliance leads, communications teams",
+   "problem": "You sign off on privacy but cannot see what the sites actually do. The agency's word is all you have.",
+   "points": ["Cookies and trackers set before consent", "Every third party each page contacts", "Forms that send data to other services", "Pages with no privacy policy link"],
+   "ask": "Which cookies are set before consent, and who do I need to talk to about each one?",
+   "success": "You have a dated record of what each site loads, checked again after every change.",
+   "note": "An automated check shows what to look at. It cannot certify compliance with a law.",
+   "story_title": "Marc, data protection officer at a healthcare network",
+   "story": "Marc used to rely on the web agency's word. Now he asks his assistant what the sites really send, and gets evidence he can file."
+  },
+  {
+   "slug": "security", "key": "security", "name": "Security",
+   "title": "Website security checks on every crawl",
+   "description": "Missing security headers, expiring certificates, outdated scripts and exposed files, with clear fixes for your web agency.",
+   "h1": "Put the website under the same watch as the rest of your systems",
+   "intro": "The public website is often the one system nobody watches closely. An expired certificate warning in front of a client, or an exposed file, is a poor way to find out.",
+   "for": "iT managers, small security teams, agencies that hand over sites",
+   "problem": "You run everything, and the website should not need a full-time person.",
+   "points": ["Certificates and expiry dates", "Security headers and HTTPS enforcement", "Outdated scripts and mixed content", "Exposed files and keys"],
+   "ask": "What are the weakest points on the site, and what should the agency fix first?",
+   "success": "Issues are flagged early, fixed by the agency and confirmed by a re-crawl.",
+   "story_title": "Daniel, IT manager at a law firm",
+   "story": "Daniel watches the firm's network closely. Now the website is covered too: his assistant flags weak spots and confirms the fixes."
+  },
+  {
+   "slug": "ai-readiness", "key": "ai", "name": "AI readiness",
+   "title": "AI readiness audit: can AI crawlers read your site?",
+   "description": "Check robots.txt, structure and machine-readable information for AI crawlers and answer engines.",
+   "h1": "Find out whether AI assistants can read your site",
+   "intro": "Search is shifting toward AI answers. A robots.txt that turns away AI crawlers by accident, an unclear structure or missing machine-readable information can keep a product out of them.",
+   "for": "marketing heads and product owners, especially at B2B companies",
+   "problem": "Nobody has a playbook yet, and you do not know whether your site is in the answers buyers get.",
+   "points": ["robots.txt rules for AI crawlers", "Page structure and content clarity", "Machine-readable information such as structured data and llms.txt", "What to fix first"],
+   "ask": "Which AI crawlers can reach my site, and what stops them?",
+   "success": "AI crawlers can read the site, and you know what to change next.",
+   "note": "We check access and structure. We cannot promise that an AI assistant will recommend you.",
+   "story_title": "Jonas, head of marketing at a B2B software company",
+   "story": "Jonas did not know his robots.txt was turning away AI crawlers. One question to his assistant, with sus.bot connected, showed him, and showed what to fix."
+  }
+ ]
+}

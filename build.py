@@ -46,7 +46,9 @@ WORDS = {
     "fr": {"skip": "Aller au contenu", "main": "Menu principal", "footer": "Pied de page", "vat": "Les prix sont hors TVA."},
 }
 NAV = [("/pricing/", "Pricing"), ("/checks/", "Checks"), ("/blog/", "Blog"), ("/connect/", "Connect"), ("https://docs.sitefig.net/", "Docs"), (f"{APP}/login/", "Log in")]
-FOOT = [("/go-live/", "Go-live check"), ("/watch/", "Watch"), ("/evidence/", "Evidence"), ("/portfolio/", "Portfolio"),
+FOOT = [("/seo/", "SEO"), ("/content/", "Content quality"), ("/qa/", "Quality assurance"), ("/accessibility/", "Accessibility"),
+        ("/privacy-audit/", "Privacy audit"), ("/security/", "Security"), ("/ai-readiness/", "AI readiness"),
+        ("/go-live/", "Go-live check"), ("/watch/", "Watch"), ("/evidence/", "Evidence"), ("/portfolio/", "Portfolio"),
         ("/checklist/", "Checklist"), ("/your-data/", "What we keep"), (f"{APP}/privacy/", "Privacy"), (f"{APP}/terms/", "Terms"), ("/contact/", "Contact")]
 # Google Tag Manager, as the owner supplied it (2026-12-18).
 GTM = """<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TBBNJP25"></script>
@@ -56,6 +58,7 @@ GTM = """<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TBBNJ
   gtag('js', new Date());
 </script>"""
 SITEMAP = []
+LIVE_CHECKS = []
 CSS_NAME = "site.css"
 SQ = '<span aria-hidden="true"><i class="sq"></i><i class="sq"></i></span>'
 
@@ -257,7 +260,7 @@ FIRST = ["seo.title", "seo.status_and_redirects", "seo.indexability", "qa.broken
          "seo.sitemap", "security.tls", "security.https_enforcement", "security.mixed_content", "privacy.consent_banner",
          "privacy.cookies", "privacy.trackers", "accessibility.contrast", "accessibility.automated", "security.headers"]
 MODULES = {"seo": "Search", "qa": "Quality", "security": "Security", "accessibility": "Accessibility",
-           "privacy": "Privacy", "ai": "AI readiness"}
+           "privacy": "Woman at a laptop in a school office, chin on her hand, a bulletin board behind her.", "ai": "AI readiness"}
 
 
 def release_week(audits):
@@ -359,6 +362,7 @@ def check_pages(audits, rules, mapping):
         page(f"/checks/{slug}/", f"{a['name']}: check and fix", (first or f"How to check and fix {a['name'].lower()}.")[:150],
              doc(f"checks/{slug}.md", body) + tail)
         live.append((a["module"], a["name"], f"/checks/{slug}/"))
+        LIVE_CHECKS.append((a["module"], a["name"], f"/checks/{slug}/"))
         KEYS[f"/checks/{slug}/"] = " ".join([a["name"], MODULES[a["module"]], a["id"].replace(".", " ").replace("_", " "), *labels])
     body = ('<section class="hero stack"><p class="lbl">Checks · 156 audits</p><h1>What sus.bot checks</h1>'
             '<p class="lead">Each page explains one check, what a failure costs and how to fix it.</p></section>')
@@ -401,18 +405,77 @@ def blog():
     return len(posts)
 
 
-MODS = [("search", "Search", "Titles, canonical tags, redirects, indexability, sitemaps"),
-        ("file-text", "Content", "Quality checks on what you publish"),
-        ("unlink", "Quality", "Broken links, 404 pages, prices that disagree"),
-        ("accessibility", "Accessibility", "WCAG checks, page by page"),
-        ("shield-check", "Privacy", "Consent, cookies and trackers"),
-        ("lock-keyhole", "Security", "TLS, HTTPS, headers, exposed files"),
-        ("sparkles", "AI readiness", "AI crawlers in robots.txt, llms.txt")]
+MODS = [("search", "Search", "Titles, canonical tags, redirects, indexability, sitemaps", "/seo/"),
+        ("file-text", "Content", "Quality checks on what you publish", "/content/"),
+        ("unlink", "Quality", "Broken links, 404 pages, prices that disagree", "/qa/"),
+        ("accessibility", "Accessibility", "WCAG checks, page by page", "/accessibility/"),
+        ("shield-check", "Privacy", "Consent, cookies and trackers", "/privacy-audit/"),
+        ("lock-keyhole", "Security", "TLS, HTTPS, headers, exposed files", "/security/"),
+        ("sparkles", "AI readiness", "AI crawlers in robots.txt, llms.txt", "/ai-readiness/")]
+MODDATA = json.loads((HERE / "content" / "modules.json").read_text())
+ALT = {
+    "seo": "Man in a sweater at a standing desk, working on a monitor that shows site structure diagrams.",
+    "content": "Two colleagues at a desk look at a laptop together, a whiteboard and plants behind them.",
+    "qa": "Man in a hooded top holding a mug and typing on a laptop, shelves of shipping boxes behind him.",
+    "accessibility": "Woman in a green shirt typing on a laptop, a monitor with a chat window beside her.",
+    "privacy": "Woman at a laptop in a school office, resting her chin on her hand, a bulletin board with notices behind her.",
+    "security": "Man at a desk with two monitors and a keyboard, a server rack in the corner behind him.",
+    "ai-readiness": "Man in a suit working on a laptop at a desk in a high-rise office with city views.",
+}
+CAPTION = "Illustration made with AI. The person shown is not a customer."
 
 
 def modules_grid():
     return '<ul class="cells">' + "".join(
-        f'<li><span class="hd">{icon(i)}<b>{e(n)}</b></span><small>{e(w)}</small></li>' for i, n, w in MODS) + "</ul>"
+        f'<li><span class="hd">{icon(i)}<b><a href="{h}">{e(n)}</a></b></span><small>{e(w)}</small></li>' for i, n, w, h in MODS) + "</ul>"
+
+
+def figure(key):
+    return (f'<figure class="photo hero-media"><img src="/img/{key}.jpg" alt="{e(ALT[key])}" width="720" height="960" fetchpriority="high">'
+            f'<figcaption>{e(CAPTION)}</figcaption></figure>')
+
+
+def story_blocks(steps):
+    return "".join(f"<h3>{e(k)}</h3><p>{e(v)}</p>" for k, v in steps)
+
+
+def connect_story():
+    c = MODDATA["connect"]
+    return (f"<h2>{e(c['story_title'])}</h2><p class=\"muted\">This person is invented to show a typical case. It is not a customer.</p>"
+            + story_blocks(c["story"]) + f"<p><strong>{e(c['short'])}</strong></p>")
+
+
+def module_pages():
+    assert len(set(ALT.values())) == len(ALT) and all(0 < len(v) <= 125 for v in ALT.values()), "alt text: unique and 1 to 125 characters"
+    s = APP + "/signup/"
+    for m in MODDATA["modules"]:
+        path = "/privacy-audit/" if m["slug"] == "privacy" else f"/{m['slug']}/"
+        key = m["slug"]
+        if m["key"] == "content":
+            mine = [x for x in LIVE_CHECKS if re.search(r"title|description|duplicate|thin|stale|content|broken-links|heading", x[2])]
+        else:
+            mine = [x for x in LIVE_CHECKS if x[0] == m["key"]]
+        hero = (f'<section class="row hero"><div class="col" style="justify-content:center;gap:var(--space-6)"><p class="lbl">{e(m["name"])} · for {e(m["for"])}</p>'
+                f'<h1>{e(m["h1"])}</h1><p class="lead">{e(m["intro"])}</p>'
+                f'<div class="actions"><a class="btn" data-size="lg" href="{s}">Check your site free</a><a href="/connect/">How it connects</a></div></div>'
+                f'{figure(key)}</section>')
+        problem = win("problem.txt", f'<div class="pad-lg col"><h2>The problem.</h2><p>{e(m["problem"])}</p></div>')
+        check = win("what-we-check.txt", '<div class="pad-lg col"><h2>What we check.</h2><ul>' + "".join(f"<li>{e(p)}</li>" for p in m["points"]) + "</ul>"
+                    + (f'<p class="muted">{e(m["note"])}</p>' if m.get("note") else "") + "</div>")
+        steps = win("three-steps.txt", '<div class="pad-lg col"><h2>Three steps.</h2><ol><li>Connect sus.bot to your AI assistant.</li>'
+                    f'<li>Ask what is wrong. For example: {e(m["ask"])}</li><li>Fix what matters first, then ask for a re-crawl to confirm.</li></ol></div>')
+        success = win("success.txt", f'<div class="pad-lg col"><h2>What success looks like.</h2><p>{e(m["success"])}</p></div>')
+        extra = ""
+        if m.get("extra"):
+            extra = win("where-teams-use-it.txt", f'<div class="pad-lg col"><h2>{e(m["extra_title"])}.</h2><ul>' + "".join(f"<li>{e(x)}</li>" for x in m["extra"]) + "</ul></div>")
+        persona = win("example.txt", f'<div class="pad-lg col"><h2>Example: {e(m["story_title"])}.</h2><p>{e(m["story"])}</p><p class="muted">This person is invented to show a typical case. It is not a customer.</p></div>')
+        listing = ""
+        if mine:
+            listing = win(f"checks · {len(mine)}", '<ul class="cells">' + "".join(f'<li><a href="{h}">{e(t)}</a></li>' for _, t, h in mine) + "</ul>")
+        body = (hero + f'<section class="grid">{problem}{check}</section><section class="grid">{steps}{success}</section>'
+                + (f"<section>{extra}</section>" if extra else "") + f"<section>{persona}</section>" + (f'<section><h2 class="lbl">Checks in this module</h2>{listing}</section>' if listing else "")
+                + band("Check your site free.", "Enter a domain · free to start", "free"))
+        page(path, m["title"], m["description"], body)
 
 
 STORIES = [
@@ -432,9 +495,9 @@ def home():
                 ("privacy", "consent · cookies"), ("security", "TLS · headers"), ("ai", "crawlers · llms.txt")])
             + '<div class="l ok">_ ready. connect your assistant.</div></div>')
     hero = (f'<section class="row hero"><div class="col" style="justify-content:center;gap:var(--space-6)"><p class="lbl">Free · Website quality control</p>'
-            '<h1>What is wrong with your website?</h1>'
-            '<p class="lead">Find out for free. sus.bot crawls your site and checks it on 156 points: search, content, quality, accessibility, privacy, security and AI readiness. '
-            'You connect the results to Claude or another MCP app and ask what to fix first.</p>'
+            '<h1>Your site, sorted.</h1>'
+            '<p class="lead">Your AI assistant is good at planning and writing, but it cannot see your website. sus.bot crawls your site and checks it on 156 points. '
+            'Connect the results to Claude or another MCP app, then ask what is wrong, what to fix first and whether the fix worked.</p>'
             f'<div class="actions"><a class="btn" data-size="lg" href="{s}">Check your site free</a><span class="mono muted">Enter a domain · free to start</span></div></div>'
             f'<div class="bev col" style="flex:1 1 400px;gap:0;align-self:center"><div class="tb"><span>crawl.cfg</span>{SQ}</div>{term}</div></section>')
     steps = ["Create a free account and add your domain.", "Press Crawl now. We crawl the public pages and run the checks.",
@@ -446,7 +509,7 @@ def home():
     cards = ('<section class="grid">'
              + win("02 · Free", '<div class="pad"><h3>All seven areas, free.</h3><p>The free plan covers search, content, quality, accessibility, privacy, security and AI readiness. It starts when you press Crawl now.</p></div>')
              + win("03 · Ask", '<div class="pad"><h3>Ask in plain language.</h3><ul class="plain" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--space-2);font-family:var(--font-mono);font-size:var(--text-sm)">'
-                   "<li>■ What should I fix first?</li><li>■ Which pages are noindex?</li><li>■ Which trackers load before consent?</li></ul></div>")
+                   "<li>■ What should I fix first, and why?</li><li>■ Did today's release break anything?</li><li>■ Which trackers load before consent?</li><li>■ Can AI crawlers read this site?</li></ul></div>")
              + win("04 · Yours", '<div class="pad"><h3>Your data stays yours.</h3><p>Results stay in your account until you delete the project or the account. Keys, connections, DNS records, team members, billing and deletions are handled in the app only.</p>'
                    '<p><a href="/your-data/">What we keep</a></p></div>')
              + "</section>")
@@ -566,6 +629,7 @@ def story_page(slug):
 
 def fixed_pages(live):
     page("/", "Website audits your AI assistant can read", "SEO, quality, accessibility, privacy and security checks, connected to the AI assistant you already use.", home())
+    module_pages()
     page("/pricing/", "Pricing", "Free to start. Planned prices: go-live check 49 EUR once, Watch 19, Evidence 79, Portfolio 199 EUR per month.", pricing())
     for slug in STORY_PAGES:
         story_page(slug)
@@ -592,7 +656,7 @@ def fixed_pages(live):
             "<h2>Other apps</h2><p>Any app that supports remote MCP connectors takes the same address. If it cannot sign in with a browser, make an access token in your account settings and put it in the app's settings, never in a chat.</p>"
             "<h2>What it can do</h2><p>Read your projects, incidents and audits. With your permission, ask for a crawl, record decisions and change a site's settings. Keys, connections, DNS records, team members, billing and deletions stay in the app.</p>"
             f'<p><a class="btn" href="{APP}/signup/">Create a free account</a></p>')
-    page("/connect/", "Connect your assistant", "Connect Claude or another MCP app to your sus.bot results.", doc("connect.md", body))
+    page("/connect/", "Connect your assistant", "Connect Claude or another MCP app to your sus.bot results.", doc("connect.md", body + connect_story()))
     page("/install/", "Connect your assistant", "Connect Claude or another MCP app to your sus.bot results.",
          doc("install.md", '<h1>Connect your assistant</h1><p>This page moved to <a href="/connect/">Connect your assistant</a>.</p>'), index=False)
     body = ("<h1>What we keep</h1><p>sus.bot crawls the public pages of the sites you add and keeps the results in your account. The full text is in the <a href=\"" + APP + "/privacy/\">privacy policy</a>.</p>"
@@ -612,13 +676,14 @@ def main():
     shutil.rmtree(DIST, ignore_errors=True)
     DIST.mkdir(parents=True)
     shutil.copytree(ASSETS / "fonts", DIST / "fonts")
+    shutil.copytree(ASSETS / "img", DIST / "img")
     css = (ASSETS / "fonts.css").read_text().replace("url(/fonts/", "url(fonts/") + (ASSETS / "site.css").read_text()
     # The name carries a hash of the content, so a page never pairs with an older stylesheet from a cache (GitHub Pages caches for hours).
     global CSS_NAME
     CSS_NAME = f"site.{hashlib.sha256(css.encode()).hexdigest()[:8]}.css"
     (DIST / CSS_NAME).write_text(css)
     (DIST / "site.css").write_text(css)   # for pages cached before the hashed name
-    (DIST / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#121316"/><rect x="8" y="8" width="16" height="16" fill="#ffd60a"/></svg>')
+    (DIST / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#222222"/><rect x="8" y="8" width="16" height="16" fill="#D55E00"/></svg>')
     (DIST / ".nojekyll").write_text("")
     (DIST / "CNAME").write_text("www.sitefig.net\n")
     audits, rules, mapping = load()
