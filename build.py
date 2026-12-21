@@ -357,13 +357,13 @@ def check_pages(audits, rules, mapping):
                 f'<li><a href="{e(x["url"])}">{e(x["citation"])}</a>: {e(x["name"])}</li>' for x in mapping[a["id"]][:8]) + "</ul>"
             body += "<p>An automated check cannot show that a site complies. It shows what to look at.</p>"
         first = next((clean(r.get("report", {}).get("what_it_costs_you")) for r in found if clean(r.get("report", {}).get("what_it_costs_you"))), "")
-        tail = band("Check your own site.", "Create a free account and run this check on your own site.", "free")
+        tail = band("Check your own site.", "free")
         page(f"/checks/{slug}/", f"{a['name']}: check and fix", (first or f"How to check and fix {a['name'].lower()}.")[:150],
              doc("Check", body) + tail)
         live.append((a["module"], a["name"], f"/checks/{slug}/"))
         LIVE_CHECKS.append((a["module"], a["name"], f"/checks/{slug}/"))
         KEYS[f"/checks/{slug}/"] = " ".join([a["name"], MODULES[a["module"]], a["id"].replace(".", " ").replace("_", " "), *labels])
-    body = ('<section class="hero stack"><p class="lbl">Checks · 156 audits</p><h1>What sus.bot checks</h1>'
+    body = ('<section class="hero stack"><h1>What sus.bot checks</h1>'
             '<p class="lead">Each page explains one check, what a failure costs and how to fix it.</p></section>')
     body += FINDER
     body += '<div id="by-module" class="col" style="gap:var(--space-8)">'
@@ -377,8 +377,8 @@ def check_pages(audits, rules, mapping):
     return len(live), {h for _, _, h in live}
 
 
-def band(title, text, plan, lang="en"):
-    return (f'<section class="bev band"><div><h2>{e(title)}</h2><p class="mono">{e(text)}</p></div>'
+def band(title, plan, lang="en"):
+    return (f'<section class="bev band"><div><h2>{e(title)}</h2></div>'
             f'<a class="btn" data-size="lg" href="{start(plan)}">{e(CTA[lang][0])}</a></section>')
 
 
@@ -395,7 +395,7 @@ def blog():
                 f"<article><h1>{e(meta['title'])}</h1>{markdown(md)}</article>"
                 f"<p class=\"actions\">{cta(meta.get('cta', 'free'), lang)} <a href=\"/pricing/\">{CTA[lang][2]}</a></p>")
         page(f"/blog/{meta['slug']}/", meta["title"], meta["description"], doc("Blog", body), lang)
-    body = '<section class="hero stack"><p class="lbl">Blog</p><h1>How to launch, watch and document a website.</h1></section><ul class="list">'
+    body = '<section class="hero stack"><h1>How to launch, watch and document a website.</h1></section><ul class="list">'
     for meta, _ in sorted(posts, key=lambda p: -int(p[0].get("week", 1))):
         lang = f' lang="{meta["lang"]}"' if meta.get("lang", "en") != "en" else ""
         body += (f'<li><article{lang} class="bev"><div class="tb"><span>Blog</span>{SQ}</div><div class="pad"><h2><a href="/blog/{e(meta["slug"])}/">{e(meta["title"])}</a></h2>'
@@ -455,8 +455,8 @@ def module_pages():
             mine = [x for x in LIVE_CHECKS if re.search(r"title|description|duplicate|thin|stale|content|broken-links|heading", x[2])]
         else:
             mine = [x for x in LIVE_CHECKS if x[0] == m["key"]]
-        hero = (f'<section class="row hero"><div class="col" style="justify-content:center;gap:var(--space-6)"><p class="lbl">{e(m["name"])} · for {e(m["for"])}</p>'
-                f'<h1>{e(m["h1"])}</h1><p class="lead">{e(m["intro"])}</p>'
+        hero = (f'<section class="row hero"><div class="col" style="justify-content:center;gap:var(--space-6)">'
+                f'<h1>{e(m["h1"])}</h1><p class="lead">{e(m["intro"])}</p><p class="muted">For {e(m["for"])}.</p>'
                 f'<div class="actions"><a class="btn" data-size="lg" href="{s}">Check your site free</a><a href="/connect/">How it connects</a></div></div>'
                 f'{figure(key)}</section>')
         problem = win("Problem", f'<div class="pad-lg col"><h2>The problem.</h2><p>{e(m["problem"])}</p></div>')
@@ -473,8 +473,8 @@ def module_pages():
         if mine:
             listing = win(f"checks · {len(mine)}", '<ul class="cells">' + "".join(f'<li><a href="{h}">{e(t)}</a></li>' for _, t, h in mine) + "</ul>")
         body = (hero + f'<section class="grid">{problem}{check}</section><section class="grid">{steps}{success}</section>'
-                + (f"<section>{extra}</section>" if extra else "") + f"<section>{persona}</section>" + (f'<section><h2 class="lbl">Checks in this module</h2>{listing}</section>' if listing else "")
-                + band("Check your site free.", "Create a free account and run your first crawl.", "free"))
+                + (f"<section>{extra}</section>" if extra else "") + f"<section>{persona}</section>" + (f'<section><h2>Checks in this module</h2>{listing}</section>' if listing else "")
+                + band("Check your site free.", "free"))
         page(path, m["title"], m["description"], body)
 
 
@@ -488,19 +488,18 @@ STORIES = [
 
 def home():
     s = APP + "/signup/"
-    chat = ('<figure class="chat" aria-label="Example conversation with an AI assistant"><div class="chat-top"><span class="chat-dot" aria-hidden="true"></span>'
-            '<span>Your AI assistant</span><span class="chat-tag">sus.bot connected</span></div><div class="chat-body">'
+    chat = ('<figure class="chat" aria-label="Example conversation with an AI assistant"><div class="chat-top"><span>Your AI assistant</span></div><div class="chat-body">'
             '<p class="msg me"><span class="who">You</span>What should I fix first?</p>'
             '<p class="tool"><span aria-hidden="true">&#9656;</span> Read from sus.bot: incidents of your latest crawl</p>'
             '<div class="msg bot"><span class="who">Assistant</span><p>Start with what keeps pages out of search:</p>'
             '<ol><li>Pages set to noindex by their template</li><li>A sitemap that lists URLs returning 404</li><li>Analytics that load before the visitor chooses</li></ol>'
             '<p>I can write the ticket for the first one.</p></div></div>'
             '<figcaption>Example conversation, not real data.</figcaption></figure>')
-    hero = (f'<section class="row hero"><div class="col" style="justify-content:center;gap:var(--space-6)"><p class="lbl">Free · Website quality control</p>'
+    hero = (f'<section class="row hero"><div class="col" style="justify-content:center;gap:var(--space-6)">'
             '<h1>Your site, sorted.</h1>'
             '<p class="lead">Your AI assistant is good at planning and writing, but it cannot see your website. sus.bot crawls your site and checks it on 156 points. '
             'Connect the results to Claude or another MCP app, then ask what is wrong, what to fix first and whether the fix worked.</p>'
-            f'<div class="actions"><a class="btn" data-size="lg" href="{s}">Check your site free</a><span class="mono muted">Free to start</span></div></div>'
+            f'<div class="actions"><a class="btn" data-size="lg" href="{s}">Check your site free</a></div></div>'
             f'<div class="col" style="flex:1 1 400px;align-self:center">{chat}</div></section>')
     steps = ["Create a free account and add your domain.", "Press Crawl now. We crawl the public pages and run the checks.",
              f"Add the connector {APP}/mcp to Claude or another MCP app and sign in.", "Ask what to fix first."]
@@ -520,14 +519,14 @@ def home():
         f'<li class="bev plan"><div class="tb"><span>Plan</span>{SQ}</div><div class="pad"><h3>{e(q)}</h3><p>{e(t)}</p>'
         f'<p class="mono muted">{e(price_text(BY[plan]))}</p><div class="go"><a class="btn" data-variant="secondary" data-full href="/{slug}/">See {e(BY[plan]["name"])}</a></div></div></li>'
         for slug, plan, q, t in STORIES)
-    ladder = (f'<section class="col"><p class="lbl">More plans</p><h2>Four more questions, four more plans.</h2>'
+    ladder = (f'<section class="col"><h2>Four more questions, four more plans.</h2>'
               f'<p class="muted mono">Prices include VAT.</p><ul class="grid grid4" style="align-items:stretch">{nxt}</ul></section>')
-    return hero + how + cards + checks + ladder + band("Check your site free.", "Create a free account and run your first crawl.", "free")
+    return hero + how + cards + checks + ladder + band("Check your site free.", "free")
 
 
 PLAN_ROWS = {
-    "free": [("Billing", "Free"), ("Crawl", "When you press Crawl now"), ("Fix steps", "Every finding"), ("Assistant", "Connector")],
-    "golive": [("Billing", "49 EUR once"), ("Pages", "Up to 500"), ("Crawl", "At once"), ("Fix list", "In launch order")],
+    "free": [("Crawl", "When you press Crawl now"), ("Fix steps", "Every finding"), ("Assistant", "Connector")],
+    "golive": [("Pages", "Up to 500"), ("Crawl", "At once"), ("Fix list", "In launch order")],
     "watch": [("Pages", "500 a month"), ("Crawl", "Every month"), ("Changes", "Since last crawl"), ("Fixes", "Verified")],
     "evidence": [("Pages", "1,000 a month"), ("Crawl", "Every month"), ("Evidence file", "Dated"), ("Law links", "Per finding")],
     "portfolio": [("Pages", "5,000 a month"), ("Sites", "Many, side by side"), ("Evidence", "Per client"), ("Crawl", "Every month")],
@@ -576,7 +575,7 @@ def pricing():
         extra = [("Yearly", f'€{o["year"]:,} · 2 months free')] if "year" in o else []
         rows = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in PLAN_ROWS[o["id"]] + extra)
         badge = '<span class="badge" data-tone="accent" data-dot>Our pick</span>' if pref else ""
-        soon = "" if o["id"] == "free" else '<span class="mono muted">Prices include VAT.</span>'
+        soon = ""
         label = "Start free" if o["id"] == "free" else f"Choose {o['name']}"
         variant = "" if pref or o["id"] == "free" else ' data-variant="secondary"'
         cards += (f'<li class="bev plan{" pref" if pref else ""}"><div class="tb"><span>Plan</span>{SQ}</div><div class="pad">'
@@ -585,9 +584,9 @@ def pricing():
                   f'<p class="price">{price} <small>{e(unit)}</small></p><dl class="ins kv">{rows}</dl>'
                   f'<div class="go">{soon}<a class="btn" data-full{variant} href="{APP}/signup/">{label}</a>'
                   f'<a class="mono" href="{"/" if o["id"] == "free" else "/" + ("go-live" if o["id"] == "golive" else o["id"]) + "/"}">See what is included</a></div></div></li>')
-    head = ('<section class="row hero" style="align-items:flex-end;justify-content:space-between"><div class="col" style="gap:var(--space-4)"><p class="lbl">Pricing · EUR, including VAT</p>'
-            '<h1>Find problems before your visitors do.</h1><p class="lead">Every plan checks all seven areas. Start free today. Pay once to launch with confidence, or monthly so nothing slips back in unseen.</p></div>'
-            '<div class="ins actions" style="padding:var(--space-3) var(--space-4)"><span class="badge" data-tone="accent">Yearly</span><span class="mono">Pay for 10 months. Use 12.</span></div></section>')
+    head = ('<section class="row hero" style="align-items:flex-end;justify-content:space-between"><div class="col" style="gap:var(--space-4)">'
+            '<h1>Find problems before your visitors do.</h1><p class="lead">Every plan checks all seven areas. Start free today. Pay once before a launch, or monthly so nothing slips back in unseen.</p><p class="muted">All prices include VAT.</p></div>'
+            '<div class="ins actions" style="padding:var(--space-3) var(--space-4)"><span class="mono">Pay for 10 months. Use 12.</span></div></section>')
     faq = faq_section(FAQ)
     custom = (f'<section class="bev band"><div><h2>Need a custom plan?</h2><p>More sites or a bigger crawl budget: tell us what you run.</p></div>'
               f'<a class="btn" data-variant="secondary" data-size="lg" href="mailto:support@sitefig.eu">support@sitefig.eu</a></section>')
@@ -602,7 +601,7 @@ STORY_PAGES = {
         steps=["Add the domain and press Crawl now.", "Connect your assistant.", "Ask: what blocks the launch?", "Fix, then run it again to verify."],
         leftovers=["A noindex left on from the test site", "Broken links and a 404 page that answers 200", "A sitemap and robots.txt that contradict each other", "Trackers that load before the visitor has chosen", "Redirects missing after a relaunch"],
         question="Do you plan to keep watching after launch?", nxt=("watch", "Watch: what changed since last month?"),
-        note="The 49 EUR counts toward a yearly plan, so you never pay twice."),
+        note=""),
     "watch": dict(plan="watch", label="Watch · after you launch", h1="What changed since last month?",
         lead="A fresh crawl every month for 500 pages. Your assistant tells you what is new, what is fixed and what came back.",
         who="Your site is live and you do not want to find out from a customer that something broke. You own the site or look after its content.",
@@ -610,7 +609,7 @@ STORY_PAGES = {
         steps=["Choose how often the site is crawled.", "Ask what changed since the last crawl.", "Fix what is new.", "Ask your assistant to verify the fix."],
         leftovers=["A page set to noindex by a plugin update", "A new broken link from an edited menu", "A tracker added by a tag change", "A certificate close to expiry"],
         question="Does a legal finding appear, or does someone ask what you checked?", nxt=("evidence", "Evidence: can you show what you checked, and when?"),
-        note="Yearly gives you 2 months free."),
+        note=""),
     "evidence": dict(plan="evidence", label="Evidence · for privacy and compliance owners", h1="Can you show what you checked, and when?",
         lead="Every crawl comes with a dated evidence file. Findings link to the standard or law article they relate to.",
         who="You are a data protection officer or a compliance lead at an EU company and need a record, not a promise.",
@@ -626,7 +625,7 @@ STORY_PAGES = {
         steps=["Add each client site.", "Crawl them on a schedule.", "Ask which client has the most blockers.", "Send each client its own fix list and evidence."],
         leftovers=["The same template fault on many client sites", "A change that broke several sites at once", "A client site that slipped since last month"],
         question="Need more sites or a bigger crawl budget?", nxt=("pricing", "Tell us what you run"),
-        note="Prices include VAT."),
+        note=""),
 }
 
 
@@ -635,7 +634,7 @@ def story_page(slug):
     o = BY[d["plan"]]
     s = APP + "/signup/"
     nxt_slug, nxt_text = d["nxt"]
-    hero = (f'<section class="row hero"><div class="col" style="justify-content:center;gap:var(--space-6)"><p class="lbl">{e(d["label"])}</p><h1>{e(d["h1"])}</h1>'
+    hero = (f'<section class="row hero"><div class="col" style="justify-content:center;gap:var(--space-6)"><h1>{e(d["h1"])}</h1>'
             f'<p class="lead">{e(d["lead"])}</p><div class="actions"><a class="btn" data-size="lg" href="{s}">Choose {e(o["name"])}</a>'
             f'<span class="mono muted">{"Prices include VAT. One payment, no subscription." if o["id"] == "golive" else "Prices include VAT. Cancel in one click."}</span></div></div>'
             f'<div class="bev plan" style="flex:1 1 340px;align-self:center"><div class="tb"><span>Plan</span>{SQ}</div><div class="pad">'
@@ -649,9 +648,9 @@ def story_page(slug):
     finds = win("Findings", '<div class="pad-lg col"><h2>What it tends to find.</h2><ul style="margin:0;padding-left:1.4rem;display:flex;flex-direction:column;gap:var(--space-2)">'
                 + "".join(f"<li>{e(t)}</li>" for t in d["leftovers"]) + "</ul></div>")
     href = "/pricing/" if nxt_slug == "pricing" else f"/{nxt_slug}/"
-    after = (f'<section class="bev band"><div><h2>{e(d["question"])}</h2><p class="mono">{e(d["note"])}</p></div>'
+    after = (f'<section class="bev band"><div><h2>{e(d["question"])}</h2>{f'<p class="mono">{e(d["note"])}</p>' if d["note"] else ""}</div>'
              f'<a class="btn" data-variant="secondary" data-size="lg" href="{href}">{e(nxt_text)}</a></section>')
-    body = hero + f'<section class="grid">{who}{gets}</section><section class="grid">{steps}{finds}</section>' + after + band("Start with a free check.", "Create a free account and run your first crawl.", "free")
+    body = hero + f'<section class="grid">{who}{gets}</section><section class="grid">{steps}{finds}</section>' + after + band("Start with a free check.", "free")
     page(f"/{slug}/", o["name"], f"{d['h1']} {d['lead']}"[:155], body)
 
 
@@ -675,7 +674,7 @@ def fixed_pages(live):
             body += f'<li><a href="{href}">{e(text)}</a></li>' if href in live else f"<li>{e(text)}</li>"
         body += "</ul>"
     page("/checklist/", "Website launch checklist", "A go-live checklist for websites, with how to check and fix every line.",
-         doc("Checklist", body) + band("Run the list against your site.", "Free to start · cancel in one click", "free"))
+         doc("Checklist", body) + band("Run the list against your site.", "free"))
     mcp = f"{APP}/mcp"
     body = ("<h1>Connect your assistant</h1><p>The connector lets an AI app read your audit results and, if you allow it, change settings in your account. You sign in with the account that owns your projects.</p>"
             "<h2>Claude</h2><ol><li>Open Customize, then Connectors, then Add custom connector.</li>"
