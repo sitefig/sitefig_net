@@ -533,9 +533,10 @@ PLAN_ROWS = {
     "portfolio": [("Pages", "5,000 a month"), ("Sites", "Many, side by side"), ("Evidence", "Per client"), ("Crawl", "Every month")],
 }
 FAQ = [("What do I need?", "An account on app.sitefig.net and an AI app that supports remote MCP connectors, such as Claude. A paid assistant plan is recommended for large sites."),
-       ("Is it free?", "You can start free. Billing for the paid plans is not open yet, so the prices here are the planned ones."),
-       ("Can I cancel?", "Yes, in one click, once billing is open. Yearly billing costs ten months."),
-       ("Is the go-live check credited?", "Yes. The 49 EUR is credited against a yearly plan."),
+       ("Is it free?", "Yes. The free plan checks all seven areas and starts when you press Crawl now. Paid plans open soon, and the prices here are the ones we plan to charge."),
+       ("Can I cancel?", "Yes, in one click, once billing is open. You decide each month or each year whether to stay."),
+       ("Is the go-live check credited?", "Yes. The 49 EUR counts in full toward a yearly plan, so you never pay twice."),
+       ("Monthly or yearly?", "Yearly gives you 12 months for the price of 10. Watch is 190 EUR instead of 228, Evidence 790 instead of 948, Portfolio 1,990 instead of 2,388."),
        ("Do you keep my data?", "We keep your results in your account until you delete the project or the account. See what we keep."),
        ("What does an evidence file prove?", "It is a dated record of what was checked and found. It does not certify compliance.")]
 
@@ -572,11 +573,11 @@ def pricing():
         pref = o["id"] == "watch"
         price = f'€{o["once"] if o["id"] == "golive" else o.get("month", 0)}'
         unit = "once" if o["id"] == "golive" else ("" if o["id"] == "free" else "/month")
-        extra = [("Yearly", f'€{o["year"]:,}')] if "year" in o else []
+        extra = [("Yearly", f'€{o["year"]:,} · 2 months free')] if "year" in o else []
         rows = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in PLAN_ROWS[o["id"]] + extra)
-        badge = '<span class="badge" data-tone="accent" data-dot>Preferred choice</span>' if pref else ""
-        soon = "" if o["id"] == "free" else '<span class="mono muted">Billing opens soon.</span>'
-        label = "Start free" if o["id"] == "free" else "Start free for now"
+        badge = '<span class="badge" data-tone="accent" data-dot>Our pick</span>' if pref else ""
+        soon = "" if o["id"] == "free" else '<span class="mono muted">Paid billing opens soon. Your free crawl runs today.</span>'
+        label = "Start free" if o["id"] == "free" else f"Start with {o['name']}, free today"
         variant = "" if pref or o["id"] == "free" else ' data-variant="secondary"'
         cards += (f'<li class="bev plan{" pref" if pref else ""}"><div class="tb"><span>{o["id"]}.pkg</span>{SQ}</div><div class="pad">'
                   f'<div class="actions" style="justify-content:space-between;min-height:24px"><h2>{e(o["name"])}</h2>{badge}</div>'
@@ -585,8 +586,8 @@ def pricing():
                   f'<div class="go">{soon}<a class="btn" data-full{variant} href="{APP}/signup/">{label}</a>'
                   f'<a class="mono" href="{"/" if o["id"] == "free" else "/" + ("go-live" if o["id"] == "golive" else o["id"]) + "/"}">Read the story</a></div></div></li>')
     head = ('<section class="row hero" style="align-items:flex-end;justify-content:space-between"><div class="col" style="gap:var(--space-4)"><p class="lbl">Pricing · Planned prices in EUR, including VAT</p>'
-            '<h1>Pick the way you work.</h1><p class="lead">Every plan includes all seven audit areas. Start free. Pay once before a launch, or monthly to keep watch.</p></div>'
-            '<div class="ins actions" style="padding:var(--space-3) var(--space-4)"><span class="badge" data-tone="accent">Yearly</span><span class="mono">Yearly billing costs 10 months</span></div></section>')
+            '<h1>Find problems before your visitors do.</h1><p class="lead">Every plan checks all seven areas. Start free today. Pay once to launch with confidence, or monthly so nothing slips back in unseen.</p></div>'
+            '<div class="ins actions" style="padding:var(--space-3) var(--space-4)"><span class="badge" data-tone="accent">Yearly</span><span class="mono">Pay for 10 months. Use 12.</span></div></section>')
     faq = faq_section(FAQ)
     custom = (f'<section class="bev band"><div><h2>Need a custom plan?</h2><p>More sites or a bigger crawl budget: tell us what you run.</p></div>'
               f'<a class="btn" data-variant="secondary" data-size="lg" href="mailto:support@sitefig.eu">support@sitefig.eu</a></section>')
@@ -601,7 +602,7 @@ STORY_PAGES = {
         steps=["Add the domain and press Crawl now.", "Connect your assistant.", "Ask: what blocks the launch?", "Fix, then run it again to verify."],
         leftovers=["A noindex left on from the test site", "Broken links and a 404 page that answers 200", "A sitemap and robots.txt that contradict each other", "Trackers that load before the visitor has chosen", "Redirects missing after a relaunch"],
         question="Do you plan to keep watching after launch?", nxt=("watch", "Watch: what changed since last month?"),
-        note="The 49 EUR is credited against a yearly plan."),
+        note="The 49 EUR counts toward a yearly plan, so you never pay twice."),
     "watch": dict(plan="watch", label="Watch · after you launch", h1="What changed since last month?",
         lead="A fresh crawl every month for 500 pages. Your assistant tells you what is new, what is fixed and what came back.",
         who="Your site is live and you do not want to find out from a customer that something broke. You own the site or look after its content.",
@@ -609,7 +610,7 @@ STORY_PAGES = {
         steps=["Choose how often the site is crawled.", "Ask what changed since the last crawl.", "Fix what is new.", "Ask your assistant to verify the fix."],
         leftovers=["A page set to noindex by a plugin update", "A new broken link from an edited menu", "A tracker added by a tag change", "A certificate close to expiry"],
         question="Does a legal finding appear, or does someone ask what you checked?", nxt=("evidence", "Evidence: can you show what you checked, and when?"),
-        note="Yearly billing costs ten months."),
+        note="Yearly gives you 2 months free."),
     "evidence": dict(plan="evidence", label="Evidence · for privacy and compliance owners", h1="Can you show what you checked, and when?",
         lead="Every crawl comes with a dated evidence file. Findings link to the standard or law article they relate to.",
         who="You are a data protection officer or a compliance lead at an EU company and need a record, not a promise.",
@@ -635,11 +636,11 @@ def story_page(slug):
     s = APP + "/signup/"
     nxt_slug, nxt_text = d["nxt"]
     hero = (f'<section class="row hero"><div class="col" style="justify-content:center;gap:var(--space-6)"><p class="lbl">{e(d["label"])}</p><h1>{e(d["h1"])}</h1>'
-            f'<p class="lead">{e(d["lead"])}</p><div class="actions"><a class="btn" data-size="lg" href="{s}">Start free for now</a>'
-            f'<span class="mono muted">Billing opens soon</span></div></div>'
+            f'<p class="lead">{e(d["lead"])}</p><div class="actions"><a class="btn" data-size="lg" href="{s}">Start free today</a>'
+            f'<span class="mono muted">Paid billing opens soon. Your free crawl runs today.</span></div></div>'
             f'<div class="bev plan" style="flex:1 1 340px;align-self:center"><div class="tb"><span>{slug}.pkg</span>{SQ}</div><div class="pad">'
             f'<h2>{e(o["name"])}</h2><p class="mono muted" style="margin:0">For {e(o["for"])}</p><p class="price">€{o["once"] if o["id"] == "golive" else o["month"]} <small>{"once" if o["id"] == "golive" else "/month"}</small></p>'
-            f'<p class="mono muted" style="margin:0">{e("Credited against a yearly plan." if o["id"] == "golive" else f"Or €{o[chr(121) + chr(101) + chr(97) + chr(114)]:,} a year.")}</p></div></div></section>')
+            f'<p class="mono muted" style="margin:0">{e("Counts toward a yearly plan, so you never pay twice." if o["id"] == "golive" else f"Or €{o[chr(121) + chr(101) + chr(97) + chr(114)]:,} a year: 2 months free.")}</p></div></div></section>')
     who = win("who.txt", f'<div class="pad-lg col"><h2>Who it is for.</h2><p>{e(d["who"])}</p></div>')
     gets = win("what-you-get.txt", '<div class="pad-lg col"><h2>What you get.</h2><ul class="plain" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--space-2);font-family:var(--font-mono);font-size:var(--text-sm)">'
                + "".join(f"<li>■ {e(g)}</li>" for g in d["gets"]) + "</ul></div>")
