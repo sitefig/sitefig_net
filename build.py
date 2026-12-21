@@ -260,7 +260,7 @@ FIRST = ["seo.title", "seo.status_and_redirects", "seo.indexability", "qa.broken
          "seo.sitemap", "security.tls", "security.https_enforcement", "security.mixed_content", "privacy.consent_banner",
          "privacy.cookies", "privacy.trackers", "accessibility.contrast", "accessibility.automated", "security.headers"]
 MODULES = {"seo": "Search", "qa": "Quality", "security": "Security", "accessibility": "Accessibility",
-           "privacy": "Woman at a laptop in a school office, chin on her hand, a bulletin board behind her.", "ai": "AI readiness"}
+           "privacy": "Woman in a patterned blouse at a school office desk, chin resting on her hand, looking at a laptop, a bulletin board with children's drawings behind her.", "ai": "AI readiness"}
 
 
 def release_week(audits):
@@ -414,13 +414,13 @@ MODS = [("search", "Search", "Titles, canonical tags, redirects, indexability, s
         ("sparkles", "AI readiness", "AI crawlers in robots.txt, llms.txt", "/ai-readiness/")]
 MODDATA = json.loads((HERE / "content" / "modules.json").read_text())
 ALT = {
-    "seo": "Man in a sweater at a standing desk, working on a monitor that shows site structure diagrams.",
-    "content": "Two colleagues at a desk look at a laptop together, a whiteboard and plants behind them.",
-    "qa": "Man in a hooded top holding a mug and typing on a laptop, shelves of shipping boxes behind him.",
-    "accessibility": "Woman in a green shirt typing on a laptop, a monitor with a chat window beside her.",
+    "seo": "Man in a knit sweater and glasses standing at a desk, a large monitor in front of him showing site structure diagrams, colleagues working behind him.",
+    "content": "Two colleagues in a bright office look at a laptop together and talk, with a whiteboard, plants and a window behind them.",
+    "qa": "Man in a dark hooded top holding a coffee mug and typing on a laptop, a monitor beside him and shelves of shipping boxes behind him.",
+    "accessibility": "Woman in an olive shirt typing on a laptop at a wooden desk, a monitor with a chat window next to her, plants and a coffee mug on the desk.",
     "privacy": "Woman at a laptop in a school office, resting her chin on her hand, a bulletin board with notices behind her.",
-    "security": "Man at a desk with two monitors and a keyboard, a server rack in the corner behind him.",
-    "ai-readiness": "Man in a suit working on a laptop at a desk in a high-rise office with city views.",
+    "security": "Man in a grey shirt at a desk with two monitors and a keyboard, chin resting on his hand, a server rack in the corner behind him.",
+    "ai-readiness": "Man in a dark suit working on a laptop at a desk in a high-rise office, tall windows with a city view behind him.",
 }
 CAPTION = "Illustration made with AI. The person shown is not a customer."
 
@@ -431,7 +431,7 @@ def modules_grid():
 
 
 def figure(key):
-    return (f'<figure class="photo hero-media"><img src="/img/{key}.jpg" alt="{e(ALT[key])}" width="720" height="960" fetchpriority="high">'
+    return (f'<figure class="photo hero-media"><img src="/img/{key}.jpg" alt="{e(ALT[key])}" title="{e(CAPTION)}" width="720" height="960" fetchpriority="high">'
             f'<figcaption>{e(CAPTION)}</figcaption></figure>')
 
 
@@ -446,7 +446,7 @@ def connect_story():
 
 
 def module_pages():
-    assert len(set(ALT.values())) == len(ALT) and all(0 < len(v) <= 125 for v in ALT.values()), "alt text: unique and 1 to 125 characters"
+    assert len(set(ALT.values())) == len(ALT) and all(40 <= len(v) <= 170 for v in ALT.values()), "alt text: unique, 40 to 170 characters"
     s = APP + "/signup/"
     for m in MODDATA["modules"]:
         path = "/privacy-audit/" if m["slug"] == "privacy" else f"/{m['slug']}/"
