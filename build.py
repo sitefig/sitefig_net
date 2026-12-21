@@ -287,7 +287,7 @@ def clean(text):
 
 
 KEYS = {}
-FINDER = ('<div id="finder" hidden>' + win("find.exe", '<div class="pad"><label for="q" class="lbl">Find a check</label>'
+FINDER = ('<div id="finder" hidden>' + win("Find a check", '<div class="pad"><label for="q" class="lbl">Find a check</label>'
           '<div class="actions"><input id="q" class="field" type="search" autocomplete="off" spellcheck="false" aria-describedby="q-hint q-status" placeholder="cookie, title, broken, contrast">'
           '<button type="button" id="q-clear" class="btn" data-variant="secondary" hidden>Clear</button></div>'
           '<p id="q-hint" class="mono muted">Type a few letters. Typos are fine.</p><p id="q-status" class="mono" role="status"></p>'
@@ -359,7 +359,7 @@ def check_pages(audits, rules, mapping):
         first = next((clean(r.get("report", {}).get("what_it_costs_you")) for r in found if clean(r.get("report", {}).get("what_it_costs_you"))), "")
         tail = band("Check your own site.", "Create a free account and run this check on your own site.", "free")
         page(f"/checks/{slug}/", f"{a['name']}: check and fix", (first or f"How to check and fix {a['name'].lower()}.")[:150],
-             doc(f"checks/{slug}.md", body) + tail)
+             doc("Check", body) + tail)
         live.append((a["module"], a["name"], f"/checks/{slug}/"))
         LIVE_CHECKS.append((a["module"], a["name"], f"/checks/{slug}/"))
         KEYS[f"/checks/{slug}/"] = " ".join([a["name"], MODULES[a["module"]], a["id"].replace(".", " ").replace("_", " "), *labels])
@@ -394,11 +394,11 @@ def blog():
         body = (f'<p class="crumb"><a href="/blog/"{"" if lang == "en" else " hreflang=" + chr(34) + lang + chr(34)}>Blog</a></p>'
                 f"<article><h1>{e(meta['title'])}</h1>{markdown(md)}</article>"
                 f"<p class=\"actions\">{cta(meta.get('cta', 'free'), lang)} <a href=\"/pricing/\">{CTA[lang][2]}</a></p>")
-        page(f"/blog/{meta['slug']}/", meta["title"], meta["description"], doc(f"blog/{meta['slug']}.md", body), lang)
+        page(f"/blog/{meta['slug']}/", meta["title"], meta["description"], doc("Blog", body), lang)
     body = '<section class="hero stack"><p class="lbl">Blog</p><h1>How to launch, watch and document a website.</h1></section><ul class="list">'
     for meta, _ in sorted(posts, key=lambda p: -int(p[0].get("week", 1))):
         lang = f' lang="{meta["lang"]}"' if meta.get("lang", "en") != "en" else ""
-        body += (f'<li><article{lang} class="bev"><div class="tb"><span>post.md</span>{SQ}</div><div class="pad"><h2><a href="/blog/{e(meta["slug"])}/">{e(meta["title"])}</a></h2>'
+        body += (f'<li><article{lang} class="bev"><div class="tb"><span>Blog</span>{SQ}</div><div class="pad"><h2><a href="/blog/{e(meta["slug"])}/">{e(meta["title"])}</a></h2>'
                  f'<p>{e(meta["description"])}</p></div></article></li>')
     page("/blog/", "Blog", "How to launch, watch and document a website.", body + "</ul>")
     return len(posts)
@@ -441,7 +441,8 @@ def story_blocks(steps):
 def connect_story():
     c = MODDATA["connect"]
     return (f"<h2>{e(c['story_title'])}</h2><p class=\"muted\">This person is invented to show a typical case. It is not a customer.</p>"
-            + story_blocks(c["story"]) + f"<p><strong>{e(c['short'])}</strong></p>")
+            + story_blocks([(h, v) for h, (_, v) in zip(["The situation", "The daily problem", "Connecting sus.bot", "Asking what to fix first", "The result"], c["story"])])
+            + f"<p><strong>{e(c['short'])}</strong></p>")
 
 
 def module_pages():
@@ -458,22 +459,22 @@ def module_pages():
                 f'<h1>{e(m["h1"])}</h1><p class="lead">{e(m["intro"])}</p>'
                 f'<div class="actions"><a class="btn" data-size="lg" href="{s}">Check your site free</a><a href="/connect/">How it connects</a></div></div>'
                 f'{figure(key)}</section>')
-        problem = win("problem.txt", f'<div class="pad-lg col"><h2>The problem.</h2><p>{e(m["problem"])}</p></div>')
-        check = win("what-we-check.txt", '<div class="pad-lg col"><h2>What we check.</h2><ul>' + "".join(f"<li>{e(p)}</li>" for p in m["points"]) + "</ul>"
+        problem = win("Problem", f'<div class="pad-lg col"><h2>The problem.</h2><p>{e(m["problem"])}</p></div>')
+        check = win("Checks", '<div class="pad-lg col"><h2>What we check.</h2><ul>' + "".join(f"<li>{e(p)}</li>" for p in m["points"]) + "</ul>"
                     + (f'<p class="muted">{e(m["note"])}</p>' if m.get("note") else "") + "</div>")
-        steps = win("three-steps.txt", '<div class="pad-lg col"><h2>Three steps.</h2><ol><li>Connect sus.bot to your AI assistant.</li>'
+        steps = win("Steps", '<div class="pad-lg col"><h2>Three steps.</h2><ol><li>Connect sus.bot to your AI assistant.</li>'
                     f'<li>Ask what is wrong. For example: {e(m["ask"])}</li><li>Fix what matters first, then ask for a re-crawl to confirm.</li></ol></div>')
-        success = win("success.txt", f'<div class="pad-lg col"><h2>What success looks like.</h2><p>{e(m["success"])}</p></div>')
+        success = win("Outcome", f'<div class="pad-lg col"><h2>What success looks like.</h2><p>{e(m["success"])}</p></div>')
         extra = ""
         if m.get("extra"):
-            extra = win("where-teams-use-it.txt", f'<div class="pad-lg col"><h2>{e(m["extra_title"])}.</h2><ul>' + "".join(f"<li>{e(x)}</li>" for x in m["extra"]) + "</ul></div>")
-        persona = win("example.txt", f'<div class="pad-lg col"><h2>Example: {e(m["story_title"])}.</h2><p>{e(m["story"])}</p><p class="muted">This person is invented to show a typical case. It is not a customer.</p></div>')
+            extra = win("Use cases", f'<div class="pad-lg col"><h2>{e(m["extra_title"])}.</h2><ul>' + "".join(f"<li>{e(x)}</li>" for x in m["extra"]) + "</ul></div>")
+        persona = win("Example", f'<div class="pad-lg col"><h2>Example: {e(m["story_title"])}.</h2><p>{e(m["story"])}</p><p class="muted">This person is invented to show a typical case. It is not a customer.</p></div>')
         listing = ""
         if mine:
             listing = win(f"checks · {len(mine)}", '<ul class="cells">' + "".join(f'<li><a href="{h}">{e(t)}</a></li>' for _, t, h in mine) + "</ul>")
         body = (hero + f'<section class="grid">{problem}{check}</section><section class="grid">{steps}{success}</section>'
                 + (f"<section>{extra}</section>" if extra else "") + f"<section>{persona}</section>" + (f'<section><h2 class="lbl">Checks in this module</h2>{listing}</section>' if listing else "")
-                + band("Check your site free.", "Enter a domain · free to start", "free"))
+                + band("Check your site free.", "Create a free account and run your first crawl.", "free"))
         page(path, m["title"], m["description"], body)
 
 
@@ -499,29 +500,29 @@ def home():
             '<h1>Your site, sorted.</h1>'
             '<p class="lead">Your AI assistant is good at planning and writing, but it cannot see your website. sus.bot crawls your site and checks it on 156 points. '
             'Connect the results to Claude or another MCP app, then ask what is wrong, what to fix first and whether the fix worked.</p>'
-            f'<div class="actions"><a class="btn" data-size="lg" href="{s}">Check your site free</a><span class="mono muted">Enter a domain · free to start</span></div></div>'
+            f'<div class="actions"><a class="btn" data-size="lg" href="{s}">Check your site free</a><span class="mono muted">Free to start</span></div></div>'
             f'<div class="col" style="flex:1 1 400px;align-self:center">{chat}</div></section>')
     steps = ["Create a free account and add your domain.", "Press Crawl now. We crawl the public pages and run the checks.",
              f"Add the connector {APP}/mcp to Claude or another MCP app and sign in.", "Ask what to fix first."]
-    how = win("01 · How it works", '<div class="row pad-lg" style="align-items:center"><div class="col"><h2>From crawl to fix list in four steps.</h2>'
+    how = win("How it works", '<div class="row pad-lg" style="align-items:center"><div class="col"><h2>From crawl to fix list in four steps.</h2>'
               '<p>Every finding comes with the pages it affects, why it matters and fix steps. You get the business wording and the IT wording of each finding.</p></div>'
               '<ol class="ins col" style="flex:2 1 460px;margin:0;padding:var(--space-6) var(--space-6) var(--space-6) 2.6rem;gap:var(--space-3);font-family:var(--font-mono);font-size:var(--text-sm)">'
               + "".join(f"<li>{e(t)}</li>" for t in steps) + "</ol></div>")
     cards = ('<section class="grid">'
-             + win("02 · Free", '<div class="pad"><h3>All seven areas, free.</h3><p>The free plan covers search, content, quality, accessibility, privacy, security and AI readiness. It starts when you press Crawl now.</p></div>')
-             + win("03 · Ask", '<div class="pad"><h3>Ask in plain language.</h3><ul class="plain" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--space-2);font-family:var(--font-mono);font-size:var(--text-sm)">'
+             + win("Free", '<div class="pad"><h3>All seven areas, free.</h3><p>The free plan covers search, content, quality, accessibility, privacy, security and AI readiness. It starts when you press Crawl now.</p></div>')
+             + win("Ask", '<div class="pad"><h3>Ask in plain language.</h3><ul class="plain" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--space-2);font-family:var(--font-mono);font-size:var(--text-sm)">'
                    "<li>■ What should I fix first, and why?</li><li>■ Did today's release break anything?</li><li>■ Which trackers load before consent?</li><li>■ Can AI crawlers read this site?</li></ul></div>")
-             + win("04 · Yours", '<div class="pad"><h3>Your data stays yours.</h3><p>Results stay in your account until you delete the project or the account. Keys, connections, DNS records, team members, billing and deletions are handled in the app only.</p>'
+             + win("Your data", '<div class="pad"><h3>Your data stays yours.</h3><p>Results stay in your account until you delete the project or the account. Keys, connections, DNS records, team members, billing and deletions are handled in the app only.</p>'
                    '<p><a href="/your-data/">What we keep</a></p></div>')
              + "</section>")
-    checks = win("05 · What gets checked", modules_grid())
+    checks = win("What gets checked", modules_grid())
     nxt = "".join(
-        f'<li class="bev plan"><div class="tb"><span>{slug}.pkg</span>{SQ}</div><div class="pad"><h3>{e(q)}</h3><p>{e(t)}</p>'
+        f'<li class="bev plan"><div class="tb"><span>Plan</span>{SQ}</div><div class="pad"><h3>{e(q)}</h3><p>{e(t)}</p>'
         f'<p class="mono muted">{e(price_text(BY[plan]))}</p><div class="go"><a class="btn" data-variant="secondary" data-full href="/{slug}/">See {e(BY[plan]["name"])}</a></div></div></li>'
         for slug, plan, q, t in STORIES)
-    ladder = (f'<section class="col"><p class="lbl">06 · When free is not enough</p><h2>Four more questions, four more plans.</h2>'
+    ladder = (f'<section class="col"><p class="lbl">More plans</p><h2>Four more questions, four more plans.</h2>'
               f'<p class="muted mono">Prices include VAT.</p><ul class="grid grid4" style="align-items:stretch">{nxt}</ul></section>')
-    return hero + how + cards + checks + ladder + band("Check your site free.", "Enter a domain · free to start", "free")
+    return hero + how + cards + checks + ladder + band("Check your site free.", "Create a free account and run your first crawl.", "free")
 
 
 PLAN_ROWS = {
@@ -563,7 +564,7 @@ def faq_section(faq):
            '<div class="actions"><input id="faq-q" class="field" type="search" autocomplete="off" spellcheck="false" aria-describedby="faq-status" placeholder="price, cancel, data">'
            '<button type="button" id="faq-clear" class="btn" data-variant="secondary" hidden>Clear</button></div>'
            '<p id="faq-status" class="mono" role="status"></p></div>')
-    return win("faq.txt", f'<div class="pad-lg stack"><h2>Questions</h2>{flt}<div id="faq-list" class="faq-list">{items}</div></div>') + FAQ_JS
+    return win("FAQ", f'<div class="pad-lg stack"><h2>Questions</h2>{flt}<div id="faq-list" class="faq-list">{items}</div></div>') + FAQ_JS
 
 
 def pricing():
@@ -578,12 +579,12 @@ def pricing():
         soon = "" if o["id"] == "free" else '<span class="mono muted">Prices include VAT.</span>'
         label = "Start free" if o["id"] == "free" else f"Choose {o['name']}"
         variant = "" if pref or o["id"] == "free" else ' data-variant="secondary"'
-        cards += (f'<li class="bev plan{" pref" if pref else ""}"><div class="tb"><span>{o["id"]}.pkg</span>{SQ}</div><div class="pad">'
+        cards += (f'<li class="bev plan{" pref" if pref else ""}"><div class="tb"><span>Plan</span>{SQ}</div><div class="pad">'
                   f'<div class="actions" style="justify-content:space-between;min-height:24px"><h2>{e(o["name"])}</h2>{badge}</div>'
                   f'<p class="mono muted" style="margin:0">For {e(o["for"])}</p>'
                   f'<p class="price">{price} <small>{e(unit)}</small></p><dl class="ins kv">{rows}</dl>'
                   f'<div class="go">{soon}<a class="btn" data-full{variant} href="{APP}/signup/">{label}</a>'
-                  f'<a class="mono" href="{"/" if o["id"] == "free" else "/" + ("go-live" if o["id"] == "golive" else o["id"]) + "/"}">Read the story</a></div></div></li>')
+                  f'<a class="mono" href="{"/" if o["id"] == "free" else "/" + ("go-live" if o["id"] == "golive" else o["id"]) + "/"}">See what is included</a></div></div></li>')
     head = ('<section class="row hero" style="align-items:flex-end;justify-content:space-between"><div class="col" style="gap:var(--space-4)"><p class="lbl">Pricing · EUR, including VAT</p>'
             '<h1>Find problems before your visitors do.</h1><p class="lead">Every plan checks all seven areas. Start free today. Pay once to launch with confidence, or monthly so nothing slips back in unseen.</p></div>'
             '<div class="ins actions" style="padding:var(--space-3) var(--space-4)"><span class="badge" data-tone="accent">Yearly</span><span class="mono">Pay for 10 months. Use 12.</span></div></section>')
@@ -636,21 +637,21 @@ def story_page(slug):
     nxt_slug, nxt_text = d["nxt"]
     hero = (f'<section class="row hero"><div class="col" style="justify-content:center;gap:var(--space-6)"><p class="lbl">{e(d["label"])}</p><h1>{e(d["h1"])}</h1>'
             f'<p class="lead">{e(d["lead"])}</p><div class="actions"><a class="btn" data-size="lg" href="{s}">Choose {e(o["name"])}</a>'
-            f'<span class="mono muted">Prices include VAT. Cancel in one click.</span></div></div>'
-            f'<div class="bev plan" style="flex:1 1 340px;align-self:center"><div class="tb"><span>{slug}.pkg</span>{SQ}</div><div class="pad">'
+            f'<span class="mono muted">{"Prices include VAT. One payment, no subscription." if o["id"] == "golive" else "Prices include VAT. Cancel in one click."}</span></div></div>'
+            f'<div class="bev plan" style="flex:1 1 340px;align-self:center"><div class="tb"><span>Plan</span>{SQ}</div><div class="pad">'
             f'<h2>{e(o["name"])}</h2><p class="mono muted" style="margin:0">For {e(o["for"])}</p><p class="price">€{o["once"] if o["id"] == "golive" else o["month"]} <small>{"once" if o["id"] == "golive" else "/month"}</small></p>'
             f'<p class="mono muted" style="margin:0">{e("Counts toward a yearly plan, so you never pay twice." if o["id"] == "golive" else f"Or €{o[chr(121) + chr(101) + chr(97) + chr(114)]:,} a year: 2 months free.")}</p></div></div></section>')
-    who = win("who.txt", f'<div class="pad-lg col"><h2>Who it is for.</h2><p>{e(d["who"])}</p></div>')
-    gets = win("what-you-get.txt", '<div class="pad-lg col"><h2>What you get.</h2><ul class="plain" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--space-2);font-family:var(--font-mono);font-size:var(--text-sm)">'
+    who = win("Audience", f'<div class="pad-lg col"><h2>Who it is for.</h2><p>{e(d["who"])}</p></div>')
+    gets = win("Included", '<div class="pad-lg col"><h2>What you get.</h2><ul class="plain" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--space-2);font-family:var(--font-mono);font-size:var(--text-sm)">'
                + "".join(f"<li>■ {e(g)}</li>" for g in d["gets"]) + "</ul></div>")
-    steps = win("how-it-works.txt", '<div class="pad-lg col"><h2>How it works.</h2><ol style="margin:0;padding-left:1.4rem;display:flex;flex-direction:column;gap:var(--space-2)">'
+    steps = win("Steps", '<div class="pad-lg col"><h2>How it works.</h2><ol style="margin:0;padding-left:1.4rem;display:flex;flex-direction:column;gap:var(--space-2)">'
                 + "".join(f"<li>{e(t)}</li>" for t in d["steps"]) + "</ol></div>")
-    finds = win("what-it-finds.txt", '<div class="pad-lg col"><h2>What it tends to find.</h2><ul style="margin:0;padding-left:1.4rem;display:flex;flex-direction:column;gap:var(--space-2)">'
+    finds = win("Findings", '<div class="pad-lg col"><h2>What it tends to find.</h2><ul style="margin:0;padding-left:1.4rem;display:flex;flex-direction:column;gap:var(--space-2)">'
                 + "".join(f"<li>{e(t)}</li>" for t in d["leftovers"]) + "</ul></div>")
     href = "/pricing/" if nxt_slug == "pricing" else f"/{nxt_slug}/"
     after = (f'<section class="bev band"><div><h2>{e(d["question"])}</h2><p class="mono">{e(d["note"])}</p></div>'
              f'<a class="btn" data-variant="secondary" data-size="lg" href="{href}">{e(nxt_text)}</a></section>')
-    body = hero + f'<section class="grid">{who}{gets}</section><section class="grid">{steps}{finds}</section>' + after + band("Start with a free check.", "Enter a domain · free to start", "free")
+    body = hero + f'<section class="grid">{who}{gets}</section><section class="grid">{steps}{finds}</section>' + after + band("Start with a free check.", "Create a free account and run your first crawl.", "free")
     page(f"/{slug}/", o["name"], f"{d['h1']} {d['lead']}"[:155], body)
 
 
@@ -664,7 +665,7 @@ def fixed_pages(live):
         buy = start(x["cta_plan"])
         body = (f"<h1>{e(x['h1'])}</h1><p class=\"lead\">{e(x['intro'])}</p><ul>" + "".join(f"<li>{e(p)}</li>" for p in x["points"]) + "</ul>"
                 f'<p class="actions"><a class="btn" data-size="lg" href="{buy}">{e(x["cta"])}</a><a href="{e(x["second_href"])}">{e(x["second"])}</a></p>')
-        page(f"/lp/{x['slug']}/", x["title"], x["description"], doc(f"{x['slug']}.md", body), x["lang"], index=False)
+        page(f"/lp/{x['slug']}/", x["title"], x["description"], doc("Plan", body), x["lang"], index=False)
     items = json.loads((HERE / "content" / "checklist.json").read_text())
     body = "<h1>Website launch checklist</h1><p>Read it freely. Each line links to how to check and fix it.</p>"
     for group, rows in items.items():
@@ -674,7 +675,7 @@ def fixed_pages(live):
             body += f'<li><a href="{href}">{e(text)}</a></li>' if href in live else f"<li>{e(text)}</li>"
         body += "</ul>"
     page("/checklist/", "Website launch checklist", "A go-live checklist for websites, with how to check and fix every line.",
-         doc("checklist.md", body) + band("Run the list against your site.", "Free to start · cancel in one click", "free"))
+         doc("Checklist", body) + band("Run the list against your site.", "Free to start · cancel in one click", "free"))
     mcp = f"{APP}/mcp"
     body = ("<h1>Connect your assistant</h1><p>The connector lets an AI app read your audit results and, if you allow it, change settings in your account. You sign in with the account that owns your projects.</p>"
             "<h2>Claude</h2><ol><li>Open Customize, then Connectors, then Add custom connector.</li>"
@@ -683,20 +684,20 @@ def fixed_pages(live):
             "<h2>Other apps</h2><p>Any app that supports remote MCP connectors takes the same address. If it cannot sign in with a browser, make an access token in your account settings and put it in the app's settings, never in a chat.</p>"
             "<h2>What it can do</h2><p>Read your projects, incidents and audits. With your permission, ask for a crawl, record decisions and change a site's settings. Keys, connections, DNS records, team members, billing and deletions stay in the app.</p>"
             f'<p><a class="btn" href="{APP}/signup/">Create a free account</a></p>')
-    page("/connect/", "Connect your assistant", "Connect Claude or another MCP app to your sus.bot results.", doc("connect.md", body + connect_story()))
+    page("/connect/", "Connect your assistant", "Connect Claude or another MCP app to your sus.bot results.", doc("Connect", body + connect_story()))
     page("/install/", "Connect your assistant", "Connect Claude or another MCP app to your sus.bot results.",
-         doc("install.md", '<h1>Connect your assistant</h1><p>This page moved to <a href="/connect/">Connect your assistant</a>.</p>'), index=False)
+         doc("Connect", '<h1>Connect your assistant</h1><p>This page moved to <a href="/connect/">Connect your assistant</a>.</p>'), index=False)
     body = ("<h1>What we keep</h1><p>sus.bot crawls the public pages of the sites you add and keeps the results in your account. The full text is in the <a href=\"" + APP + "/privacy/\">privacy policy</a>.</p>"
             "<h2>What we keep</h2><ul><li>Your email address, your plan and your sign-in records.</li><li>The audit results of your projects, until you delete the project or the account.</li></ul>"
             "<h2>What your assistant sends</h2><p>Your assistant sends what it reads to its own model provider, under that provider's terms. Text from audited sites reaches it too, so allow changes only when you trust the assistant to ask first.</p>")
-    page("/your-data/", "What we keep", "What sus.bot keeps and what your AI assistant receives.", doc("your-data.md", body))
+    page("/your-data/", "What we keep", "What sus.bot keeps and what your AI assistant receives.", doc("Your data", body))
     mail = CONTACT or "support@sitefig.eu"
     body = ("<h1>Contact</h1><p>sus.bot is a product of Sitefig SARL-S, 38, rue des Eglantiers, L-8227 Mamer, Luxembourg.</p>"
             f'<p>Write to <a href="mailto:{e(mail)}">{e(mail)}</a>.</p>'
             f'<p>Customers can sign in at <a href="{APP}/login/">app.sitefig.net</a>. How the service works is in the <a href="https://docs.sitefig.net/">documentation</a>.</p>')
-    page("/contact/", "Contact", "Contact Sitefig, the maker of sus.bot.", doc("contact.md", body))
+    page("/contact/", "Contact", "Contact Sitefig, the maker of sus.bot.", doc("Contact", body))
     page("/404.html", "Page not found", "This page does not exist.",
-         doc("404.txt", '<h1>Page not found</h1><p>Try the <a href="/">home page</a>, the <a href="/checks/">list of checks</a> or the <a href="/blog/">blog</a>.</p>'), index=False)
+         doc("Not found", '<h1>Page not found</h1><p>Try the <a href="/">home page</a>, the <a href="/checks/">list of checks</a> or the <a href="/blog/">blog</a>.</p>'), index=False)
 
 
 def main():
