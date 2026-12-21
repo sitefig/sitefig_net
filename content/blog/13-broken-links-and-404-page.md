@@ -54,4 +54,4 @@ Note which links you chose to leave, so the next person does not chase them agai
 
 sus.bot follows internal links and reports [broken links](/checks/qa-broken-links/) with the page and link text, and tests [what unknown addresses answer](/checks/qa-error-pages/). Targets on other sites get a validity check.
 
-The free plan covers all modules and starts when you press Crawl now. For a whole launch, the [go-live check](/go-live/) covers 500 pages at once for €49, excluding VAT. See [pricing](/pricing/) and the [checklist](/checklist/). If old addresses are moving, pair this with [redirects during a relaunch](/blog/redirects-during-relaunch/).
+The free plan covers all modules and starts when you press Crawl now. For a whole launch, the [go-live check](/go-live/) covers 500 pages at once for €49, including VAT. See [pricing](/pricing/) and the [checklist](/checklist/). If old addresses are moving, pair this with [redirects during a relaunch](/blog/redirects-during-relaunch/).

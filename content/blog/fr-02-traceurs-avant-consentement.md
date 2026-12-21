@@ -40,4 +40,4 @@ Choisissez pour chaque tiers : le supprimer, héberger vous-même le fichier, ou
 
 ## Avec un dossier daté
 
-sus.bot enregistre les [tiers](/checks/privacy-trackers/) et [ce qui se passe malgré le choix fait dans le bandeau](/checks/privacy-conflict-banner-vs-behaviour/). Avec [Evidence](/evidence/), chaque crawl est accompagné d'un fichier de preuve daté, pour 1 000 pages par mois : 79 EUR par mois ou 790 EUR par an, hors TVA. Nous ne conservons pas vos données d'audit après la livraison. Le fichier n'est ni un certificat ni un avis juridique. Voyez les [tarifs](/pricing/).
+sus.bot enregistre les [tiers](/checks/privacy-trackers/) et [ce qui se passe malgré le choix fait dans le bandeau](/checks/privacy-conflict-banner-vs-behaviour/). Avec [Evidence](/evidence/), chaque crawl est accompagné d'un fichier de preuve daté, pour 1 000 pages par mois : 79 EUR par mois ou 790 EUR par an, TVA incluse. Nous ne conservons pas vos données d'audit après la livraison. Le fichier n'est ni un certificat ni un avis juridique. Voyez les [tarifs](/pricing/).

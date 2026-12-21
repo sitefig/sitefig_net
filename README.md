@@ -31,7 +31,7 @@ Findings that relate to a law or standard link to the article. An automated chec
 
 ## Plans
 
-| Plan | For | Price, excluding VAT |
+| Plan | For | Price, including VAT |
 | --- | --- | --- |
 | Free | anyone | 0 |
 | Go-live check | someone about to launch | 49 once, up to 500 pages |

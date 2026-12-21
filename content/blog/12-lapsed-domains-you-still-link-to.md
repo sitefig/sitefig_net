@@ -51,4 +51,4 @@ Write down every external script, stylesheet, font and frame on the site, with t
 
 Domains expire on their own schedule, not yours, so a yearly review leaves a long window. sus.bot checks [outbound links](/checks/security-outbound-links/), [script libraries](/checks/security-javascript-libraries/) and [broken links](/checks/qa-broken-links/). External links get a light check for validity and legitimacy. They are not audited.
 
-The [Watch plan](/watch/) runs a fresh crawl every month for 500 pages, with what changed and fix verification: €19 a month or €190 a year, excluding VAT. Ask your assistant which external domains are new, dead or redirecting. See [pricing](/pricing/).
+The [Watch plan](/watch/) runs a fresh crawl every month for 500 pages, with what changed and fix verification: €19 a month or €190 a year, including VAT. Ask your assistant which external domains are new, dead or redirecting. See [pricing](/pricing/).

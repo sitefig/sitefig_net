@@ -40,4 +40,4 @@ Controleer na de laatste deploy, niet alleen op de testomgeving. Kijk een week l
 
 sus.bot controleert [indexeerbaarheid](/checks/seo-indexability/) en [robots.txt](/checks/seo-robots-txt/) op de gecrawlde pagina's. Je koppelt de resultaten aan je AI-assistent en kunt vragen welke pagina's op noindex staan.
 
-De [livegangcontrole](/go-live/) kost €49 excl. btw voor 500 pagina's. Zie ook de [checklist](/checklist/) en de [prijzen](/pricing/).
+De [livegangcontrole](/go-live/) kost €49 incl. btw voor 500 pagina's. Zie ook de [checklist](/checklist/) en de [prijzen](/pricing/).

@@ -50,4 +50,4 @@ Do it on one page of each template, then on the whole site.
 
 sus.bot checks for [leftovers that were shipped](/checks/qa-shipped-leftovers/): filler, unfilled template values, notes, staging hosts and framework defaults, with the page and the place on the page for each.
 
-You can start with the free plan: all modules, a connector to your results, and fix steps for every finding. For a launch with more pages, the [go-live check](/go-live/) covers 500 for €49, excluding VAT. See [pricing](/pricing/) and the [checklist](/checklist/).
+You can start with the free plan: all modules, a connector to your results, and fix steps for every finding. For a launch with more pages, the [go-live check](/go-live/) covers 500 for €49, including VAT. See [pricing](/pricing/) and the [checklist](/checklist/).

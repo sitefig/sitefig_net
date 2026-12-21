@@ -51,4 +51,4 @@ Keep the earlier reports. They show what was tested before and what changed sinc
 
 sus.bot checks [automated failures](/checks/accessibility-automated/), [PDF files](/checks/accessibility-pdf/), [Office files](/checks/accessibility-office-documents/) and [overlays against the source](/checks/accessibility-conflict-overlay-vs-source/).
 
-With [Portfolio](/portfolio/) you get 5,000 pages a month across your sites, all client sites side by side, and everything in the Evidence plan, for €199 a month or €1,990 a year, excluding VAT. Ask your assistant which failure affects the most client sites and start there. Details are on [pricing](/pricing/), and [the Act itself is explained here](/blog/european-accessibility-act-websites/).
+With [Portfolio](/portfolio/) you get 5,000 pages a month across your sites, all client sites side by side, and everything in the Evidence plan, for €199 a month or €1,990 a year, including VAT. Ask your assistant which failure affects the most client sites and start there. Details are on [pricing](/pricing/), and [the Act itself is explained here](/blog/european-accessibility-act-websites/).

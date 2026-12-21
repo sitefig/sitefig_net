@@ -35,4 +35,4 @@ Kijk of het formulier via HTTPS verzendt, of er een link naar de privacyverklari
 
 sus.bot controleert [formulieren die invoer verliezen](/checks/qa-broken-forms/), [geblokkeerd plakken](/checks/qa-usability-rules/) en [privacy bij formulieren](/checks/privacy-forms/). Of de mail in je postvak aankomt, kun je alleen zelf nagaan.
 
-De [livegangcontrole](/go-live/) kost €49 excl. btw voor 500 pagina's. Zie de [checklist](/checklist/) en de [prijzen](/pricing/).
+De [livegangcontrole](/go-live/) kost €49 incl. btw voor 500 pagina's. Zie de [checklist](/checklist/) en de [prijzen](/pricing/).

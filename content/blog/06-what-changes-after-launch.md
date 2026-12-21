@@ -51,6 +51,6 @@ This takes less time than a yearly clean-up, because each cause is still fresh a
 
 ## How Watch does this
 
-The [Watch plan](/watch/) crawls 500 pages a month and runs a fresh crawl every month, with what changed since last month and fix verification. It costs €19 a month or €190 a year, excluding VAT. If you bought a [go-live check](/go-live/) first, €49 is credited on a yearly plan.
+The [Watch plan](/watch/) crawls 500 pages a month and runs a fresh crawl every month, with what changed since last month and fix verification. It costs €19 a month or €190 a year, including VAT. If you bought a [go-live check](/go-live/) first, €49 is credited on a yearly plan.
 
 You ask your assistant "what changed since last month?" and get the pages. The underlying checks include [change monitoring](/checks/seo-change-monitoring/), [robots.txt](/checks/seo-robots-txt/) and [finding history](/checks/qa-finding-lifecycle/). Plans are compared on [pricing](/pricing/).

@@ -50,4 +50,4 @@ Give one person the job of running this check after each release that touches te
 
 sus.bot reports [tag coverage](/checks/qa-analytics-coverage/) per page: missing, doubled and firing before consent. Ask your assistant which templates lack the tag and you get the list. With [Watch](/watch/), later months show tags that disappeared since the previous crawl.
 
-The [go-live check](/go-live/) is €49, excluding VAT, for 500 pages, and €49 is credited on a yearly plan if you move on to monitoring. See [pricing](/pricing/), the [checklist](/checklist/) and [trackers before consent](/blog/trackers-before-consent/) for the legal side of the early firing case.
+The [go-live check](/go-live/) is €49, including VAT, for 500 pages, and €49 is credited on a yearly plan if you move on to monitoring. See [pricing](/pricing/), the [checklist](/checklist/) and [trackers before consent](/blog/trackers-before-consent/) for the legal side of the early firing case.

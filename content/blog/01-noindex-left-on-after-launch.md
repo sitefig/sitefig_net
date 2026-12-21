@@ -53,4 +53,4 @@ Run it again a week later. Plugins, hosting panels and CDN rules change without 
 
 sus.bot checks [indexability](/checks/seo-indexability/) across the pages it crawls and reads [robots.txt](/checks/seo-robots-txt/). It reports when almost every page asks not to be indexed, how many of those carry the instruction in the header, and which robots.txt line blocks a page or a file. You connect the crawl to your AI assistant, so you can ask "which pages are set to noindex, and where does it come from?" and get the addresses.
 
-The [go-live check](/go-live/) covers 500 pages for €49, excluding VAT, and the results stay in your account. To try it first, see [pricing](/pricing/). The [launch checklist](/checklist/) lists the other things to verify on release day.
+The [go-live check](/go-live/) covers 500 pages for €49, including VAT, and the results stay in your account. To try it first, see [pricing](/pricing/). The [launch checklist](/checklist/) lists the other things to verify on release day.

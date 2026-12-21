@@ -1,6 +1,6 @@
 {
   "currency": "eur",
-  "vat": "prices exclude VAT",
+  "vat": "prices include VAT",
   "brand": "sus.bot",
   "base_url": "https://sus.bot",
   "offers": [

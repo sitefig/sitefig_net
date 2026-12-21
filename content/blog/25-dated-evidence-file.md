@@ -50,7 +50,7 @@ A record of automated checks is not a certificate and it is not legal advice. It
 
 ## What sus.bot delivers
 
-The [Evidence plan](/evidence/) delivers a dated evidence file with every crawl, with findings linked to the standard or law article they relate to. It covers 1,000 pages a month for €79 a month or €790 a year, excluding VAT.
+The [Evidence plan](/evidence/) delivers a dated evidence file with every crawl, with findings linked to the standard or law article they relate to. It covers 1,000 pages a month for €79 a month or €790 a year, including VAT.
 
 The results stay in your account. Your audit data stays in your account until you delete the project. If you ask your AI assistant about them, it sends what it reads to its own model provider.
 

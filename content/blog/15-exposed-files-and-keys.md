@@ -45,4 +45,4 @@ Run these after the production deploy, on the live host. The test environment is
 
 sus.bot reports [exposed files, secrets, debug output and development builds](/checks/security-exposure/), with the address and the fix. Secret values belong in your vault, so read the finding, then rotate.
 
-The [go-live check](/go-live/) covers 500 pages for €49, excluding VAT, and the results stay in your account. It runs in your AI assistant, which sends what it reads to its own model provider, so keep that in mind for security findings. Your audit data stays in your account until you delete the project. See [pricing](/pricing/) and the [checklist](/checklist/).
+The [go-live check](/go-live/) covers 500 pages for €49, including VAT, and the results stay in your account. It runs in your AI assistant, which sends what it reads to its own model provider, so keep that in mind for security findings. Your audit data stays in your account until you delete the project. See [pricing](/pricing/) and the [checklist](/checklist/).

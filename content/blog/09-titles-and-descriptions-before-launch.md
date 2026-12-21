@@ -48,4 +48,4 @@ On a multilingual site, check titles and descriptions per language. A template o
 
 sus.bot reports [titles](/checks/seo-title/), [meta descriptions](/checks/seo-meta-description/) and [share and structured data tags](/checks/seo-structured-data/) across the crawled pages, grouped so that you can see which template is behind a fault. Ask your assistant to list duplicate titles by template and you have your work list. It can also draft replacements from the page text, which you should read before publishing.
 
-The [go-live check](/go-live/) covers 500 pages for €49, excluding VAT, with a fix list in launch order. There is a free 10-page option on [pricing](/pricing/) and a [checklist](/checklist/) for release day.
+The [go-live check](/go-live/) covers 500 pages for €49, including VAT, with a fix list in launch order. There is a free 10-page option on [pricing](/pricing/) and a [checklist](/checklist/) for release day.

@@ -33,4 +33,4 @@ Publiceer je een verklaring, zorg dan dat ze past bij de site. Beweer geen volle
 
 ## Wat sus.bot levert
 
-sus.bot toont [automatische fouten](/checks/accessibility-automated/), de [status per succescriterium](/checks/accessibility-compliance-view/) en [punten voor handmatige beoordeling](/checks/accessibility-needs-review/). [Evidence](/evidence/) voegt bij elke crawl een gedateerd bewijsbestand toe en koppelt bevindingen aan de norm of het wetsartikel waarop ze betrekking hebben: €79 per maand of €790 per jaar, excl. btw, voor 1.000 pagina's per maand. Een automatische controle is geen certificaat. Zie de [prijzen](/pricing/).
+sus.bot toont [automatische fouten](/checks/accessibility-automated/), de [status per succescriterium](/checks/accessibility-compliance-view/) en [punten voor handmatige beoordeling](/checks/accessibility-needs-review/). [Evidence](/evidence/) voegt bij elke crawl een gedateerd bewijsbestand toe en koppelt bevindingen aan de norm of het wetsartikel waarop ze betrekking hebben: €79 per maand of €790 per jaar, incl. btw, voor 1.000 pagina's per maand. Een automatische controle is geen certificaat. Zie de [prijzen](/pricing/).

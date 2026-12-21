@@ -41,9 +41,9 @@ def icon(name):
 
 
 WORDS = {
-    "en": {"skip": "Skip to main content", "main": "Main", "footer": "Footer", "vat": "Prices exclude VAT."},
-    "nl": {"skip": "Ga naar de inhoud", "main": "Hoofdmenu", "footer": "Voettekst", "vat": "Prijzen zijn exclusief btw."},
-    "fr": {"skip": "Aller au contenu", "main": "Menu principal", "footer": "Pied de page", "vat": "Les prix sont hors TVA."},
+    "en": {"skip": "Skip to main content", "main": "Main", "footer": "Footer", "vat": "Prices include VAT."},
+    "nl": {"skip": "Ga naar de inhoud", "main": "Hoofdmenu", "footer": "Voettekst", "vat": "Prijzen zijn inclusief btw."},
+    "fr": {"skip": "Aller au contenu", "main": "Menu principal", "footer": "Pied de page", "vat": "Les prix incluent la TVA."},
 }
 NAV = [("/pricing/", "Pricing"), ("/checks/", "Checks"), ("/blog/", "Blog"), ("/connect/", "Connect"), ("https://docs.sitefig.net/", "Docs"), (f"{APP}/login/", "Log in")]
 FOOT = [("/seo/", "SEO"), ("/content/", "Content quality"), ("/qa/", "Quality assurance"), ("/accessibility/", "Accessibility"),
@@ -105,7 +105,7 @@ def page(path, title, desc, body, lang="en", index=True):
 <main id="main" tabindex="-1">
 {body}
 </main>
-<footer class="foot"><span>Sitefig SARL-S · 29 BLD Prince Henri, L-1724 Luxembourg · © 2026 · {w['vat']}</span><nav aria-label="{w['footer']}"><ul class="nav">{foot}</ul></nav></footer>
+<footer class="foot"><span>Sitefig SARL-S · 38, rue des Eglantiers, L-8227 Mamer, Luxembourg · © 2026 · {w['vat']}</span><nav aria-label="{w['footer']}"><ul class="nav">{foot}</ul></nav></footer>
 </div>
 </body>
 </html>
@@ -488,18 +488,20 @@ STORIES = [
 
 def home():
     s = APP + "/signup/"
-    term = ('<div class="ins term">'
-            '<div class="l cmd">C:\\SITEFIG&gt; audit --every-page</div>'
-            + "".join(f'<div class="l"><span>{k}</span><i></i><b>{v}</b></div>' for k, v in [
-                ("search", "titles · redirects"), ("quality", "broken links"), ("accessibility", "WCAG"),
-                ("privacy", "consent · cookies"), ("security", "TLS · headers"), ("ai", "crawlers · llms.txt")])
-            + '<div class="l ok">_ ready. connect your assistant.</div></div>')
+    chat = ('<figure class="chat" aria-label="Example conversation with an AI assistant"><div class="chat-top"><span class="chat-dot" aria-hidden="true"></span>'
+            '<span>Your AI assistant</span><span class="chat-tag">sus.bot connected</span></div><div class="chat-body">'
+            '<p class="msg me"><span class="who">You</span>What should I fix first?</p>'
+            '<p class="tool"><span aria-hidden="true">&#9656;</span> Read from sus.bot: incidents of your latest crawl</p>'
+            '<div class="msg bot"><span class="who">Assistant</span><p>Start with what keeps pages out of search:</p>'
+            '<ol><li>Pages set to noindex by their template</li><li>A sitemap that lists URLs returning 404</li><li>Analytics that load before the visitor chooses</li></ol>'
+            '<p>I can write the ticket for the first one.</p></div></div>'
+            '<figcaption>Example conversation, not real data.</figcaption></figure>')
     hero = (f'<section class="row hero"><div class="col" style="justify-content:center;gap:var(--space-6)"><p class="lbl">Free · Website quality control</p>'
             '<h1>Your site, sorted.</h1>'
             '<p class="lead">Your AI assistant is good at planning and writing, but it cannot see your website. sus.bot crawls your site and checks it on 156 points. '
             'Connect the results to Claude or another MCP app, then ask what is wrong, what to fix first and whether the fix worked.</p>'
             f'<div class="actions"><a class="btn" data-size="lg" href="{s}">Check your site free</a><span class="mono muted">Enter a domain · free to start</span></div></div>'
-            f'<div class="bev col" style="flex:1 1 400px;gap:0;align-self:center"><div class="tb"><span>crawl.cfg</span>{SQ}</div>{term}</div></section>')
+            f'<div class="col" style="flex:1 1 400px;align-self:center">{chat}</div></section>')
     steps = ["Create a free account and add your domain.", "Press Crawl now. We crawl the public pages and run the checks.",
              f"Add the connector {APP}/mcp to Claude or another MCP app and sign in.", "Ask what to fix first."]
     how = win("01 · How it works", '<div class="row pad-lg" style="align-items:center"><div class="col"><h2>From crawl to fix list in four steps.</h2>'
@@ -519,7 +521,7 @@ def home():
         f'<p class="mono muted">{e(price_text(BY[plan]))}</p><div class="go"><a class="btn" data-variant="secondary" data-full href="/{slug}/">See {e(BY[plan]["name"])}</a></div></div></li>'
         for slug, plan, q, t in STORIES)
     ladder = (f'<section class="col"><p class="lbl">06 · When free is not enough</p><h2>Four more questions, four more plans.</h2>'
-              f'<p class="muted mono">Planned prices, excluding VAT. Billing for these is not open yet.</p><ul class="grid" style="align-items:stretch">{nxt}</ul></section>')
+              f'<p class="muted mono">Planned prices, including VAT. Billing for these is not open yet.</p><ul class="grid grid4" style="align-items:stretch">{nxt}</ul></section>')
     return hero + how + cards + checks + ladder + band("Check your site free.", "Enter a domain · free to start", "free")
 
 
@@ -536,6 +538,32 @@ FAQ = [("What do I need?", "An account on app.sitefig.net and an AI app that sup
        ("Is the go-live check credited?", "Yes. The 49 EUR is credited against a yearly plan."),
        ("Do you keep my data?", "We keep your results in your account until you delete the project or the account. See what we keep."),
        ("What does an evidence file prove?", "It is a dated record of what was checked and found. It does not certify compliance.")]
+
+
+FAQ_JS = r"""<script>
+(function(){
+var box=document.getElementById('faq-filter');if(!box)return;box.hidden=false;
+var q=document.getElementById('faq-q'),clear=document.getElementById('faq-clear'),st=document.getElementById('faq-status'),items=[].slice.call(document.querySelectorAll('#faq-list details'));
+var norm=function(x){return x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()};
+var texts=items.map(function(d){return norm(d.textContent)});
+function run(){var toks=norm(q.value).split(/\s+/).filter(Boolean),n=0;clear.hidden=!toks.length;
+items.forEach(function(d,i){var ok=toks.every(function(t){return texts[i].indexOf(t)>-1});d.hidden=!ok;if(ok)n++});
+st.textContent=!toks.length?'':n?n+(n===1?' question':' questions')+' shown of '+items.length:'No question matches "'+q.value.trim()+'". Try fewer or shorter words.'}
+q.addEventListener('input',run);
+q.addEventListener('keydown',function(e){if(e.key==='Escape'){q.value='';run()}});
+clear.addEventListener('click',function(){q.value='';run();q.focus()});
+})();
+</script>"""
+
+
+def faq_section(faq):
+    """Questions as native disclosures (the app's .disclosure pattern). The filter box appears only when JavaScript runs."""
+    items = "".join(f'<details class="disclosure"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
+    flt = ('<div id="faq-filter" hidden><label for="faq-q" class="lbl">Filter the questions</label>'
+           '<div class="actions"><input id="faq-q" class="field" type="search" autocomplete="off" spellcheck="false" aria-describedby="faq-status" placeholder="price, cancel, data">'
+           '<button type="button" id="faq-clear" class="btn" data-variant="secondary" hidden>Clear</button></div>'
+           '<p id="faq-status" class="mono" role="status"></p></div>')
+    return win("faq.txt", f'<div class="pad-lg stack"><h2>Questions</h2>{flt}<div id="faq-list" class="faq-list">{items}</div></div>') + FAQ_JS
 
 
 def pricing():
@@ -556,11 +584,10 @@ def pricing():
                   f'<p class="price">{price} <small>{e(unit)}</small></p><dl class="ins kv">{rows}</dl>'
                   f'<div class="go">{soon}<a class="btn" data-full{variant} href="{APP}/signup/">{label}</a>'
                   f'<a class="mono" href="{"/" if o["id"] == "free" else "/" + ("go-live" if o["id"] == "golive" else o["id"]) + "/"}">Read the story</a></div></div></li>')
-    head = ('<section class="row hero" style="align-items:flex-end;justify-content:space-between"><div class="col" style="gap:var(--space-4)"><p class="lbl">Pricing · Planned prices in EUR, excluding VAT</p>'
+    head = ('<section class="row hero" style="align-items:flex-end;justify-content:space-between"><div class="col" style="gap:var(--space-4)"><p class="lbl">Pricing · Planned prices in EUR, including VAT</p>'
             '<h1>Pick the way you work.</h1><p class="lead">Every plan includes all seven audit areas. Start free. Pay once before a launch, or monthly to keep watch.</p></div>'
             '<div class="ins actions" style="padding:var(--space-3) var(--space-4)"><span class="badge" data-tone="accent">Yearly</span><span class="mono">Yearly billing costs 10 months</span></div></section>')
-    faq = win("faq.txt", '<div class="pad-lg" style="display:flex;flex-direction:column;gap:var(--space-6)"><h2>Questions</h2><div class="faq">' + "".join(
-        f'<div><h3><span>Q.</span> {e(q)}</h3><p>{e(a)}</p></div>' for q, a in FAQ) + "</div></div>")
+    faq = faq_section(FAQ)
     custom = (f'<section class="bev band"><div><h2>Need a custom plan?</h2><p>More sites or a bigger crawl budget: tell us what you run.</p></div>'
               f'<a class="btn" data-variant="secondary" data-size="lg" href="mailto:support@sitefig.eu">support@sitefig.eu</a></section>')
     return head + f'<ul class="grid" style="align-items:stretch">{cards}</ul>' + win("Included in every plan", modules_grid()) + faq + custom
@@ -598,7 +625,7 @@ STORY_PAGES = {
         steps=["Add each client site.", "Crawl them on a schedule.", "Ask which client has the most blockers.", "Send each client its own fix list and evidence."],
         leftovers=["The same template fault on many client sites", "A change that broke several sites at once", "A client site that slipped since last month"],
         question="Need more sites or a bigger crawl budget?", nxt=("pricing", "Tell us what you run"),
-        note="Prices are planned and exclude VAT."),
+        note="Prices are planned and include VAT."),
 }
 
 
@@ -664,7 +691,7 @@ def fixed_pages(live):
             "<h2>What your assistant sends</h2><p>Your assistant sends what it reads to its own model provider, under that provider's terms. Text from audited sites reaches it too, so allow changes only when you trust the assistant to ask first.</p>")
     page("/your-data/", "What we keep", "What sus.bot keeps and what your AI assistant receives.", doc("your-data.md", body))
     mail = CONTACT or "support@sitefig.eu"
-    body = ("<h1>Contact</h1><p>sus.bot is a product of Sitefig SARL-S, 29 BLD Prince Henri, L-1724 Luxembourg.</p>"
+    body = ("<h1>Contact</h1><p>sus.bot is a product of Sitefig SARL-S, 38, rue des Eglantiers, L-8227 Mamer, Luxembourg.</p>"
             f'<p>Write to <a href="mailto:{e(mail)}">{e(mail)}</a>.</p>'
             f'<p>Customers can sign in at <a href="{APP}/login/">app.sitefig.net</a>. How the service works is in the <a href="https://docs.sitefig.net/">documentation</a>.</p>')
     page("/contact/", "Contact", "Contact Sitefig, the maker of sus.bot.", doc("contact.md", body))

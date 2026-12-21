@@ -53,4 +53,4 @@ Name one person who receives the test messages, so someone notices when they sto
 
 sus.bot checks for [forms that lose input](/checks/qa-broken-forms/), [usability rules such as blocked pasting](/checks/qa-usability-rules/), [form privacy](/checks/privacy-forms/) and [phone layout](/checks/seo-mobile/). These checks read the markup and behaviour. Whether the mail arrives in your inbox is something only you can confirm.
 
-The [go-live check](/go-live/) is €49 once, excluding VAT, for 500 pages checked now, with a fix list in launch order. See [pricing](/pricing/) and the [checklist](/checklist/).
+The [go-live check](/go-live/) is €49 once, including VAT, for 500 pages checked now, with a fix list in launch order. See [pricing](/pricing/) and the [checklist](/checklist/).

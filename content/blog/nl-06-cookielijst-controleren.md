@@ -36,4 +36,4 @@ Herhaal dit na elke wijziging in de tagmanager.
 
 ## Met een gedateerd dossier
 
-sus.bot vergelijkt [de lijst met de scan](/checks/privacy-conflict-declaration-vs-scan/) en toont [cookies en opslag](/checks/privacy-cookies/). [Evidence](/evidence/) levert bij elke crawl een gedateerd bewijsbestand: €79 per maand of €790 per jaar, excl. btw, voor 1.000 pagina's per maand. Of je opzet voldoet aan de wet, beoordeel je zelf of met een adviseur. Zie de [prijzen](/pricing/).
+sus.bot vergelijkt [de lijst met de scan](/checks/privacy-conflict-declaration-vs-scan/) en toont [cookies en opslag](/checks/privacy-cookies/). [Evidence](/evidence/) levert bij elke crawl een gedateerd bewijsbestand: €79 per maand of €790 per jaar, incl. btw, voor 1.000 pagina's per maand. Of je opzet voldoet aan de wet, beoordeel je zelf of met een adviseur. Zie de [prijzen](/pricing/).

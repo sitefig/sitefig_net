@@ -35,4 +35,4 @@ Vérifiez que le formulaire envoie en HTTPS, qu'un lien vers la politique de con
 
 sus.bot vérifie les [formulaires qui perdent la saisie](/checks/qa-broken-forms/), le [collage bloqué](/checks/qa-usability-rules/) et la [vie privée dans les formulaires](/checks/privacy-forms/). Vous seul pouvez vérifier que le courriel arrive dans votre boîte.
 
-Le [contrôle avant mise en ligne](/go-live/) coûte 49 EUR hors TVA pour 500 pages. Voyez la [checklist](/checklist/) et les [tarifs](/pricing/).
+Le [contrôle avant mise en ligne](/go-live/) coûte 49 EUR TVA incluse pour 500 pages. Voyez la [checklist](/checklist/) et les [tarifs](/pricing/).

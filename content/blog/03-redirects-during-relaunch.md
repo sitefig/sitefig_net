@@ -54,4 +54,4 @@ Request every address on your old list and record the final status. Then look at
 
 sus.bot reports [status codes and redirects](/checks/seo-status-and-redirects/), including chains, loops and internal links that still hit a redirect, and checks [which host variant wins](/checks/seo-host-canonicalisation/). The finding names the address, what it answered and where the chain ends.
 
-The [go-live check](/go-live/) is €49 once, excluding VAT, for 500 pages checked now. Ask your assistant which internal links go through a redirect, and work from the answer. To follow what changes in the weeks after, look at [Watch](/watch/). The [checklist](/checklist/) has the rest of release day.
+The [go-live check](/go-live/) is €49 once, including VAT, for 500 pages checked now. Ask your assistant which internal links go through a redirect, and work from the answer. To follow what changes in the weeks after, look at [Watch](/watch/). The [checklist](/checklist/) has the rest of release day.

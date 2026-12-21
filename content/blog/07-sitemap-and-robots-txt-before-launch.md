@@ -57,4 +57,4 @@ Read both files again after the final deploy, on the public domain.
 
 sus.bot reads [the sitemap](/checks/seo-sitemap/), [robots.txt](/checks/seo-robots-txt/) and [canonical tags](/checks/seo-canonical/), and compares each sitemap entry with what [the page itself says](/checks/seo-conflict-sitemap-vs-page/). The results name the entries that break, so you can ask your assistant which page type causes most of them.
 
-The [go-live check](/go-live/) is €49, excluding VAT, for 500 pages checked now. The [checklist](/checklist/) puts these files in launch order.
+The [go-live check](/go-live/) is €49, including VAT, for 500 pages checked now. The [checklist](/checklist/) puts these files in launch order.

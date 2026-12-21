@@ -59,4 +59,4 @@ Put these settings in your starter project and server template, so a new site pa
 
 sus.bot checks [headers](/checks/security-headers/), [cookie flags](/checks/security-cookie-flags/), [exposure](/checks/security-exposure/) and [headers that differ across the site](/checks/security-conflict-headers-across-site/).
 
-[Portfolio](/portfolio/) covers 5,000 pages a month with all client sites side by side and everything in the Evidence plan, for €199 a month or €1,990 a year, excluding VAT. Ask your assistant which clients lack a given header and fix the shared cause once. See [pricing](/pricing/) and [exposed files and keys](/blog/exposed-files-and-keys/).
+[Portfolio](/portfolio/) covers 5,000 pages a month with all client sites side by side and everything in the Evidence plan, for €199 a month or €1,990 a year, including VAT. Ask your assistant which clients lack a given header and fix the shared cause once. See [pricing](/pricing/) and [exposed files and keys](/blog/exposed-files-and-keys/).

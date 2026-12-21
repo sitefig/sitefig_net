@@ -39,4 +39,4 @@ Pas menu, footer en teksten aan zodat ze direct naar het nieuwe adres wijzen. Te
 
 Vraag elk oud adres op en noteer het resultaat. sus.bot meldt [statuscodes en redirects](/checks/seo-status-and-redirects/), waaronder ketens, lussen en interne links die nog omleiden.
 
-De [livegangcontrole](/go-live/) kost €49 excl. btw voor 500 pagina's en de resultaten blijven in je account. Zie de [checklist](/checklist/), de [prijzen](/pricing/) en [noindex na de livegang](/blog/noindex-na-livegang/).
+De [livegangcontrole](/go-live/) kost €49 incl. btw voor 500 pagina's en de resultaten blijven in je account. Zie de [checklist](/checklist/), de [prijzen](/pricing/) en [noindex na de livegang](/blog/noindex-na-livegang/).

@@ -52,4 +52,4 @@ The period in the list drifts when a developer changes an expiry and nobody tell
 
 sus.bot compares [observed retention with what the site states](/checks/privacy-conflict-retention/) and lists [cookies and storage](/checks/privacy-cookies/). Findings show the stated and observed values side by side so you can verify them yourself.
 
-The [Evidence plan](/evidence/) costs €79 a month or €790 a year, excluding VAT, for 1,000 pages a month, with a dated evidence file in every crawl. It relates findings to articles and does not decide legal questions. See [pricing](/pricing/) and [your cookie list against reality](/blog/cookie-list-vs-cookies-set/).
+The [Evidence plan](/evidence/) costs €79 a month or €790 a year, including VAT, for 1,000 pages a month, with a dated evidence file in every crawl. It relates findings to articles and does not decide legal questions. See [pricing](/pricing/) and [your cookie list against reality](/blog/cookie-list-vs-cookies-set/).

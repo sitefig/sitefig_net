@@ -39,4 +39,4 @@ Adaptez le menu, le pied de page et les textes pour qu'ils pointent directement 
 
 Demandez chaque ancienne adresse et notez le résultat. sus.bot signale les [codes de statut et les redirections](/checks/seo-status-and-redirects/), dont les chaînes, les boucles et les liens internes qui redirigent encore.
 
-Le [contrôle avant mise en ligne](/go-live/) coûte 49 EUR hors TVA pour 500 pages et les résultats restent dans votre compte. Voyez la [checklist](/checklist/), les [tarifs](/pricing/) et [le noindex après la mise en ligne](/blog/noindex-apres-mise-en-ligne/).
+Le [contrôle avant mise en ligne](/go-live/) coûte 49 EUR TVA incluse pour 500 pages et les résultats restent dans votre compte. Voyez la [checklist](/checklist/), les [tarifs](/pricing/) et [le noindex après la mise en ligne](/blog/noindex-apres-mise-en-ligne/).

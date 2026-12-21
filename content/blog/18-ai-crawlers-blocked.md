@@ -51,4 +51,4 @@ This is a moving target. CDN defaults change, new crawler names appear and a fir
 
 sus.bot tests [crawler access](/checks/ai-crawler-access/), [robots.txt against the firewall](/checks/ai-conflict-robots-vs-firewall/), [text that only exists after JavaScript](/checks/ai-conflict-source-vs-rendered/) and [usage signals](/checks/ai-usage-signals/). It reports what the server answered. It cannot promise that any assistant will cite you.
 
-The [Watch plan](/watch/) repeats the crawl monthly for 500 pages and shows what changed, at €19 a month or €190 a year, excluding VAT. See [pricing](/pricing/). For other silent changes, read [what changes after launch](/blog/what-changes-after-launch/).
+The [Watch plan](/watch/) repeats the crawl monthly for 500 pages and shows what changed, at €19 a month or €190 a year, including VAT. See [pricing](/pricing/). For other silent changes, read [what changes after launch](/blog/what-changes-after-launch/).

@@ -40,4 +40,4 @@ Vérifiez après le dernier déploiement, pas seulement sur l'environnement de t
 
 sus.bot vérifie l'[indexabilité](/checks/seo-indexability/) et le fichier [robots.txt](/checks/seo-robots-txt/) sur les pages explorées. Vous connectez les résultats à votre assistant IA et vous pouvez demander quelles pages sont en noindex.
 
-Le [contrôle avant mise en ligne](/go-live/) coûte 49 EUR hors TVA pour 500 pages. Voyez aussi la [checklist](/checklist/) et les [tarifs](/pricing/).
+Le [contrôle avant mise en ligne](/go-live/) coûte 49 EUR TVA incluse pour 500 pages. Voyez aussi la [checklist](/checklist/) et les [tarifs](/pricing/).

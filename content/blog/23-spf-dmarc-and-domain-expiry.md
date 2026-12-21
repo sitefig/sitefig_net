@@ -52,4 +52,4 @@ Test a domain change the same way as a release. After you move mail to a new pro
 
 Senders are added by departments without telling anyone, and cards expire. sus.bot checks [mail authentication](/checks/security-email-authentication/) and [domain registration](/checks/security-domain/).
 
-The [Watch plan](/watch/) runs a fresh crawl every month for 500 pages with what changed and fix verification, at €19 a month or €190 a year, excluding VAT. Ask your assistant "are our mail records still right, and when does the domain expire?" See [pricing](/pricing/) and [lapsed domains you still link to](/blog/lapsed-domains-you-still-link-to/).
+The [Watch plan](/watch/) runs a fresh crawl every month for 500 pages with what changed and fix verification, at €19 a month or €190 a year, including VAT. Ask your assistant "are our mail records still right, and when does the domain expire?" See [pricing](/pricing/) and [lapsed domains you still link to](/blog/lapsed-domains-you-still-link-to/).

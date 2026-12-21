@@ -53,4 +53,4 @@ Certificates are often issued after the domain points at the new server, so the 
 
 sus.bot checks [HTTPS enforcement](/checks/security-https-enforcement/), [TLS and certificates](/checks/security-tls/), [mixed content](/checks/security-mixed-content/) and [where HSTS and reality disagree](/checks/security-conflict-hsts-vs-reality/). Each finding names the host or page and the fix.
 
-The [go-live check](/go-live/) is €49 once, excluding VAT, for 500 pages. You can ask your assistant which hosts fail and why. See [pricing](/pricing/) and the [checklist](/checklist/).
+The [go-live check](/go-live/) is €49 once, including VAT, for 500 pages. You can ask your assistant which hosts fail and why. See [pricing](/pricing/) and the [checklist](/checklist/).

@@ -36,4 +36,4 @@ Recommencez après chaque modification dans le gestionnaire de balises.
 
 ## Avec un dossier daté
 
-sus.bot compare [la liste avec le scan](/checks/privacy-conflict-declaration-vs-scan/) et montre les [cookies et le stockage](/checks/privacy-cookies/). [Evidence](/evidence/) fournit avec chaque crawl un fichier de preuve daté : 79 EUR par mois ou 790 EUR par an, hors TVA, pour 1 000 pages par mois. Le respect de la loi par votre configuration, vous l'évaluez vous-même ou avec un conseiller. Voyez les [tarifs](/pricing/).
+sus.bot compare [la liste avec le scan](/checks/privacy-conflict-declaration-vs-scan/) et montre les [cookies et le stockage](/checks/privacy-cookies/). [Evidence](/evidence/) fournit avec chaque crawl un fichier de preuve daté : 79 EUR par mois ou 790 EUR par an, TVA incluse, pour 1 000 pages par mois. Le respect de la loi par votre configuration, vous l'évaluez vous-même ou avec un conseiller. Voyez les [tarifs](/pricing/).
