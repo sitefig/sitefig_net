@@ -39,7 +39,7 @@ Findings that relate to a law or standard link to the article. An automated chec
 | Evidence | privacy and compliance owners | 79 a month or 790 a year, 1,000 pages, dated evidence file |
 | Portfolio | agencies | 199 a month or 1,990 a year, 5,000 pages, all client sites side by side |
 
-Free works today. Billing for the paid plans is not open yet, and these are the planned prices. The 49 EUR of a go-live check counts toward a yearly plan, so you never pay twice.
+Prices include VAT. The 49 EUR of a go-live check counts toward a yearly plan, so you never pay twice.
 
 ## How it works
 

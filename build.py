@@ -147,12 +147,11 @@ def price_text(o):
 CTA = {"en": ("Check your site free", "Choose {}", "See all prices"),
        "nl": ("Controleer je site gratis", "Kies {}", "Bekijk alle prijzen (Engels)"),
        "fr": ("Vérifier votre site gratuitement", "Choisir {}", "Voir tous les prix (en anglais)")}
-SOON = {"en": "Paid plans open soon.", "nl": "Betaalde plannen openen binnenkort.", "fr": "Les offres payantes ouvrent bientôt."}
 
 
 def cta(plan, lang="en"):
     # Billing for the paid offers is not switched on: say so, and offer the free account that exists.
-    soon = "" if plan == "free" else f'<span class="muted mono">{e(SOON[lang])}</span> '
+    soon = ""
     return f'<span class="actions">{soon}<a class="btn" href="{start(plan)}">{e(CTA[lang][0])}</a></span>'
 
 
@@ -521,7 +520,7 @@ def home():
         f'<p class="mono muted">{e(price_text(BY[plan]))}</p><div class="go"><a class="btn" data-variant="secondary" data-full href="/{slug}/">See {e(BY[plan]["name"])}</a></div></div></li>'
         for slug, plan, q, t in STORIES)
     ladder = (f'<section class="col"><p class="lbl">06 · When free is not enough</p><h2>Four more questions, four more plans.</h2>'
-              f'<p class="muted mono">Planned prices, including VAT. Billing for these is not open yet.</p><ul class="grid grid4" style="align-items:stretch">{nxt}</ul></section>')
+              f'<p class="muted mono">Prices include VAT.</p><ul class="grid grid4" style="align-items:stretch">{nxt}</ul></section>')
     return hero + how + cards + checks + ladder + band("Check your site free.", "Enter a domain · free to start", "free")
 
 
@@ -533,8 +532,8 @@ PLAN_ROWS = {
     "portfolio": [("Pages", "5,000 a month"), ("Sites", "Many, side by side"), ("Evidence", "Per client"), ("Crawl", "Every month")],
 }
 FAQ = [("What do I need?", "An account on app.sitefig.net and an AI app that supports remote MCP connectors, such as Claude. A paid assistant plan is recommended for large sites."),
-       ("Is it free?", "Yes. The free plan checks all seven areas and starts when you press Crawl now. Paid plans open soon, and the prices here are the ones we plan to charge."),
-       ("Can I cancel?", "Yes, in one click, once billing is open. You decide each month or each year whether to stay."),
+       ("Is it free?", "Yes. The free plan checks all seven areas and starts when you press Crawl now. Upgrade when you want more pages or a monthly crawl."),
+       ("Can I cancel?", "Yes, in one click. You decide each month or each year whether to stay."),
        ("Is the go-live check credited?", "Yes. The 49 EUR counts in full toward a yearly plan, so you never pay twice."),
        ("Monthly or yearly?", "Yearly gives you 12 months for the price of 10. Watch is 190 EUR instead of 228, Evidence 790 instead of 948, Portfolio 1,990 instead of 2,388."),
        ("Do you keep my data?", "We keep your results in your account until you delete the project or the account. See what we keep."),
@@ -576,8 +575,8 @@ def pricing():
         extra = [("Yearly", f'€{o["year"]:,} · 2 months free')] if "year" in o else []
         rows = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in PLAN_ROWS[o["id"]] + extra)
         badge = '<span class="badge" data-tone="accent" data-dot>Our pick</span>' if pref else ""
-        soon = "" if o["id"] == "free" else '<span class="mono muted">Paid billing opens soon. Your free crawl runs today.</span>'
-        label = "Start free" if o["id"] == "free" else f"Start with {o['name']}, free today"
+        soon = "" if o["id"] == "free" else '<span class="mono muted">Prices include VAT.</span>'
+        label = "Start free" if o["id"] == "free" else f"Choose {o['name']}"
         variant = "" if pref or o["id"] == "free" else ' data-variant="secondary"'
         cards += (f'<li class="bev plan{" pref" if pref else ""}"><div class="tb"><span>{o["id"]}.pkg</span>{SQ}</div><div class="pad">'
                   f'<div class="actions" style="justify-content:space-between;min-height:24px"><h2>{e(o["name"])}</h2>{badge}</div>'
@@ -585,7 +584,7 @@ def pricing():
                   f'<p class="price">{price} <small>{e(unit)}</small></p><dl class="ins kv">{rows}</dl>'
                   f'<div class="go">{soon}<a class="btn" data-full{variant} href="{APP}/signup/">{label}</a>'
                   f'<a class="mono" href="{"/" if o["id"] == "free" else "/" + ("go-live" if o["id"] == "golive" else o["id"]) + "/"}">Read the story</a></div></div></li>')
-    head = ('<section class="row hero" style="align-items:flex-end;justify-content:space-between"><div class="col" style="gap:var(--space-4)"><p class="lbl">Pricing · Planned prices in EUR, including VAT</p>'
+    head = ('<section class="row hero" style="align-items:flex-end;justify-content:space-between"><div class="col" style="gap:var(--space-4)"><p class="lbl">Pricing · EUR, including VAT</p>'
             '<h1>Find problems before your visitors do.</h1><p class="lead">Every plan checks all seven areas. Start free today. Pay once to launch with confidence, or monthly so nothing slips back in unseen.</p></div>'
             '<div class="ins actions" style="padding:var(--space-3) var(--space-4)"><span class="badge" data-tone="accent">Yearly</span><span class="mono">Pay for 10 months. Use 12.</span></div></section>')
     faq = faq_section(FAQ)
@@ -626,7 +625,7 @@ STORY_PAGES = {
         steps=["Add each client site.", "Crawl them on a schedule.", "Ask which client has the most blockers.", "Send each client its own fix list and evidence."],
         leftovers=["The same template fault on many client sites", "A change that broke several sites at once", "A client site that slipped since last month"],
         question="Need more sites or a bigger crawl budget?", nxt=("pricing", "Tell us what you run"),
-        note="Prices are planned and include VAT."),
+        note="Prices include VAT."),
 }
 
 
@@ -636,8 +635,8 @@ def story_page(slug):
     s = APP + "/signup/"
     nxt_slug, nxt_text = d["nxt"]
     hero = (f'<section class="row hero"><div class="col" style="justify-content:center;gap:var(--space-6)"><p class="lbl">{e(d["label"])}</p><h1>{e(d["h1"])}</h1>'
-            f'<p class="lead">{e(d["lead"])}</p><div class="actions"><a class="btn" data-size="lg" href="{s}">Start free today</a>'
-            f'<span class="mono muted">Paid billing opens soon. Your free crawl runs today.</span></div></div>'
+            f'<p class="lead">{e(d["lead"])}</p><div class="actions"><a class="btn" data-size="lg" href="{s}">Choose {e(o["name"])}</a>'
+            f'<span class="mono muted">Prices include VAT. Cancel in one click.</span></div></div>'
             f'<div class="bev plan" style="flex:1 1 340px;align-self:center"><div class="tb"><span>{slug}.pkg</span>{SQ}</div><div class="pad">'
             f'<h2>{e(o["name"])}</h2><p class="mono muted" style="margin:0">For {e(o["for"])}</p><p class="price">€{o["once"] if o["id"] == "golive" else o["month"]} <small>{"once" if o["id"] == "golive" else "/month"}</small></p>'
             f'<p class="mono muted" style="margin:0">{e("Counts toward a yearly plan, so you never pay twice." if o["id"] == "golive" else f"Or €{o[chr(121) + chr(101) + chr(97) + chr(114)]:,} a year: 2 months free.")}</p></div></div></section>')
@@ -658,7 +657,7 @@ def story_page(slug):
 def fixed_pages(live):
     page("/", "Website audits your AI assistant can read", "SEO, quality, accessibility, privacy and security checks, connected to the AI assistant you already use.", home())
     module_pages()
-    page("/pricing/", "Pricing", "Free to start. Planned prices: go-live check 49 EUR once, Watch 19, Evidence 79, Portfolio 199 EUR per month.", pricing())
+    page("/pricing/", "Pricing", "Free to start. Go-live check 49 EUR once, Watch 19, Evidence 79, Portfolio 199 EUR per month, including VAT.", pricing())
     for slug in STORY_PAGES:
         story_page(slug)
     for x in json.loads((HERE / "content" / "landing.json").read_text()):
@@ -675,7 +674,7 @@ def fixed_pages(live):
             body += f'<li><a href="{href}">{e(text)}</a></li>' if href in live else f"<li>{e(text)}</li>"
         body += "</ul>"
     page("/checklist/", "Website launch checklist", "A go-live checklist for websites, with how to check and fix every line.",
-         doc("checklist.md", body) + band("Run the list against your site.", "Free to start · paid plans open soon", "free"))
+         doc("checklist.md", body) + band("Run the list against your site.", "Free to start · cancel in one click", "free"))
     mcp = f"{APP}/mcp"
     body = ("<h1>Connect your assistant</h1><p>The connector lets an AI app read your audit results and, if you allow it, change settings in your account. You sign in with the account that owns your projects.</p>"
             "<h2>Claude</h2><ol><li>Open Customize, then Connectors, then Add custom connector.</li>"
