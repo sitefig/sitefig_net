@@ -59,12 +59,20 @@ GTM = """<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TBBNJ
 </script>"""
 MENU_JS = """<script>
 (function(){var b=document.querySelector('.menu-btn'),p=document.getElementById('site-menu'),h=document.querySelector('header.top');if(!b||!p)return;
+var x=p.querySelector('.menu-close'),shell=p.parentNode;
 b.hidden=false;h.classList.add('menu-on');
-function set(o){p.hidden=!o;b.setAttribute('aria-expanded',String(o));b.querySelector('.menu-label').textContent=o?'Close':'Menu'}
-b.addEventListener('click',function(){set(p.hidden)});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){set(false);b.focus()}});
-document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&!b.contains(e.target))set(false)});
+function set(o){p.hidden=!o;b.setAttribute('aria-expanded',String(o));
+[].forEach.call(shell.children,function(n){if(n!==p){if(o)n.setAttribute('inert','');else n.removeAttribute('inert')}});
+document.documentElement.style.overflow=o?'hidden':'';
+if(o){p.scrollTop=0;x.focus()}}
+function shut(){set(false);b.focus()}
+b.addEventListener('click',function(){set(true)});
+x.addEventListener('click',shut);
 p.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',function(e){if(p.hidden)return;
+if(e.key==='Escape'){shut();return}
+if(e.key==='Tab'){var f=p.querySelectorAll('a[href],button'),a=f[0],z=f[f.length-1];
+if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 matchMedia('(min-width:48rem)').addEventListener('change',function(m){if(m.matches)set(false)});
 })();
 </script>"""
@@ -173,7 +181,7 @@ def page(path, title, desc, body, lang="en", index=True):
 <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" hidden><span class="bars" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
 <nav aria-label="{w['main']}"><ul class="nav">{menu}<li class="nav-start">{start_form("head")}</li></ul></nav></header>
 <div class="bev start-box">{start_form("box")}</div>
-<div id="site-menu" class="bev menu-panel" hidden><div class="tb"><span>Menu</span>{SQ}</div><div class="pad">
+<div id="site-menu" class="bev menu-panel" role="dialog" aria-modal="true" aria-label="Menu" hidden><div class="tb"><span>Menu</span><button type="button" class="menu-close">Close</button></div><div class="pad">
 <nav aria-label="Site"><ul class="menu-list">{menu_site}</ul></nav>
 <p class="menu-group">Modules</p>
 <nav aria-label="Modules"><ul class="menu-list">{menu_mods}</ul></nav></div></div>

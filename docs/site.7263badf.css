@@ -233,3 +233,11 @@ main>section:is(.hero,.col,.stack),main>.hero{background:var(--sb-white);padding
 .strip h2{font-size:var(--text-lg);margin:0 0 var(--space-4);color:var(--text-muted);font-weight:var(--weight-semibold)}
 .logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8) var(--space-10)}
 .logos img{display:block;height:56px;width:auto;max-width:100%}
+
+/* full-screen menu: covers the page, the page behind it is inert */
+.menu-panel{position:fixed;inset:0;z-index:100;overflow-y:auto;border:0;box-shadow:none;background:var(--sb-white)}
+.menu-panel>.tb{position:sticky;top:0;min-height:60px;padding:var(--space-2) var(--space-4)}
+.menu-close{min-height:44px;padding:0 var(--space-4);background:transparent;color:var(--sb-white);border:2px solid var(--sb-white);font:var(--weight-semibold) var(--text-sm)/1 var(--font-sans);cursor:pointer}
+.menu-close:focus-visible{outline-color:var(--sb-white)}
+.menu-panel .pad{padding:var(--space-6) var(--space-5) var(--space-12)}
+.menu-list a{font-size:var(--text-lg);min-height:52px}
