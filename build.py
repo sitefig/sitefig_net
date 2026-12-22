@@ -75,7 +75,7 @@ SQ = '<span aria-hidden="true"><i class="sq"></i><i class="sq"></i></span>'
 
 
 def start_form(kind):
-    """Domain box in the header and in the phone menu. Works without JavaScript (plain GET to the app); START_JS checks the address first. The app reads ?site= (app/src/shared/prepare.ts) and keeps www. as part of the name."""
+    """Domain box: in the header bar on desktop, in its own box under the header on phones (never inside the hamburger). Works without JavaScript (plain GET to the app); START_JS checks the address first. The app reads ?site= (app/src/shared/prepare.ts) and keeps www. as part of the name."""
     i = f"domain-{kind}"
     return (f'<form class="start start--{kind}" action="{APP}/signup/" method="get" novalidate>'
             f'<label class="sr-only" for="{i}">Your website address</label>'
@@ -172,8 +172,8 @@ def page(path, title, desc, body, lang="en", index=True):
 <header class="bev top"><a class="brand" href="/"><i aria-hidden="true"></i>sitefig</a>
 <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" hidden><span class="bars" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
 <nav aria-label="{w['main']}"><ul class="nav">{menu}<li class="nav-start">{start_form("head")}</li></ul></nav></header>
+<div class="bev start-box">{start_form("box")}</div>
 <div id="site-menu" class="bev menu-panel" hidden><div class="tb"><span>Menu</span>{SQ}</div><div class="pad">
-{start_form("menu")}
 <nav aria-label="Site"><ul class="menu-list">{menu_site}</ul></nav>
 <p class="menu-group">Modules</p>
 <nav aria-label="Modules"><ul class="menu-list">{menu_mods}</ul></nav></div></div>

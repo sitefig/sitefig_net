@@ -209,8 +209,9 @@ main>section:is(.hero,.col,.stack),main>.hero{background:var(--sb-white);padding
 .start .field[aria-invalid=true]{border:3px solid var(--sb-vermillion)}
 .start-msg{position:absolute;top:calc(100% + 8px);right:0;z-index:5;width:max(100%,18rem);margin:0;padding:var(--space-3);background:var(--sb-white);border:2px solid var(--sb-ink);box-shadow:3px 3px 0 var(--sb-ink);font-size:var(--text-sm);color:var(--text-heading)}
 .start-msg.is-bad{font-weight:var(--weight-semibold)}
-.start--menu{flex-wrap:wrap}
-.start--menu .start-msg{position:static;width:100%;box-shadow:none}
+.start-box{display:none}
+.start--box .start-msg{position:static;width:100%;margin-top:var(--space-2);box-shadow:none}
+@media (max-width:47.99rem){.start-box{display:block;padding:var(--space-3);margin-top:calc(var(--space-6) * -1)}.nav .nav-start{display:none}}
 .nav .nav-start{margin-left:var(--space-2)}
 .nav .nav-start .start{width:21rem}
 @media (max-width:47.99rem){.top.menu-on .nav{display:none}}
