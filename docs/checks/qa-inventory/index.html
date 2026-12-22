@@ -13,7 +13,7 @@
   gtag('js', new Date());
 </script>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../site.748d921c.css">
+<link rel="stylesheet" href="../../site.c4560cb7.css">
 <link rel="preload" href="../../fonts/space-grotesk-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 </head>
@@ -21,11 +21,27 @@
 <a class="skip" href="#main">Skip to main content</a>
 <div class="shell">
 <header class="bev top"><a class="brand" href="/"><i aria-hidden="true"></i>sitefig</a>
+<button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" hidden><span class="bars" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
 <nav aria-label="Main"><ul class="nav"><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li><li><a class="btn" data-variant="secondary" data-size="sm" href="https://app.sitefig.net/signup/">Try it for free</a></li></ul></nav></header>
+<div id="site-menu" class="bev menu-panel" hidden><div class="tb"><span>Menu</span><span aria-hidden="true"><i class="sq"></i><i class="sq"></i></span></div><div class="pad">
+<nav aria-label="Site"><ul class="menu-list"><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav>
+<p class="menu-group">Modules</p>
+<nav aria-label="Modules"><ul class="menu-list"><li><a href="/seo/">SEO</a></li><li><a href="/content/">Content quality</a></li><li><a href="/qa/">Quality assurance</a></li><li><a href="/accessibility/">Accessibility</a></li><li><a href="/privacy-audit/">Privacy audit</a></li><li><a href="/security/">Security</a></li><li><a href="/ai-readiness/">AI readiness</a></li></ul></nav></div></div>
 <main id="main" tabindex="-1">
 <section class="bev "><div class="tb"><span>Check</span><span aria-hidden="true"><i class="sq"></i><i class="sq"></i></span></div><div class="doc"><p class="crumb"><a href="/checks/">All checks</a> / Quality</p><h1>Inventory: what we check and how to fix it</h1><h2>What is checked</h2><ul><li>Page gone since the last check</li></ul><h2>Why it matters and what to do</h2><h3>A page that existed at the last crawl is gone</h3><p>Bookmarks, links from other sites and search results for this address now end in an error, and the page loses its place in search.</p><p>If the page was removed on purpose, redirect its address to the closest replacement. If not, restore it.</p><p><strong>Redirect or restore the page</strong></p><ol><li>If the content moved or was merged, add a permanent redirect from the old address to the new one.</li><li>If it was removed by mistake, publish it again at the same address.</li><li>If the crawl simply no longer reaches it, link it from a page that is in the navigation or add it to the sitemap.</li></ol></div></section><section class="bev band"><div><h2>Check your own site.</h2></div><a class="btn" data-size="lg" href="https://app.sitefig.net/signup/">Check your site free</a></section>
 </main>
 <footer class="foot"><span>Sitefig SARL-S · 38, rue des Eglantiers, L-8227 Mamer, Luxembourg · © 2026 · Prices include VAT.</span><nav aria-label="Footer"><ul class="nav"><li><a href="/seo/">SEO</a></li><li><a href="/content/">Content quality</a></li><li><a href="/qa/">Quality assurance</a></li><li><a href="/accessibility/">Accessibility</a></li><li><a href="/privacy-audit/">Privacy audit</a></li><li><a href="/security/">Security</a></li><li><a href="/ai-readiness/">AI readiness</a></li><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/checklist/">Checklist</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></footer>
 </div>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),p=document.getElementById('site-menu'),h=document.querySelector('header.top');if(!b||!p)return;
+b.hidden=false;h.classList.add('menu-on');
+function set(o){p.hidden=!o;b.setAttribute('aria-expanded',String(o));b.querySelector('.menu-label').textContent=o?'Close':'Menu'}
+b.addEventListener('click',function(){set(p.hidden)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){set(false);b.focus()}});
+document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&!b.contains(e.target))set(false)});
+p.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+matchMedia('(min-width:48rem)').addEventListener('change',function(m){if(m.matches)set(false)});
+})();
+</script>
 </body>
 </html>

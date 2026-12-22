@@ -46,9 +46,9 @@ WORDS = {
     "fr": {"skip": "Aller au contenu", "main": "Menu principal", "footer": "Pied de page", "vat": "Les prix incluent la TVA."},
 }
 NAV = [("/pricing/", "Pricing"), ("/checks/", "Checks"), ("/blog/", "Blog"), ("/connect/", "Connect"), ("https://docs.sitefig.net/", "Docs"), (f"{APP}/login/", "Log in")]
-FOOT = [("/seo/", "SEO"), ("/content/", "Content quality"), ("/qa/", "Quality assurance"), ("/accessibility/", "Accessibility"),
-        ("/privacy-audit/", "Privacy audit"), ("/security/", "Security"), ("/ai-readiness/", "AI readiness"),
-        ("/go-live/", "Go-live check"), ("/watch/", "Watch"), ("/evidence/", "Evidence"), ("/portfolio/", "Portfolio"),
+MODULE_LINKS = [("/seo/", "SEO"), ("/content/", "Content quality"), ("/qa/", "Quality assurance"), ("/accessibility/", "Accessibility"),
+                ("/privacy-audit/", "Privacy audit"), ("/security/", "Security"), ("/ai-readiness/", "AI readiness")]
+FOOT = MODULE_LINKS + [("/go-live/", "Go-live check"), ("/watch/", "Watch"), ("/evidence/", "Evidence"), ("/portfolio/", "Portfolio"),
         ("/checklist/", "Checklist"), ("/your-data/", "What we keep"), (f"{APP}/privacy/", "Privacy"), (f"{APP}/terms/", "Terms"), ("/contact/", "Contact")]
 # Google Tag Manager, as the owner supplied it (2026-12-18).
 GTM = """<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TBBNJP25"></script>
@@ -56,6 +56,17 @@ GTM = """<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TBBNJ
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+</script>"""
+MENU_JS = """<script>
+(function(){var b=document.querySelector('.menu-btn'),p=document.getElementById('site-menu'),h=document.querySelector('header.top');if(!b||!p)return;
+b.hidden=false;h.classList.add('menu-on');
+function set(o){p.hidden=!o;b.setAttribute('aria-expanded',String(o));b.querySelector('.menu-label').textContent=o?'Close':'Menu'}
+b.addEventListener('click',function(){set(p.hidden)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){set(false);b.focus()}});
+document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&!b.contains(e.target))set(false)});
+p.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+matchMedia('(min-width:48rem)').addEventListener('change',function(m){if(m.matches)set(false)});
+})();
 </script>"""
 SITEMAP = []
 LIVE_CHECKS = []
@@ -83,6 +94,8 @@ def page(path, title, desc, body, lang="en", index=True):
     nav_lang = "" if lang == "en" else ' lang="en"'
     menu = links(NAV, path).replace("<a ", "<a" + nav_lang + " ")
     foot = links(FOOT, path).replace("<a ", "<a" + nav_lang + " ")
+    menu_site = links(NAV, path).replace("<a ", "<a" + nav_lang + " ")
+    menu_mods = links(MODULE_LINKS, path).replace("<a ", "<a" + nav_lang + " ")
     html_doc = f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -101,12 +114,18 @@ def page(path, title, desc, body, lang="en", index=True):
 <a class="skip" href="#main">{w['skip']}</a>
 <div class="shell">
 <header class="bev top"><a class="brand" href="/"><i aria-hidden="true"></i>sitefig</a>
+<button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" hidden><span class="bars" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
 <nav aria-label="{w['main']}"><ul class="nav">{menu}<li><a class="btn" data-variant="secondary" data-size="sm" href="{APP}/signup/">Try it for free</a></li></ul></nav></header>
+<div id="site-menu" class="bev menu-panel" hidden><div class="tb"><span>Menu</span>{SQ}</div><div class="pad">
+<nav aria-label="Site"><ul class="menu-list">{menu_site}</ul></nav>
+<p class="menu-group">Modules</p>
+<nav aria-label="Modules"><ul class="menu-list">{menu_mods}</ul></nav></div></div>
 <main id="main" tabindex="-1">
 {body}
 </main>
 <footer class="foot"><span>Sitefig SARL-S · 38, rue des Eglantiers, L-8227 Mamer, Luxembourg · © 2026 · {w['vat']}</span><nav aria-label="{w['footer']}"><ul class="nav">{foot}</ul></nav></footer>
 </div>
+{MENU_JS}
 </body>
 </html>
 """

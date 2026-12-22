@@ -13,7 +13,7 @@
   gtag('js', new Date());
 </script>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../site.748d921c.css">
+<link rel="stylesheet" href="../../site.c4560cb7.css">
 <link rel="preload" href="../../fonts/space-grotesk-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 </head>
@@ -21,7 +21,12 @@
 <a class="skip" href="#main">Skip to main content</a>
 <div class="shell">
 <header class="bev top"><a class="brand" href="/"><i aria-hidden="true"></i>sitefig</a>
+<button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" hidden><span class="bars" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
 <nav aria-label="Main"><ul class="nav"><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li><li><a class="btn" data-variant="secondary" data-size="sm" href="https://app.sitefig.net/signup/">Try it for free</a></li></ul></nav></header>
+<div id="site-menu" class="bev menu-panel" hidden><div class="tb"><span>Menu</span><span aria-hidden="true"><i class="sq"></i><i class="sq"></i></span></div><div class="pad">
+<nav aria-label="Site"><ul class="menu-list"><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav>
+<p class="menu-group">Modules</p>
+<nav aria-label="Modules"><ul class="menu-list"><li><a href="/seo/">SEO</a></li><li><a href="/content/">Content quality</a></li><li><a href="/qa/">Quality assurance</a></li><li><a href="/accessibility/">Accessibility</a></li><li><a href="/privacy-audit/">Privacy audit</a></li><li><a href="/security/">Security</a></li><li><a href="/ai-readiness/">AI readiness</a></li></ul></nav></div></div>
 <main id="main" tabindex="-1">
 <section class="bev "><div class="tb"><span>Check</span><span aria-hidden="true"><i class="sq"></i><i class="sq"></i></span></div><div class="doc"><p class="crumb"><a href="/checks/">All checks</a> / Security</p><h1>Pages meant to be private are published as public: what we check and how to fix it</h1><h2>What is checked</h2><ul><li>Login or admin page in sitemap or indexable</li><li>Staging or test site public and indexable</li><li>Account page served without login</li><li>Private page cacheable by shared caches</li><li>Internal search or export URLs indexable</li></ul><h2>Why it matters and what to do</h2><h3>A page that looks private is public, indexable or cacheable</h3><p>Staging sites show unfinished work and often run with weaker passwords and test data copied from production. Admin logins in search results invite password guessing. A private page stored by a shared cache can be served to the next visitor.</p><p>Put test systems behind a login, keep login, admin, search and export addresses out of the index, and send private pages with Cache-Control: private, no-store.</p><p><strong>Put the staging host behind a password in nginx</strong></p><ol><li>Create the password file with the htpasswd utility of the Apache HTTP Server distribution: htpasswd -c /etc/nginx/.htpasswd &lt;user&gt;. Any path outside the web root will do.</li><li>A login keeps both visitors and search engines out; a robots.txt rule only asks the second group.</li></ol><pre class="ins" tabindex="0" role="region" aria-label="Code: Put the staging host behind a password in nginx, example 1"><code>auth_basic &quot;Restricted&quot;;
 auth_basic_user_file /etc/nginx/.htpasswd;</code></pre><p><strong>Put the staging host behind a password in Apache</strong></p><ol><li>Create the password file with: htpasswd -c /etc/apache2/.htpasswd &lt;user&gt;. Any path outside the web root will do.</li><li>A login keeps both visitors and search engines out; a robots.txt rule only asks the second group.</li></ol><pre class="ins" tabindex="0" role="region" aria-label="Code: Put the staging host behind a password in Apache, example 2"><code>&lt;Location &quot;/&quot;&gt;
@@ -33,5 +38,16 @@ auth_basic_user_file /etc/nginx/.htpasswd;</code></pre><p><strong>Put the stagin
 </main>
 <footer class="foot"><span>Sitefig SARL-S · 38, rue des Eglantiers, L-8227 Mamer, Luxembourg · © 2026 · Prices include VAT.</span><nav aria-label="Footer"><ul class="nav"><li><a href="/seo/">SEO</a></li><li><a href="/content/">Content quality</a></li><li><a href="/qa/">Quality assurance</a></li><li><a href="/accessibility/">Accessibility</a></li><li><a href="/privacy-audit/">Privacy audit</a></li><li><a href="/security/">Security</a></li><li><a href="/ai-readiness/">AI readiness</a></li><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/checklist/">Checklist</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></footer>
 </div>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),p=document.getElementById('site-menu'),h=document.querySelector('header.top');if(!b||!p)return;
+b.hidden=false;h.classList.add('menu-on');
+function set(o){p.hidden=!o;b.setAttribute('aria-expanded',String(o));b.querySelector('.menu-label').textContent=o?'Close':'Menu'}
+b.addEventListener('click',function(){set(p.hidden)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){set(false);b.focus()}});
+document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&!b.contains(e.target))set(false)});
+p.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+matchMedia('(min-width:48rem)').addEventListener('change',function(m){if(m.matches)set(false)});
+})();
+</script>
 </body>
 </html>

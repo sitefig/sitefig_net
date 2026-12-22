@@ -13,7 +13,7 @@
   gtag('js', new Date());
 </script>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../site.748d921c.css">
+<link rel="stylesheet" href="../../site.c4560cb7.css">
 <link rel="preload" href="../../fonts/space-grotesk-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 </head>
@@ -21,11 +21,27 @@
 <a class="skip" href="#main">Skip to main content</a>
 <div class="shell">
 <header class="bev top"><a class="brand" href="/"><i aria-hidden="true"></i>sitefig</a>
+<button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" hidden><span class="bars" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
 <nav aria-label="Main"><ul class="nav"><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li><li><a class="btn" data-variant="secondary" data-size="sm" href="https://app.sitefig.net/signup/">Try it for free</a></li></ul></nav></header>
+<div id="site-menu" class="bev menu-panel" hidden><div class="tb"><span>Menu</span><span aria-hidden="true"><i class="sq"></i><i class="sq"></i></span></div><div class="pad">
+<nav aria-label="Site"><ul class="menu-list"><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav>
+<p class="menu-group">Modules</p>
+<nav aria-label="Modules"><ul class="menu-list"><li><a href="/seo/">SEO</a></li><li><a href="/content/">Content quality</a></li><li><a href="/qa/">Quality assurance</a></li><li><a href="/accessibility/">Accessibility</a></li><li><a href="/privacy-audit/">Privacy audit</a></li><li><a href="/security/">Security</a></li><li><a href="/ai-readiness/">AI readiness</a></li></ul></nav></div></div>
 <main id="main" tabindex="-1">
 <section class="bev "><div class="tb"><span>Check</span><span aria-hidden="true"><i class="sq"></i><i class="sq"></i></span></div><div class="doc"><p class="crumb"><a href="/checks/">All checks</a> / Security</p><h1>Sensitive content: what we check and how to fix it</h1><h2>What is checked</h2><ul><li>Passwords or access keys exposed</li><li>Internal server names and paths exposed</li><li>Your confidential terms found on the site</li><li>Documents with hidden text still readable</li></ul><h2>Why it matters and what to do</h2><h3>Public pages or documents contain content that should not be public</h3><p>Anyone who opens the page or downloads the document has this. Search engines can keep copies after you remove it.</p><p>Take the page or file offline, remove the content properly, and treat what was exposed as known to others.</p><p><strong>Change the credential, then remove it</strong></p><ol><li>Change the password or key at the system it opens. Removing it from the page alone is not enough.</li><li>Then remove it from the page or document and publish again.</li><li>Check the log of that system for use you do not recognise.</li></ol><p><strong>Edit and publish again</strong></p><ol><li>Edit the page or document, remove the content and publish it again.</li><li>Ask search engines to remove the old copy of the address.</li></ol><p><strong>Redact the document again</strong></p><ol><li>Redact again with a tool that deletes the text under the mark, not one that draws a box over it, and export a new file.</li><li>Replace the old file and do not keep it at another address.</li><li>Ask search engines to remove the old copy of the address, and check whether the file is linked elsewhere on the site.</li></ol><h2>Standards and law this relates to</h2><ul><li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">Regulation (EU) 2016/679, Article 5(1)(f)</a>: GDPR, Article 5(1)(f), integrity and confidentiality</li><li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">Regulation (EU) 2016/679, Article 32(1)</a>: GDPR, Article 32, security of processing</li><li><a href="https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/01-Information_Gathering/05-Review_Web_Page_Content_for_Information_Leakage">OWASP Web Security Testing Guide, WSTG-INFO-05 Review Web Page Content for Information Leakage</a>: OWASP WSTG: Review Web Page Content for Information Leakage</li></ul><p>An automated check cannot show that a site complies. It shows what to look at.</p></div></section><section class="bev band"><div><h2>Check your own site.</h2></div><a class="btn" data-size="lg" href="https://app.sitefig.net/signup/">Check your site free</a></section>
 </main>
 <footer class="foot"><span>Sitefig SARL-S · 38, rue des Eglantiers, L-8227 Mamer, Luxembourg · © 2026 · Prices include VAT.</span><nav aria-label="Footer"><ul class="nav"><li><a href="/seo/">SEO</a></li><li><a href="/content/">Content quality</a></li><li><a href="/qa/">Quality assurance</a></li><li><a href="/accessibility/">Accessibility</a></li><li><a href="/privacy-audit/">Privacy audit</a></li><li><a href="/security/">Security</a></li><li><a href="/ai-readiness/">AI readiness</a></li><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/checklist/">Checklist</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></footer>
 </div>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),p=document.getElementById('site-menu'),h=document.querySelector('header.top');if(!b||!p)return;
+b.hidden=false;h.classList.add('menu-on');
+function set(o){p.hidden=!o;b.setAttribute('aria-expanded',String(o));b.querySelector('.menu-label').textContent=o?'Close':'Menu'}
+b.addEventListener('click',function(){set(p.hidden)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){set(false);b.focus()}});
+document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&!b.contains(e.target))set(false)});
+p.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+matchMedia('(min-width:48rem)').addEventListener('change',function(m){if(m.matches)set(false)});
+})();
+</script>
 </body>
 </html>

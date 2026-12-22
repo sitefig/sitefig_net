@@ -195,3 +195,23 @@ main>section:is(.hero,.col,.stack),main>.hero{background:var(--sb-white);padding
 
 /* a window that holds a grid of bordered boxes: no padding, the boxes run edge to edge. clip-path hides the last right and bottom box borders so the window border is the only edge. */
 .cells{margin:0;border:0;clip-path:inset(0 1px 1px 0)}
+
+/* hamburger menu: phones and tablets only, shown by script so the header still works without it */
+.menu-btn{display:inline-flex;align-items:center;gap:var(--space-2);min-height:44px;padding:0 var(--space-3);background:var(--sb-white);color:var(--text-heading);border:2px solid var(--sb-ink);box-shadow:2px 2px 0 var(--sb-ink);font:var(--weight-semibold) var(--text-sm)/1 var(--font-sans);cursor:pointer}
+.menu-btn:active{transform:translate(2px,2px);box-shadow:none}
+.bars,.bars::before,.bars::after{display:block;width:18px;height:2px;background:currentColor;position:relative;transition:transform var(--dur-fast) var(--ease-out),background var(--dur-fast) var(--ease-out)}
+.bars::before,.bars::after{content:"";position:absolute;left:0}
+.bars::before{top:-6px}.bars::after{top:6px}
+.menu-btn[aria-expanded=true] .bars{background:transparent}
+.menu-btn[aria-expanded=true] .bars::before{top:0;transform:rotate(45deg)}
+.menu-btn[aria-expanded=true] .bars::after{top:0;transform:rotate(-45deg)}
+.menu-panel{--c:var(--sb-blue)}
+.menu-panel .pad{gap:var(--space-2)}
+.menu-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.menu-list a{display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.menu-list a[aria-current=page]{font-weight:var(--weight-bold)}
+.menu-group{margin:var(--space-3) 0 0;font-weight:var(--weight-bold);color:var(--text-heading)}
+.top.menu-on .menu-btn{margin-left:auto}
+@media (max-width:47.99rem){.top.menu-on .nav li:not(:last-child){display:none}}
+@media (min-width:48rem){.menu-btn,.menu-panel{display:none!important}}
+@media (forced-colors:active){.menu-btn{border-color:ButtonText}}

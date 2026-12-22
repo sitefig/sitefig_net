@@ -13,7 +13,7 @@
   gtag('js', new Date());
 </script>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../site.748d921c.css">
+<link rel="stylesheet" href="../../site.c4560cb7.css">
 <link rel="preload" href="../../fonts/space-grotesk-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 </head>
@@ -21,7 +21,12 @@
 <a class="skip" href="#main">Skip to main content</a>
 <div class="shell">
 <header class="bev top"><a class="brand" href="/"><i aria-hidden="true"></i>sitefig</a>
+<button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" hidden><span class="bars" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
 <nav aria-label="Main"><ul class="nav"><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li><li><a class="btn" data-variant="secondary" data-size="sm" href="https://app.sitefig.net/signup/">Try it for free</a></li></ul></nav></header>
+<div id="site-menu" class="bev menu-panel" hidden><div class="tb"><span>Menu</span><span aria-hidden="true"><i class="sq"></i><i class="sq"></i></span></div><div class="pad">
+<nav aria-label="Site"><ul class="menu-list"><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/blog/">Blog</a></li><li><a href="/connect/">Connect</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav>
+<p class="menu-group">Modules</p>
+<nav aria-label="Modules"><ul class="menu-list"><li><a href="/seo/">SEO</a></li><li><a href="/content/">Content quality</a></li><li><a href="/qa/">Quality assurance</a></li><li><a href="/accessibility/">Accessibility</a></li><li><a href="/privacy-audit/">Privacy audit</a></li><li><a href="/security/">Security</a></li><li><a href="/ai-readiness/">AI readiness</a></li></ul></nav></div></div>
 <main id="main" tabindex="-1">
 <section class="bev "><div class="tb"><span>Check</span><span aria-hidden="true"><i class="sq"></i><i class="sq"></i></span></div><div class="doc"><p class="crumb"><a href="/checks/">All checks</a> / Security</p><h1>Information exposure: what we check and how to fix it</h1><h2>What is checked</h2><ul><li>Software versions shown in page headers</li><li>Folder contents open to visitors</li><li>Technical error details shown to visitors</li><li>Settings or backup files publicly reachable</li><li>Readable source code files published</li><li>Secrets left in page code or comments</li><li>Robots file reveals sensitive paths</li><li>Cookie name reveals the software used</li><li>Test version of software running live</li><li>Secrets inside data sent to the browser</li><li>Test site shows up in search results</li></ul><h2>Why it matters and what to do</h2><h3>The live site runs a development build or a development server</h3><p>A development build is larger and slower, and carries checks, warnings and internals meant for developers. A development server on the live site may serve the source code and accept connections it was never meant to.</p><p>Build the site in production mode and deploy the output of that build, not the development server.</p><p><strong>Deploy the production build</strong></p><ol><li>Check how the live site is started. If it runs the framework&#x27;s development server (vite, next dev, webpack serve or similar), replace it with the production build and a production server.</li><li>If the page loads a development file from a CDN, change it to the production file of the same version (for React the .production.min.js files, for Vue 3 vue.global.prod.js).</li><li>Make sure the build runs in production mode, which usually means the environment variable NODE_ENV is production during the build.</li></ol><h3>A configuration file, backup, source map or directory listing is open to anyone</h3><p>Anyone can fetch this address. This check runs on verified domains only and requests a short published list of paths.</p><p>Remove it from the web root, or stop the server answering for it.</p><p><strong>Switch off directory listings</strong></p><p><strong>Delete the file, and refuse .git and .env in nginx</strong> in the server block of the site</p><ol><li>Change every password and key it contained.</li><li>The block above refuses addresses that contain /.git or /.env. It does not cover backups and dumps; those have to be deleted.</li></ol><pre class="ins" tabindex="0" role="region" aria-label="Code: Delete the file, and refuse .git and .env in nginx, example 1"><code>location ~ /\.(git|env) {
     deny all;
@@ -41,5 +46,16 @@ auth_basic_user_file /etc/nginx/.htpasswd;</code></pre><p><strong>Put the stagin
 </main>
 <footer class="foot"><span>Sitefig SARL-S · 38, rue des Eglantiers, L-8227 Mamer, Luxembourg · © 2026 · Prices include VAT.</span><nav aria-label="Footer"><ul class="nav"><li><a href="/seo/">SEO</a></li><li><a href="/content/">Content quality</a></li><li><a href="/qa/">Quality assurance</a></li><li><a href="/accessibility/">Accessibility</a></li><li><a href="/privacy-audit/">Privacy audit</a></li><li><a href="/security/">Security</a></li><li><a href="/ai-readiness/">AI readiness</a></li><li><a href="/go-live/">Go-live check</a></li><li><a href="/watch/">Watch</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/checklist/">Checklist</a></li><li><a href="/your-data/">What we keep</a></li><li><a href="https://app.sitefig.net/privacy/">Privacy</a></li><li><a href="https://app.sitefig.net/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></nav></footer>
 </div>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),p=document.getElementById('site-menu'),h=document.querySelector('header.top');if(!b||!p)return;
+b.hidden=false;h.classList.add('menu-on');
+function set(o){p.hidden=!o;b.setAttribute('aria-expanded',String(o));b.querySelector('.menu-label').textContent=o?'Close':'Menu'}
+b.addEventListener('click',function(){set(p.hidden)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){set(false);b.focus()}});
+document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&!b.contains(e.target))set(false)});
+p.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+matchMedia('(min-width:48rem)').addEventListener('change',function(m){if(m.matches)set(false)});
+})();
+</script>
 </body>
 </html>
