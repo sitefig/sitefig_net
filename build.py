@@ -563,6 +563,8 @@ STORIES = [
 ]
 
 
+# Set True to show the past users strip again. While False the strip and the logo files are left out of docs/.
+SHOW_PAST_USERS = False
 PAST_USERS = ('<section class="stack strip"><h2>Past users of Sitefig</h2><ul class="logos">'
               '<li><img src="/img/logos/productarchitects.png" alt="Product Architects" width="88" height="100" loading="lazy"></li>'
               '<li><img src="/img/logos/centrumvooravondonderwijs.png" alt="Centrum voor Avondonderwijs" width="210" height="40" loading="lazy"></li></ul></section>')
@@ -603,7 +605,7 @@ def home():
         for slug, plan, q, t in STORIES)
     ladder = (f'<section class="col"><h2>Four more questions, four more plans.</h2>'
               f'<p class="muted mono">Prices include VAT.</p><ul class="grid grid4" style="align-items:stretch">{nxt}</ul></section>')
-    return hero + PAST_USERS + how + cards + checks + ladder + band("Check your site free.", "free")
+    return hero + (PAST_USERS if SHOW_PAST_USERS else "") + how + cards + checks + ladder + band("Check your site free.", "free")
 
 
 PLAN_ROWS = {
@@ -785,7 +787,7 @@ def main():
     shutil.rmtree(DIST, ignore_errors=True)
     DIST.mkdir(parents=True)
     shutil.copytree(ASSETS / "fonts", DIST / "fonts")
-    shutil.copytree(ASSETS / "img", DIST / "img")
+    shutil.copytree(ASSETS / "img", DIST / "img", ignore=None if SHOW_PAST_USERS else shutil.ignore_patterns("logos"))
     css = (ASSETS / "fonts.css").read_text().replace("url(/fonts/", "url(fonts/") + (ASSETS / "site.css").read_text()
     # The name carries a hash of the content, so a page never pairs with an older stylesheet from a cache (GitHub Pages caches for hours).
     global CSS_NAME
