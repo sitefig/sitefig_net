@@ -13,7 +13,7 @@
   gtag('js', new Date());
 </script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.be1d1250.css">
+<link rel="stylesheet" href="../site.bb60d467.css">
 <link rel="preload" href="../fonts/space-grotesk-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 </head>
@@ -22,8 +22,9 @@
 <div class="shell">
 <header class="bev top"><a class="brand" href="/"><i aria-hidden="true"></i>sitefig</a>
 <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" hidden><span class="bars" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
-<nav aria-label="Main"><ul class="nav"><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/blog/" aria-current="page">Blog</a></li><li><a href="/connect/">Connect</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li><li><a class="btn" data-variant="secondary" data-size="sm" href="https://app.sitefig.net/signup/">Try it for free</a></li></ul></nav></header>
+<nav aria-label="Main"><ul class="nav"><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/blog/" aria-current="page">Blog</a></li><li><a href="/connect/">Connect</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li><li class="nav-start"><form class="start start--head" action="https://app.sitefig.net/signup/" method="get" novalidate><label class="sr-only" for="domain-head">Your website address</label><input id="domain-head" class="field start-input" name="domain" type="text" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="yourshop.com" aria-describedby="domain-head-msg"><button class="btn" data-size="sm" type="submit">Start free</button><p id="domain-head-msg" class="start-msg" role="status" hidden></p></form></li></ul></nav></header>
 <div id="site-menu" class="bev menu-panel" hidden><div class="tb"><span>Menu</span><span aria-hidden="true"><i class="sq"></i><i class="sq"></i></span></div><div class="pad">
+<form class="start start--menu" action="https://app.sitefig.net/signup/" method="get" novalidate><label class="sr-only" for="domain-menu">Your website address</label><input id="domain-menu" class="field start-input" name="domain" type="text" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="yourshop.com" aria-describedby="domain-menu-msg"><button class="btn" data-size="sm" type="submit">Start free</button><p id="domain-menu-msg" class="start-msg" role="status" hidden></p></form>
 <nav aria-label="Site"><ul class="menu-list"><li><a href="/pricing/">Pricing</a></li><li><a href="/checks/">Checks</a></li><li><a href="/blog/" aria-current="page">Blog</a></li><li><a href="/connect/">Connect</a></li><li><a href="https://docs.sitefig.net/">Docs</a></li><li><a href="https://app.sitefig.net/login/">Log in</a></li></ul></nav>
 <p class="menu-group">Modules</p>
 <nav aria-label="Modules"><ul class="menu-list"><li><a href="/seo/">SEO</a></li><li><a href="/content/">Content quality</a></li><li><a href="/qa/">Quality assurance</a></li><li><a href="/accessibility/">Accessibility</a></li><li><a href="/privacy-audit/">Privacy audit</a></li><li><a href="/security/">Security</a></li><li><a href="/ai-readiness/">AI readiness</a></li></ul></nav></div></div>
@@ -41,6 +42,50 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){
 document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&!b.contains(e.target))set(false)});
 p.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 matchMedia('(min-width:48rem)').addEventListener('change',function(m){if(m.matches)set(false)});
+})();
+</script>
+<script>
+(function(){
+var FIX={con:'com',cmo:'com',ocm:'com',comm:'com',vom:'com',ney:'net',ner:'net',ogr:'org',orgg:'org'};
+function check(raw){
+ var s=raw.trim().toLowerCase(),note='';
+ if(!s)return{err:'Enter your website address, for example yourshop.com.'};
+ if(s.indexOf('@')>-1)return{err:'That looks like an email address. Enter the site address, for example yourshop.com.'};
+ if(/\s/.test(s))return{err:'Remove the spaces. Enter one address, for example yourshop.com.'};
+ s=s.replace(/^[a-z][a-z0-9+.-]*:\/+/,'');
+ s=s.split(/[\/?#]/)[0];
+ if(/:\d+$/.test(s)){s=s.replace(/:\d+$/,'');note='We left out the port number. '}
+ if(s.indexOf(':')>-1)return{err:'That address has a stray colon. Enter it like yourshop.com.'};
+ if(s.indexOf(',')>-1)return{err:'Use a dot, not a comma, between the parts of the address.'};
+ s=s.replace(/\.+$/,'').replace(/^www\./,'');
+ if(!s)return{err:'Enter your website address, for example yourshop.com.'};
+ if(/^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(s))return{err:'Enter a domain name such as yourshop.com, not an IP address.'};
+ if(s==='localhost'||/\.(local|internal|test|invalid|localhost)$/.test(s))return{err:'That address is not on the public internet. Enter a public domain.'};
+ var h;try{h=new URL('http://'+s).hostname}catch(e){return{err:'That is not a valid address. Use letters, digits, hyphens and dots, for example yourshop.com.'}}
+ if(h.length>253)return{err:'That address is too long.'};
+ var parts=h.split('.');
+ if(parts.length<2)return{err:'Add the ending of the address, for example .com or .be.'};
+ for(var i=0;i<parts.length;i++){var p=parts[i];
+  if(!p)return{err:'There are two dots in a row. Check the address.'};
+  if(p.length>63)return{err:'One part of the address is too long.'};
+  if(!/^[a-z0-9-]+$/.test(p))return{err:'Use letters, digits and hyphens only. No underscores or symbols.'};
+  if(p.charAt(0)==='-'||p.charAt(p.length-1)==='-')return{err:'A part of the address cannot start or end with a hyphen.'}}
+ var tld=parts[parts.length-1];
+ if(FIX[tld]){parts[parts.length-1]=FIX[tld];return{fix:parts.join('.'),note:'We changed .'+tld+' to .'+FIX[tld]+'. Check it, then press Start free again.'}}
+ if(!/^([a-z]{2,}|xn--[a-z0-9-]+)$/.test(tld))return{err:'The ending of the address should be letters, for example .com or .be.'};
+ return{ok:h,note:note};
+}
+[].forEach.call(document.querySelectorAll('form.start'),function(f){
+ var inp=f.querySelector('input'),msg=f.querySelector('.start-msg');
+ function show(t,bad){msg.hidden=!t;msg.textContent=t?(bad?'Check the address: ':'')+t:'';msg.classList.toggle('is-bad',!!bad);if(bad){inp.setAttribute('aria-invalid','true')}else{inp.removeAttribute('aria-invalid')}}
+ inp.addEventListener('input',function(){show('',false)});
+ f.addEventListener('submit',function(e){
+  var r=check(inp.value);
+  if(r.err){e.preventDefault();show(r.err,true);inp.focus();return}
+  if(r.fix){e.preventDefault();inp.value=r.fix;show(r.note,false);inp.focus();return}
+  show(r.note||'',false);inp.value=r.ok;
+ });
+});
 })();
 </script>
 </body>

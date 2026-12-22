@@ -74,6 +74,62 @@ CSS_NAME = "site.css"
 SQ = '<span aria-hidden="true"><i class="sq"></i><i class="sq"></i></span>'
 
 
+def start_form(kind):
+    """Domain box in the header and in the phone menu. Works without JavaScript (plain GET to the app); START_JS checks the address first."""
+    i = f"domain-{kind}"
+    return (f'<form class="start start--{kind}" action="{APP}/signup/" method="get" novalidate>'
+            f'<label class="sr-only" for="{i}">Your website address</label>'
+            f'<input id="{i}" class="field start-input" name="domain" type="text" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="yourshop.com" aria-describedby="{i}-msg">'
+            f'<button class="btn" data-size="sm" type="submit">Start free</button>'
+            f'<p id="{i}-msg" class="start-msg" role="status" hidden></p></form>')
+
+
+START_JS = r"""<script>
+(function(){
+var FIX={con:'com',cmo:'com',ocm:'com',comm:'com',vom:'com',ney:'net',ner:'net',ogr:'org',orgg:'org'};
+function check(raw){
+ var s=raw.trim().toLowerCase(),note='';
+ if(!s)return{err:'Enter your website address, for example yourshop.com.'};
+ if(s.indexOf('@')>-1)return{err:'That looks like an email address. Enter the site address, for example yourshop.com.'};
+ if(/\s/.test(s))return{err:'Remove the spaces. Enter one address, for example yourshop.com.'};
+ s=s.replace(/^[a-z][a-z0-9+.-]*:\/+/,'');
+ s=s.split(/[\/?#]/)[0];
+ if(/:\d+$/.test(s)){s=s.replace(/:\d+$/,'');note='We left out the port number. '}
+ if(s.indexOf(':')>-1)return{err:'That address has a stray colon. Enter it like yourshop.com.'};
+ if(s.indexOf(',')>-1)return{err:'Use a dot, not a comma, between the parts of the address.'};
+ s=s.replace(/\.+$/,'').replace(/^www\./,'');
+ if(!s)return{err:'Enter your website address, for example yourshop.com.'};
+ if(/^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(s))return{err:'Enter a domain name such as yourshop.com, not an IP address.'};
+ if(s==='localhost'||/\.(local|internal|test|invalid|localhost)$/.test(s))return{err:'That address is not on the public internet. Enter a public domain.'};
+ var h;try{h=new URL('http://'+s).hostname}catch(e){return{err:'That is not a valid address. Use letters, digits, hyphens and dots, for example yourshop.com.'}}
+ if(h.length>253)return{err:'That address is too long.'};
+ var parts=h.split('.');
+ if(parts.length<2)return{err:'Add the ending of the address, for example .com or .be.'};
+ for(var i=0;i<parts.length;i++){var p=parts[i];
+  if(!p)return{err:'There are two dots in a row. Check the address.'};
+  if(p.length>63)return{err:'One part of the address is too long.'};
+  if(!/^[a-z0-9-]+$/.test(p))return{err:'Use letters, digits and hyphens only. No underscores or symbols.'};
+  if(p.charAt(0)==='-'||p.charAt(p.length-1)==='-')return{err:'A part of the address cannot start or end with a hyphen.'}}
+ var tld=parts[parts.length-1];
+ if(FIX[tld]){parts[parts.length-1]=FIX[tld];return{fix:parts.join('.'),note:'We changed .'+tld+' to .'+FIX[tld]+'. Check it, then press Start free again.'}}
+ if(!/^([a-z]{2,}|xn--[a-z0-9-]+)$/.test(tld))return{err:'The ending of the address should be letters, for example .com or .be.'};
+ return{ok:h,note:note};
+}
+[].forEach.call(document.querySelectorAll('form.start'),function(f){
+ var inp=f.querySelector('input'),msg=f.querySelector('.start-msg');
+ function show(t,bad){msg.hidden=!t;msg.textContent=t?(bad?'Check the address: ':'')+t:'';msg.classList.toggle('is-bad',!!bad);if(bad){inp.setAttribute('aria-invalid','true')}else{inp.removeAttribute('aria-invalid')}}
+ inp.addEventListener('input',function(){show('',false)});
+ f.addEventListener('submit',function(e){
+  var r=check(inp.value);
+  if(r.err){e.preventDefault();show(r.err,true);inp.focus();return}
+  if(r.fix){e.preventDefault();inp.value=r.fix;show(r.note,false);inp.focus();return}
+  show(r.note||'',false);inp.value=r.ok;
+ });
+});
+})();
+</script>"""
+
+
 def links(items, path):
     cur = lambda href: ' aria-current="page"' if href == path else ""
     return "".join(f'<li><a href="{h}"{cur(h)}>{e(t)}</a></li>' for h, t in items)
@@ -115,8 +171,9 @@ def page(path, title, desc, body, lang="en", index=True):
 <div class="shell">
 <header class="bev top"><a class="brand" href="/"><i aria-hidden="true"></i>sitefig</a>
 <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" hidden><span class="bars" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
-<nav aria-label="{w['main']}"><ul class="nav">{menu}<li><a class="btn" data-variant="secondary" data-size="sm" href="{APP}/signup/">Try it for free</a></li></ul></nav></header>
+<nav aria-label="{w['main']}"><ul class="nav">{menu}<li class="nav-start">{start_form("head")}</li></ul></nav></header>
 <div id="site-menu" class="bev menu-panel" hidden><div class="tb"><span>Menu</span>{SQ}</div><div class="pad">
+{start_form("menu")}
 <nav aria-label="Site"><ul class="menu-list">{menu_site}</ul></nav>
 <p class="menu-group">Modules</p>
 <nav aria-label="Modules"><ul class="menu-list">{menu_mods}</ul></nav></div></div>
@@ -126,6 +183,7 @@ def page(path, title, desc, body, lang="en", index=True):
 <footer class="foot"><span>Sitefig SARL-S · 38, rue des Eglantiers, L-8227 Mamer, Luxembourg · © 2026 · {w['vat']}</span><nav aria-label="{w['footer']}"><ul class="nav">{foot}</ul></nav></footer>
 </div>
 {MENU_JS}
+{START_JS}
 </body>
 </html>
 """
@@ -505,6 +563,11 @@ STORIES = [
 ]
 
 
+PAST_USERS = ('<section class="stack strip"><h2>Past users of Sitefig</h2><ul class="logos">'
+              '<li><img src="/img/logos/productarchitects.png" alt="Product Architects" width="88" height="100" loading="lazy"></li>'
+              '<li><img src="/img/logos/centrumvooravondonderwijs.png" alt="Centrum voor Avondonderwijs" width="210" height="40" loading="lazy"></li></ul></section>')
+
+
 def home():
     s = APP + "/signup/"
     chat = ('<figure class="chat" aria-label="Example conversation with an AI assistant"><div class="chat-top"><span>Your AI assistant</span></div><div class="chat-body">'
@@ -540,7 +603,7 @@ def home():
         for slug, plan, q, t in STORIES)
     ladder = (f'<section class="col"><h2>Four more questions, four more plans.</h2>'
               f'<p class="muted mono">Prices include VAT.</p><ul class="grid grid4" style="align-items:stretch">{nxt}</ul></section>')
-    return hero + how + cards + checks + ladder + band("Check your site free.", "free")
+    return hero + PAST_USERS + how + cards + checks + ladder + band("Check your site free.", "free")
 
 
 PLAN_ROWS = {

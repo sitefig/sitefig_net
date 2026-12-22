@@ -212,6 +212,23 @@ main>section:is(.hero,.col,.stack),main>.hero{background:var(--sb-white);padding
 .menu-list a[aria-current=page]{font-weight:var(--weight-bold)}
 .menu-group{margin:var(--space-3) 0 0;font-weight:var(--weight-bold);color:var(--text-heading)}
 .top.menu-on .menu-btn{margin-left:auto}
-@media (max-width:47.99rem){.top.menu-on .nav li:not(:last-child){display:none}}
 @media (min-width:48rem){.menu-btn,.menu-panel{display:none!important}}
 @media (forced-colors:active){.menu-btn{border-color:ButtonText}}
+
+/* header and menu: domain box */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.start{display:flex;align-items:center;gap:var(--space-2);position:relative}
+.start .field{flex:1 1 11rem;min-width:0;min-height:var(--control-height);font-size:var(--text-sm)}
+.start .btn{flex:none;white-space:nowrap}
+.start .field[aria-invalid=true]{border:3px solid var(--sb-vermillion)}
+.start-msg{position:absolute;top:calc(100% + 8px);right:0;z-index:5;width:max(100%,18rem);margin:0;padding:var(--space-3);background:var(--sb-white);border:2px solid var(--sb-ink);box-shadow:3px 3px 0 var(--sb-ink);font-size:var(--text-sm);color:var(--text-heading)}
+.start-msg.is-bad{font-weight:var(--weight-semibold)}
+.start--menu{flex-wrap:wrap}
+.start--menu .start-msg{position:static;width:100%;box-shadow:none}
+.nav .nav-start{margin-left:var(--space-2)}
+.nav .nav-start .start{width:21rem}
+@media (max-width:47.99rem){.top.menu-on .nav{display:none}}
+/* past users strip */
+.strip h2{font-size:var(--text-lg);margin:0 0 var(--space-4);color:var(--text-muted);font-weight:var(--weight-semibold)}
+.logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8) var(--space-10)}
+.logos img{display:block;height:56px;width:auto;max-width:100%}
