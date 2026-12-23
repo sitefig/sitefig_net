@@ -45,4 +45,4 @@ The web team can untick a box and add a link. Whether a field is needed, or what
 
 sus.bot reads [forms](/checks/privacy-forms/), compares [forms with the policy](/checks/privacy-conflict-forms-vs-policy/) and looks for [personal data in published documents](/checks/privacy-personal-data-documents/). Where it judges what a policy covers, treat the finding as something to verify.
 
-The [Evidence plan](/evidence/) gives 1,000 pages a month and a dated evidence file for €79 a month or €790 a year, including VAT, with findings linked to the article they relate to. Compare on [pricing](/pricing/). See also [cookie list against reality](/blog/cookie-list-vs-cookies-set/).
+The [Evidence plan](/evidence/) gives 1,000 pages a month and a dated evidence file for €49 per domain a month or €441 a year, including VAT, with findings linked to the article they relate to. Compare on [pricing](/pricing/). See also [cookie list against reality](/blog/cookie-list-vs-cookies-set/).

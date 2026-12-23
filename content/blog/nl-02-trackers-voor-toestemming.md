@@ -40,4 +40,4 @@ Kies per partij: verwijderen, het bestand zelf hosten, of pas laden na toestemmi
 
 ## Met een gedateerd dossier
 
-sus.bot registreert [derde partijen](/checks/privacy-trackers/) en [wat er gebeurt ondanks de keuze in de banner](/checks/privacy-conflict-banner-vs-behaviour/). Met [Evidence](/evidence/) krijg je bij elke crawl een gedateerd bewijsbestand, voor 1.000 pagina's per maand: €79 per maand of €790 per jaar, incl. btw. Wij bewaren je auditgegevens niet na levering. Het bestand is geen certificaat en geen juridisch advies. Zie de [prijzen](/pricing/).
+sus.bot registreert [derde partijen](/checks/privacy-trackers/) en [wat er gebeurt ondanks de keuze in de banner](/checks/privacy-conflict-banner-vs-behaviour/). Met [Evidence](/evidence/) krijg je bij elke crawl een gedateerd bewijsbestand, voor 1.000 pagina's per maand: €49 per domein per maand of €441 per jaar, incl. btw. Wij bewaren je auditgegevens niet na levering. Het bestand is geen certificaat en geen juridisch advies. Zie de [prijzen](/pricing/).

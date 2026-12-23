@@ -49,4 +49,4 @@ Many stale pages come from a template with no end date. Give event and offer tem
 
 sus.bot checks [freshness](/checks/qa-freshness/) and [conflicting dates](/checks/ai-conflict-dates/), and can list [prices that differ between pages](/checks/qa-conflict-prices-across-pages/). Your assistant can turn the list into a to-do for each page owner.
 
-The [Watch plan](/watch/) crawls 500 pages a month and runs a fresh crawl with what changed since last month: €19 a month or €190 a year, including VAT. A year of monthly checks catches an expired offer in weeks, not at the next redesign. See [pricing](/pricing/), and [lapsed domains you still link to](/blog/lapsed-domains-you-still-link-to/) for the other slow decay.
+The [Watch plan](/watch/) crawls 500 pages a month and runs a fresh crawl with what changed since last month: €19 per domain a month or €171 a year, including VAT. A year of monthly checks catches an expired offer in weeks, not at the next redesign. See [pricing](/pricing/), and [lapsed domains you still link to](/blog/lapsed-domains-you-still-link-to/) for the other slow decay.

@@ -53,4 +53,4 @@ Write down the date, the pages tested, what remained and what was changed. If so
 
 sus.bot [exercises the banner](/checks/privacy-consent-banner/) and compares [the offered choice with what the site does](/checks/privacy-conflict-banner-vs-behaviour/), including cookies that stay after withdrawal.
 
-The [Evidence plan](/evidence/) costs €79 a month or €790 a year, including VAT, and covers 1,000 pages a month, with a dated evidence file in every crawl. It shows behaviour observed by the crawl; it does not decide whether your consent meets the law. See [pricing](/pricing/) and [trackers that load before any choice](/blog/trackers-before-consent/).
+The [Evidence plan](/evidence/) costs €49 per domain a month or €441 a year, including VAT, and covers 1,000 pages a month, with a dated evidence file in every crawl. It shows behaviour observed by the crawl; it does not decide whether your consent meets the law. See [pricing](/pricing/) and [trackers that load before any choice](/blog/trackers-before-consent/).

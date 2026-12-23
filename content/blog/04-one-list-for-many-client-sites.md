@@ -43,7 +43,7 @@ A fixed problem that comes back after an update is different from a new one. Kee
 
 ## How Portfolio works
 
-sus.bot audits SEO, content, QA, accessibility, privacy, security and AI readiness. The [Portfolio plan](/portfolio/) is €199 a month or €1,990 a year, including VAT, for 5,000 pages a month, with all client sites side by side and everything in the Evidence plan. You ask your AI assistant across sites, for example "which clients have pages with a failing form?" or "which of these problems do three or more sites share?"
+sus.bot audits SEO, content, QA, accessibility, privacy, security and AI readiness. The [Enterprise plan](/portfolio/) is priced on request, for 5,000 pages a month, with all client sites side by side and everything in the Evidence plan. You ask your AI assistant across sites, for example "which clients have pages with a failing form?" or "which of these problems do three or more sites share?"
 
 There is no web app to log in to. You connect the results to Claude, ChatGPT or another app that supports MCP. A paid Claude or ChatGPT plan is recommended for large sites. Note that the assistant sends what it reads to its model provider, so check that this fits your client agreements. Your audit data stays in your account until you delete the project.
 

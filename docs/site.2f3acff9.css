@@ -111,8 +111,6 @@ main{display:flex;flex-direction:column;gap:var(--space-8);outline:none}
 .plan.pref{outline:3px solid var(--sb-vermillion);outline-offset:3px}
 .plan .pad{flex-grow:1;gap:var(--space-5)}
 .plan h2{font-size:var(--text-2xl)}
-.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--space-2);color:var(--text-heading);font-size:var(--text-4xl);font-weight:var(--weight-bold);letter-spacing:var(--tracking-display);line-height:1}
-.price small{font:var(--text-sm) var(--font-mono);letter-spacing:0;color:var(--text-muted)}
 .kv{margin:0;display:flex;flex-direction:column}
 .kv div{display:flex;justify-content:space-between;gap:var(--space-3);padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--border-subtle);font:var(--text-xs) var(--font-mono)}
 .kv dt{color:var(--text-muted)}.kv dd{margin:0;color:var(--text-heading);text-align:right}
@@ -241,3 +239,13 @@ main>section:is(.hero,.col,.stack),main>.hero{background:var(--sb-white);padding
 .menu-close:focus-visible{outline-color:var(--sb-white)}
 .menu-panel .pad{padding:var(--space-6) var(--space-5) var(--space-12)}
 .menu-list a{font-size:var(--text-lg);min-height:52px}
+
+/* price: large, per domain; features listed beneath */
+.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--space-2);color:var(--text-heading);font-size:clamp(3rem,7vw,var(--text-5xl));font-weight:var(--weight-bold);letter-spacing:var(--tracking-display);line-height:1;margin:0}
+.price small{font:var(--text-sm) var(--font-mono);letter-spacing:0;color:var(--text-muted)}
+.price-sub{margin:0;font-size:var(--text-md);color:var(--text-heading)}
+.features{list-style:none;margin:0;padding:var(--space-4) 0 0;border-top:1px solid var(--sb-line);display:flex;flex-direction:column;gap:var(--space-2);font-size:var(--text-md)}
+.features li{display:flex;gap:var(--space-2)}
+.features li::before{content:"";flex:none;width:14px;height:14px;margin-top:.35em;background:var(--c,var(--sb-blue));clip-path:polygon(0 55%,14% 40%,38% 62%,86% 10%,100% 25%,38% 92%)}
+.band-cta{display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap}
+.band>.band-cta{flex:0 0 auto}

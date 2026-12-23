@@ -48,7 +48,7 @@ WORDS = {
 NAV = [("/pricing/", "Pricing"), ("/checks/", "Checks"), ("/blog/", "Blog"), ("/connect/", "Connect"), ("https://docs.sitefig.net/", "Docs"), (f"{APP}/login/", "Log in")]
 MODULE_LINKS = [("/seo/", "SEO"), ("/content/", "Content quality"), ("/qa/", "Quality assurance"), ("/accessibility/", "Accessibility"),
                 ("/privacy-audit/", "Privacy audit"), ("/security/", "Security"), ("/ai-readiness/", "AI readiness")]
-FOOT = MODULE_LINKS + [("/go-live/", "Go-live check"), ("/watch/", "Watch"), ("/evidence/", "Evidence"), ("/portfolio/", "Portfolio"),
+FOOT = MODULE_LINKS + [("/go-live/", "Go-live check"), ("/watch/", "Watch"), ("/evidence/", "Evidence"), ("/portfolio/", "Enterprise"),
         ("/checklist/", "Checklist"), ("/your-data/", "What we keep"), (f"{APP}/privacy/", "Privacy"), (f"{APP}/terms/", "Terms"), ("/contact/", "Contact")]
 # Google Tag Manager, as the owner supplied it (2026-12-18).
 GTM = """<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TBBNJP25"></script>
@@ -226,7 +226,9 @@ def price_text(o):
         return "0 EUR"
     if "once" in o and o["once"]:
         return f"{o['once']} EUR once"
-    return f"{o['month']:,} EUR per month, or {o['year']:,} EUR per year"
+    if "month" not in o:
+        return "Ask sales"
+    return f"{o['month']:,} EUR per domain a month, or {o['year']:,} EUR per domain a year"
 
 
 CTA = {"en": ("Check your site free", "Choose {}", "See all prices"),
@@ -616,18 +618,12 @@ def home():
     return hero + (PAST_USERS if SHOW_PAST_USERS else "") + how + cards + checks + ladder + band("Check your site free.", "free")
 
 
-PLAN_ROWS = {
-    "free": [("Crawl", "When you press Crawl now"), ("Fix steps", "Every finding"), ("Assistant", "Connector")],
-    "golive": [("Pages", "Up to 500"), ("Crawl", "At once"), ("Fix list", "In launch order")],
-    "watch": [("Pages", "500 a month"), ("Crawl", "Every month"), ("Changes", "Since last crawl"), ("Fixes", "Verified")],
-    "evidence": [("Pages", "1,000 a month"), ("Crawl", "Every month"), ("Evidence file", "Dated"), ("Law links", "Per finding")],
-    "portfolio": [("Pages", "5,000 a month"), ("Sites", "Many, side by side"), ("Evidence", "Per client"), ("Crawl", "Every month")],
-}
 FAQ = [("What do I need?", "An account on app.sitefig.net and an AI app that supports remote MCP connectors, such as Claude. A paid assistant plan is recommended for large sites."),
-       ("Is it free?", "Yes. The free plan checks all seven areas and starts when you press Crawl now. Upgrade when you want more pages or a monthly crawl."),
+       ("What does per domain mean?", "Each domain you add is one subscription. A plan covers the pages of that domain up to the limit shown on the plan."),
+       ("What happens after the 7 days?", "To get more data, connect Google Analytics and Search Console. Or choose a paid plan for a monthly crawl and more pages."),
        ("Can I cancel?", "Yes, in one click. You decide each month or each year whether to stay."),
+       ("Monthly or yearly?", "Yearly gives you 12 months for the price of 9. Watch is 171 EUR instead of 228, Evidence 441 EUR instead of 588, per domain."),
        ("Is the go-live check credited?", "Yes. The 49 EUR counts in full toward a yearly plan, so you never pay twice."),
-       ("Monthly or yearly?", "Yearly gives you 12 months for the price of 10. Watch is 190 EUR instead of 228, Evidence 790 instead of 948, Portfolio 1,990 instead of 2,388."),
        ("Do you keep my data?", "We keep your results in your account until you delete the project or the account. See what we keep."),
        ("What does an evidence file prove?", "It is a dated record of what was checked and found. It does not certify compliance.")]
 
@@ -658,31 +654,54 @@ def faq_section(faq):
     return win("FAQ", f'<div class="pad-lg stack"><h2>Questions</h2>{flt}<div id="faq-list" class="faq-list">{items}</div></div>') + FAQ_JS
 
 
+FEATURES = {
+    "free": ["All seven audit areas", "10 pages per domain", "7 days to try it", "A connector for your AI assistant", "Fix steps for every finding",
+             "After 7 days, connect Google Analytics and Search Console to get more data"],
+    "watch": ["All seven audit areas", "Up to 500 pages per domain", "A fresh crawl every month", "What changed since the last crawl", "Fix verification",
+              "Google Analytics and Search Console data"],
+    "evidence": ["Everything in Watch", "Up to 1,000 pages per domain", "A dated evidence file with every crawl",
+                 "Findings linked to the standard or law article they relate to"],
+}
+
+
+def money(v):
+    return f"€{v:,.2f}".replace(".00", "")
+
+
 def pricing():
     cards = ""
-    for o in OFFERS["offers"]:
-        pref = o["id"] == "watch"
-        price = f'€{o["once"] if o["id"] == "golive" else o.get("month", 0)}'
-        unit = "once" if o["id"] == "golive" else ("" if o["id"] == "free" else "/month")
-        extra = [("Yearly", f'€{o["year"]:,} · 2 months free')] if "year" in o else []
-        rows = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in PLAN_ROWS[o["id"]] + extra)
+    for pid in ("free", "watch", "evidence"):
+        o = BY[pid]
+        pref = pid == "watch"
         badge = '<span class="badge" data-tone="accent" data-dot>Our pick</span>' if pref else ""
-        soon = ""
-        label = "Start free" if o["id"] == "free" else f"Choose {o['name']}"
-        variant = "" if pref or o["id"] == "free" else ' data-variant="secondary"'
+        if pid == "free":
+            price = (f'<p class="price">€0 <small>for 7 days</small></p>'
+                     f'<p class="price-sub">Then connect Google Analytics and Search Console to get more data.</p>')
+            go = f'<a class="btn" data-full href="{APP}/signup/">Start free</a>'
+        else:
+            m, y = o["month"], o["year"]
+            price = (f'<p class="price">{money(y / 12)} <small>per domain, per month</small></p>'
+                     f'<p class="price-sub"><strong>Billed yearly: {money(y)}.</strong> 3 months free, you save {money(m * 12 - y)}.</p>'
+                     f'<p class="muted">Or pay monthly: {money(m)} per domain.</p>')
+            go = (f'<a class="btn" data-full{"" if pref else " data-variant=\"secondary\""} href="{APP}/signup/">Choose {e(o["name"])}</a>'
+                  f'<a class="mono" href="/{pid}/">See what is included</a>')
+        feats = "".join(f"<li>{e(f)}</li>" for f in FEATURES[pid])
         cards += (f'<li class="bev plan{" pref" if pref else ""}"><div class="tb"><span>Plan</span>{SQ}</div><div class="pad">'
                   f'<div class="actions" style="justify-content:space-between;min-height:24px"><h2>{e(o["name"])}</h2>{badge}</div>'
-                  f'<p class="mono muted" style="margin:0">For {e(o["for"])}</p>'
-                  f'<p class="price">{price} <small>{e(unit)}</small></p><dl class="ins kv">{rows}</dl>'
-                  f'<div class="go">{soon}<a class="btn" data-full{variant} href="{APP}/signup/">{label}</a>'
-                  f'<a class="mono" href="{"/" if o["id"] == "free" else "/" + ("go-live" if o["id"] == "golive" else o["id"]) + "/"}">See what is included</a></div></div></li>')
+                  f'<p class="mono muted" style="margin:0">For {e(o["for"])}</p>{price}'
+                  f'<ul class="features">{feats}</ul><div class="go">{go}</div></div></li>')
     head = ('<section class="row hero" style="align-items:flex-end;justify-content:space-between"><div class="col" style="gap:var(--space-4)">'
-            '<h1>Find problems before your visitors do.</h1><p class="lead">Every plan checks all seven areas. Start free today. Pay once before a launch, or monthly so nothing slips back in unseen.</p><p class="muted">All prices include VAT.</p></div>'
-            '<div class="ins actions" style="padding:var(--space-3) var(--space-4)"><span class="mono">Pay for 10 months. Use 12.</span></div></section>')
+            '<h1>Find problems before your visitors do.</h1><p class="lead">Every plan checks all seven areas, and you pay per domain. Start free for 7 days. '
+            'Pay yearly and get 3 months free.</p><p class="muted">All prices include VAT.</p></div>'
+            '<div class="ins actions" style="padding:var(--space-3) var(--space-4)"><span class="mono">Pay for 9 months. Use 12.</span></div></section>')
     faq = faq_section(FAQ)
-    custom = (f'<section class="bev band"><div><h2>Need a custom plan?</h2><p>More sites or a bigger crawl budget: tell us what you run.</p></div>'
-              f'<a class="btn" data-variant="secondary" data-size="lg" href="mailto:support@sitefig.eu">support@sitefig.eu</a></section>')
-    return head + f'<ul class="grid" style="align-items:stretch">{cards}</ul>' + win("Included in every plan", modules_grid()) + faq + custom
+    ent = (f'<section class="bev band"><div><h2>Do you look after many domains?</h2><p>Enterprise: a bigger crawl budget, all client sites side by side and evidence per client.</p></div>'
+           f'<div class="band-cta"><a class="btn" data-size="lg" href="mailto:support@sitefig.eu?subject=Enterprise%20plan">Ask sales</a>'
+           f'<a class="mono" href="/portfolio/">About Enterprise</a></div></section>')
+    addon = win("Add-on", f'<div class="pad"><h2>Go-live check</h2><p>One crawl of up to 500 pages before a launch, {price_text(BY["golive"])}. '
+                f'It counts toward a yearly plan, so you never pay twice.</p><p><a href="/go-live/">See the Go-live check</a></p></div>')
+    return head + f'<ul class="grid" style="align-items:stretch">{cards}</ul>' + ent + addon + win("Included in every plan", modules_grid()) + faq
+
 
 
 STORY_PAGES = {
@@ -726,12 +745,22 @@ def story_page(slug):
     o = BY[d["plan"]]
     s = APP + "/signup/"
     nxt_slug, nxt_text = d["nxt"]
+    if o["id"] == "portfolio":
+        cta_html = '<a class="btn" data-size="lg" href="mailto:support@sitefig.eu?subject=Enterprise%20plan">Ask sales</a>'
+        hint, price, sub = "Prices include VAT.", '<p class="price">Ask sales</p>', "Priced on request."
+    elif o["id"] == "golive":
+        cta_html = f'<a class="btn" data-size="lg" href="{s}">Choose {e(o["name"])}</a>'
+        hint, price, sub = "Prices include VAT. One payment, no subscription.", f'<p class="price">{money(o["once"])} <small>once</small></p>', "Counts toward a yearly plan, so you never pay twice."
+    else:
+        cta_html = f'<a class="btn" data-size="lg" href="{s}">Choose {e(o["name"])}</a>'
+        hint = "Prices include VAT. Cancel in one click."
+        price = f'<p class="price">{money(o["year"] / 12)} <small>per domain, per month</small></p>'
+        sub = f'Billed yearly: {money(o["year"])}. 3 months free. Or {money(o["month"])} a month.'
     hero = (f'<section class="row hero"><div class="col" style="justify-content:center;gap:var(--space-6)"><h1>{e(d["h1"])}</h1>'
-            f'<p class="lead">{e(d["lead"])}</p><div class="actions"><a class="btn" data-size="lg" href="{s}">Choose {e(o["name"])}</a>'
-            f'<span class="mono muted">{"Prices include VAT. One payment, no subscription." if o["id"] == "golive" else "Prices include VAT. Cancel in one click."}</span></div></div>'
+            f'<p class="lead">{e(d["lead"])}</p><div class="actions">{cta_html}<span class="mono muted">{e(hint)}</span></div></div>'
             f'<div class="bev plan" style="flex:1 1 340px;align-self:center"><div class="tb"><span>Plan</span>{SQ}</div><div class="pad">'
-            f'<h2>{e(o["name"])}</h2><p class="mono muted" style="margin:0">For {e(o["for"])}</p><p class="price">€{o["once"] if o["id"] == "golive" else o["month"]} <small>{"once" if o["id"] == "golive" else "/month"}</small></p>'
-            f'<p class="mono muted" style="margin:0">{e("Counts toward a yearly plan, so you never pay twice." if o["id"] == "golive" else f"Or €{o[chr(121) + chr(101) + chr(97) + chr(114)]:,} a year: 2 months free.")}</p></div></div></section>')
+            f'<h2>{e(o["name"])}</h2><p class="mono muted" style="margin:0">For {e(o["for"])}</p>{price}'
+            f'<p class="mono muted" style="margin:0">{e(sub)}</p></div></div></section>')
     who = win("Audience", f'<div class="pad-lg col"><h2>Who it is for.</h2><p>{e(d["who"])}</p></div>')
     gets = win("Included", '<div class="pad-lg col"><h2>What you get.</h2><ul class="plain" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--space-2);font-family:var(--font-mono);font-size:var(--text-sm)">'
                + "".join(f"<li>■ {e(g)}</li>" for g in d["gets"]) + "</ul></div>")

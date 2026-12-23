@@ -44,4 +44,4 @@ If you publish a statement, make sure it matches the site. A claim of full confo
 
 sus.bot runs several accessibility scanners and grades a failure by [how many report it](/checks/accessibility-automated/). It gives a [status per success criterion](/checks/accessibility-compliance-view/), lists [items for a person to review](/checks/accessibility-needs-review/) and compares [your statement with the findings](/checks/accessibility-conflict-statement-vs-findings/).
 
-The [Evidence plan](/evidence/) produces a dated evidence file with each crawl and links findings to the standard or article they relate to: €79 a month or €790 a year, including VAT, for 1,000 pages a month. It is a record of what was tested and found. It is not a certificate. More on [pricing](/pricing/).
+The [Evidence plan](/evidence/) produces a dated evidence file with each crawl and links findings to the standard or article they relate to: €49 per domain a month or €441 a year, including VAT, for 1,000 pages a month. It is a record of what was tested and found. It is not a certificate. More on [pricing](/pricing/).

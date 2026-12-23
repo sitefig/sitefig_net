@@ -45,6 +45,6 @@ Attach the report to a short message with the one item you want a decision on. A
 
 ## Where the data comes from
 
-With [Portfolio](/portfolio/), sus.bot checks 5,000 pages a month with all client sites side by side and includes everything in the Evidence plan, for €199 a month or €1,990 a year, including VAT. Your AI assistant reads the results, so you can ask "draft the four parts for this client" and then correct the draft. Check that sending client findings to the assistant's model provider fits your agreements.
+With [Portfolio](/portfolio/), sus.bot checks 5,000 pages a month with all client sites side by side and includes everything in the Evidence plan. Ask sales for a price. Your AI assistant reads the results, so you can ask "draft the four parts for this client" and then correct the draft. Check that sending client findings to the assistant's model provider fits your agreements.
 
 The history comes from [finding lifecycle](/checks/qa-finding-lifecycle/) and [score](/checks/qa-score/) checks. Plans are on [pricing](/pricing/), and [one list for many client sites](/blog/one-list-for-many-client-sites/) covers how to set priorities across them.

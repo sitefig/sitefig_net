@@ -35,9 +35,9 @@ Findings that relate to a law or standard link to the article. An automated chec
 | --- | --- | --- |
 | Free | anyone | 0 |
 | Go-live check | someone about to launch | 49 once, up to 500 pages |
-| Watch | site owners after launch | 19 a month or 190 a year, 500 pages |
-| Evidence | privacy and compliance owners | 79 a month or 790 a year, 1,000 pages, dated evidence file |
-| Portfolio | agencies | 199 a month or 1,990 a year, 5,000 pages, all client sites side by side |
+| Watch | site owners after launch | 19 a month or 171 a year, 500 pages |
+| Evidence | privacy and compliance owners | 49 a month or 441 a year, 1,000 pages, dated evidence file |
+| Enterprise | agencies | price on request, 5,000 pages, all client sites side by side |
 
 Prices include VAT. The 49 EUR of a go-live check counts toward a yearly plan, so you never pay twice.
 
