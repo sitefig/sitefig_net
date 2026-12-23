@@ -627,7 +627,8 @@ FEATURES = {
 
 
 def money(v):
-    return f"€{v:,.2f}".replace(".00", "")
+    text = f"{v:,.2f}".replace(",", "").replace(".00", "")
+    return "€" + text.replace(".", ",")   # euro with a decimal comma
 
 
 def plan_cards():
