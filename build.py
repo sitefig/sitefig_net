@@ -87,7 +87,7 @@ def start_form(kind):
     i = f"domain-{kind}"
     return (f'<form class="start start--{kind}" action="{APP}/signup/" method="get" novalidate>'
             f'<label class="sr-only" for="{i}">Your website address</label>'
-            f'<input id="{i}" class="field start-input" name="site" type="text" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="yourshop.com" aria-describedby="{i}-msg">'
+            f'<input id="{i}" class="field start-input" name="site" type="text" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Enter yourdomain.com here" aria-describedby="{i}-msg">'
             f'<button class="btn" data-size="sm" type="submit">Start free</button>'
             f'<p id="{i}-msg" class="start-msg" role="status" hidden></p></form>')
 
@@ -97,19 +97,19 @@ START_JS = r"""<script>
 var FIX={con:'com',cmo:'com',ocm:'com',comm:'com',vom:'com',ney:'net',ner:'net',ogr:'org',orgg:'org'};
 function check(raw){
  var s=raw.trim().toLowerCase(),note='';
- if(!s)return{err:'Enter your website address, for example yourshop.com.'};
- if(s.indexOf('@')>-1)return{err:'That looks like an email address. Enter the site address, for example yourshop.com.'};
- if(/\s/.test(s))return{err:'Remove the spaces. Enter one address, for example yourshop.com.'};
+ if(!s)return{err:'Enter your website address, for example yourdomain.com.'};
+ if(s.indexOf('@')>-1)return{err:'That looks like an email address. Enter the site address, for example yourdomain.com.'};
+ if(/\s/.test(s))return{err:'Remove the spaces. Enter one address, for example yourdomain.com.'};
  s=s.replace(/^[a-z][a-z0-9+.-]*:\/+/,'');
  s=s.split(/[\/?#]/)[0];
  if(/:\d+$/.test(s)){s=s.replace(/:\d+$/,'');note='We left out the port number. '}
- if(s.indexOf(':')>-1)return{err:'That address has a stray colon. Enter it like yourshop.com.'};
+ if(s.indexOf(':')>-1)return{err:'That address has a stray colon. Enter it like yourdomain.com.'};
  if(s.indexOf(',')>-1)return{err:'Use a dot, not a comma, between the parts of the address.'};
  s=s.replace(/\.+$/,'');
- if(!s)return{err:'Enter your website address, for example yourshop.com.'};
- if(/^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(s))return{err:'Enter a domain name such as yourshop.com, not an IP address.'};
+ if(!s)return{err:'Enter your website address, for example yourdomain.com.'};
+ if(/^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(s))return{err:'Enter a domain name such as yourdomain.com, not an IP address.'};
  if(s==='localhost'||/\.(local|internal|test|invalid|localhost)$/.test(s))return{err:'That address is not on the public internet. Enter a public domain.'};
- var h;try{h=new URL('http://'+s).hostname}catch(e){return{err:'That is not a valid address. Use letters, digits, hyphens and dots, for example yourshop.com.'}}
+ var h;try{h=new URL('http://'+s).hostname}catch(e){return{err:'That is not a valid address. Use letters, digits, hyphens and dots, for example yourdomain.com.'}}
  if(h.length>253)return{err:'That address is too long.'};
  var parts=h.split('.');
  if(parts.length<2)return{err:'Add the ending of the address, for example .com or .be.'};
