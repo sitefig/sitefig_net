@@ -491,13 +491,6 @@ def blog():
     return len(posts)
 
 
-MODS = [("search", "Search", "Titles, canonical tags, redirects, indexability, sitemaps", "/seo/"),
-        ("file-text", "Content", "Quality checks on what you publish", "/content/"),
-        ("unlink", "Quality", "Broken links, 404 pages, prices that disagree", "/qa/"),
-        ("accessibility", "Accessibility", "WCAG checks, page by page", "/accessibility/"),
-        ("shield-check", "Privacy", "Consent, cookies and trackers", "/privacy-audit/"),
-        ("lock-keyhole", "Security", "TLS, HTTPS, headers, exposed files", "/security/"),
-        ("sparkles", "AI readiness", "AI crawlers in robots.txt, llms.txt", "/ai-readiness/")]
 MODDATA = json.loads((HERE / "content" / "modules.json").read_text())
 ALT = {
     "seo": "Man in a knit sweater and glasses standing at a desk, a large monitor in front of him showing site structure diagrams, colleagues working behind him.",
@@ -509,11 +502,6 @@ ALT = {
     "ai-readiness": "Man in a dark suit working on a laptop at a desk in a high-rise office, tall windows with a city view behind him.",
 }
 CAPTION = "Illustration made with AI. The person shown is not a customer."
-
-
-def modules_grid():
-    return '<ul class="cells">' + "".join(
-        f'<li><span class="hd">{icon(i)}<b><a href="{h}">{e(n)}</a></b></span><small>{e(w)}</small></li>' for i, n, w, h in MODS) + "</ul>"
 
 
 def figure(key):
@@ -565,14 +553,6 @@ def module_pages():
         page(path, m["title"], m["description"], body)
 
 
-STORIES = [
-    ("go-live", "golive", "Can you launch?", "Check up to 500 pages before the site goes live."),
-    ("watch", "watch", "What changed since last month?", "A fresh crawl every month, with what is new, fixed and back."),
-    ("evidence", "evidence", "Can you show what you checked, and when?", "A dated evidence file with every crawl."),
-    ("portfolio", "portfolio", "Do you look after many sites?", "All client sites side by side in one view."),
-]
-
-
 # Set True to show the past users strip again. While False the strip and the logo files are left out of docs/.
 SHOW_PAST_USERS = False
 PAST_USERS = ('<section class="stack strip"><h2>Past users of Sitefig</h2><ul class="logos">'
@@ -595,27 +575,9 @@ def home():
             'Connect the results to Claude or another MCP app, then ask what is wrong, what to fix first and whether the fix worked.</p>'
             f'<div class="actions"><a class="btn" data-size="lg" href="{s}">Check your site free</a></div></div>'
             f'<div class="col" style="flex:1 1 400px;align-self:center">{chat}</div></section>')
-    steps = ["Create a free account and add your domain.", "Press Crawl now. We crawl the public pages and run the checks.",
-             f"Add the connector {APP}/mcp to Claude or another MCP app and sign in.", "Ask what to fix first."]
-    how = win("How it works", '<div class="row pad-lg" style="align-items:center"><div class="col"><h2>From crawl to fix list in four steps.</h2>'
-              '<p>Every finding comes with the pages it affects, why it matters and fix steps. You get the business wording and the IT wording of each finding.</p></div>'
-              '<ol class="ins col" style="flex:2 1 460px;margin:0;padding:var(--space-6) var(--space-6) var(--space-6) 2.6rem;gap:var(--space-3);font-family:var(--font-mono);font-size:var(--text-sm)">'
-              + "".join(f"<li>{e(t)}</li>" for t in steps) + "</ol></div>")
-    cards = ('<section class="grid">'
-             + win("Free", '<div class="pad"><h3>All seven areas, free.</h3><p>The free plan covers search, content, quality, accessibility, privacy, security and AI readiness. It starts when you press Crawl now.</p></div>')
-             + win("Ask", '<div class="pad"><h3>Ask in plain language.</h3><ul class="plain" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--space-2);font-family:var(--font-mono);font-size:var(--text-sm)">'
-                   "<li>■ What should I fix first, and why?</li><li>■ Did today's release break anything?</li><li>■ Which trackers load before consent?</li><li>■ Can AI crawlers read this site?</li></ul></div>")
-             + win("Your data", '<div class="pad"><h3>Your data stays yours.</h3><p>Results stay in your account until you delete the project or the account. Keys, connections, DNS records, team members, billing and deletions are handled in the app only.</p>'
-                   '<p><a href="/your-data/">What we keep</a></p></div>')
-             + "</section>")
-    checks = win("What gets checked", modules_grid())
-    nxt = "".join(
-        f'<li class="bev plan"><div class="tb"><span>Plan</span>{SQ}</div><div class="pad"><h3>{e(q)}</h3><p>{e(t)}</p>'
-        f'<p class="mono muted">{e(price_text(BY[plan]))}</p><div class="go"><a class="btn" data-variant="secondary" data-full href="/{slug}/">See {e(BY[plan]["name"])}</a></div></div></li>'
-        for slug, plan, q, t in STORIES)
-    ladder = (f'<section class="col"><h2>Four more questions, four more plans.</h2>'
-              f'<p class="muted mono">Prices include VAT.</p><ul class="grid grid4" style="align-items:stretch">{nxt}</ul></section>')
-    return hero + (PAST_USERS if SHOW_PAST_USERS else "") + how + cards + checks + ladder + band("Check your site free.", "free")
+    plans = ('<section class="stack"><h2>Start free. Pay when you want more.</h2>'
+             '<p class="muted">Prices are per domain and include VAT. <a href="/pricing/">Compare the plans</a></p></section>' + plan_cards())
+    return hero + plans + band("Check your site free.", "free")
 
 
 FAQ = [("What do I need?", "An account on app.sitefig.net and an AI app that supports remote MCP connectors, such as Claude. A paid assistant plan is recommended for large sites."),
@@ -668,7 +630,7 @@ def money(v):
     return f"€{v:,.2f}".replace(".00", "")
 
 
-def pricing():
+def plan_cards():
     cards = ""
     for pid in ("free", "watch", "evidence"):
         o = BY[pid]
@@ -690,6 +652,10 @@ def pricing():
                   f'<div class="actions" style="justify-content:space-between;min-height:24px"><h2>{e(o["name"])}</h2>{badge}</div>'
                   f'<p class="mono muted" style="margin:0">For {e(o["for"])}</p>{price}'
                   f'<ul class="features">{feats}</ul><div class="go">{go}</div></div></li>')
+    return f'<ul class="grid" style="align-items:stretch">{cards}</ul>'
+
+
+def pricing():
     head = ('<section class="row hero" style="align-items:flex-end;justify-content:space-between"><div class="col" style="gap:var(--space-4)">'
             '<h1>Find problems before your visitors do.</h1><p class="lead">Every plan checks all seven areas, and you pay per domain. Start free for 7 days. '
             'Pay yearly and get 3 months free.</p><p class="muted">All prices include VAT.</p></div>'
@@ -698,9 +664,7 @@ def pricing():
     ent = (f'<section class="bev band"><div><h2>Do you look after many domains?</h2><p>Enterprise: a bigger crawl budget, all client sites side by side and evidence per client.</p></div>'
            f'<div class="band-cta"><a class="btn" data-size="lg" href="mailto:support@sitefig.eu?subject=Enterprise%20plan">Ask sales</a>'
            f'<a class="mono" href="/portfolio/">About Enterprise</a></div></section>')
-    addon = win("Add-on", f'<div class="pad"><h2>Go-live check</h2><p>One crawl of up to 500 pages before a launch, {price_text(BY["golive"])}. '
-                f'It counts toward a yearly plan, so you never pay twice.</p><p><a href="/go-live/">See the Go-live check</a></p></div>')
-    return head + f'<ul class="grid" style="align-items:stretch">{cards}</ul>' + ent + addon + win("Included in every plan", modules_grid()) + faq
+    return head + plan_cards() + ent + faq
 
 
 
