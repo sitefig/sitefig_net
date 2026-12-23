@@ -778,7 +778,7 @@ def story_page(slug):
 def fixed_pages(live):
     page("/", "Website audits your AI assistant can read", "SEO, quality, accessibility, privacy and security checks, connected to the AI assistant you already use.", home())
     module_pages()
-    page("/pricing/", "Pricing", "Free to start. Go-live check 49 EUR once, Watch 19, Evidence 79, Portfolio 199 EUR per month, including VAT.", pricing())
+    page("/pricing/", "Pricing", "Priced per domain. Free for 7 days, then 19 or 49 EUR a month, with 3 months free when you pay yearly. Enterprise on request. Prices include VAT.", pricing())
     for slug in STORY_PAGES:
         story_page(slug)
     for x in json.loads((HERE / "content" / "landing.json").read_text()):
