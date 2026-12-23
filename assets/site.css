@@ -147,6 +147,7 @@ p a:not(.btn),li a:not(.btn),dd a{text-decoration:underline;text-underline-offse
 .chat .bot{align-self:flex-start;border:1px solid var(--sb-line);display:flex;flex-direction:column;gap:var(--space-2)}
 .chat .bot p{margin:0}
 .chat .bot ol{margin:0;padding-left:1.3rem;display:flex;flex-direction:column;gap:var(--space-1)}
+.chat .bot li::marker{color:var(--sb-vermillion);font-weight:var(--weight-bold)}
 .chat .tool{margin:0;align-self:flex-start;font:var(--text-xs) var(--font-mono);color:var(--text-muted);padding:0 var(--space-2)}
 .chat figcaption{padding:var(--space-2) var(--space-4) var(--space-3);font:var(--text-xs) var(--font-mono);color:var(--text-muted)}
 
@@ -226,27 +227,3 @@ main>section:is(.hero,.col,.stack),main>.hero{background:var(--sb-white);padding
 .menu-close:focus-visible{outline-color:var(--sb-white)}
 .menu-panel .pad{padding:var(--space-6) var(--space-5) var(--space-12)}
 .menu-list a{font-size:var(--text-lg);min-height:52px}
-
-/* graphics: decorative SVG, 90s silhouettes and paint drops (Okabe-Ito colours) */
-.art{display:block;fill:currentColor;flex:none}
-.hero-chat{position:relative;isolation:isolate}
-.art-splat{position:absolute;top:-28px;right:-26px;width:120px;height:auto;color:var(--sb-vermillion);z-index:-1;animation:drop-in .5s var(--ease-out) both}
-.hero-art{display:flex;align-items:flex-end;justify-content:flex-end;gap:var(--space-3);margin-top:calc(var(--space-2) * -1)}
-.art-person{width:150px;height:auto;color:var(--sb-ink)}
-.art-drop{width:22px;height:auto;color:var(--sb-blue);margin-bottom:8px}
-.chat .bot ol{list-style:none;padding-left:0}
-.chat .bot li{display:flex;align-items:center;gap:var(--space-2)}
-.splat-dot{width:16px;height:16px;color:var(--sb-vermillion)}
-.plan-art{width:48px;height:48px;color:var(--c,var(--sb-ink));margin-bottom:calc(var(--space-2) * -1)}
-.band-cta{display:flex;align-items:center;gap:var(--space-4)}
-.band-arrow{width:48px;height:auto;color:var(--sb-ink)}
-.drip{width:100%;height:26px}
-.drip--v{color:var(--sb-vermillion)}
-.drip--b{color:var(--sb-blue)}
-@keyframes drop-in{from{transform:translateY(-14px) scale(.92);opacity:0}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.art-splat{animation:none}}
-@media (max-width:47.99rem){.art-splat,.hero-art,.band-arrow{display:none}}
-.band>.band-cta{flex:0 0 auto;flex-direction:row;align-items:center}
-.art-splat{top:-44px;right:-30px;width:170px}
-.hero-art{position:relative}
-.art-splat{top:auto;bottom:-6px;right:26px;width:150px}

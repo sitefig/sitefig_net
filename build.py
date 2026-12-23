@@ -40,15 +40,6 @@ def icon(name):
     return f'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{inner.strip()}</svg>'
 
 
-
-def art(name, cls=""):
-    """Decorative SVG from assets/art, inline, hidden from assistive technology."""
-    svg = (ASSETS / "art" / f"{name}.svg").read_text().strip()
-    return svg.replace("<svg ", f'<svg class="art {cls}" aria-hidden="true" focusable="false" ', 1)
-
-
-PLAN_ART = {"free": "drop", "golive": "rocket", "watch": "eye", "evidence": "stamp", "portfolio": "windows"}
-
 WORDS = {
     "en": {"skip": "Skip to main content", "main": "Main", "footer": "Footer", "vat": "Prices include VAT."},
     "nl": {"skip": "Ga naar de inhoud", "main": "Hoofdmenu", "footer": "Voettekst", "vat": "Prijzen zijn inclusief btw."},
@@ -473,7 +464,7 @@ def check_pages(audits, rules, mapping):
 
 def band(title, plan, lang="en"):
     return (f'<section class="bev band"><div><h2>{e(title)}</h2></div>'
-            f'<div class="band-cta">{art("arrow", "band-arrow")}<a class="btn" data-size="lg" href="{start(plan)}">{e(CTA[lang][0])}</a></div></section>')
+            f'<a class="btn" data-size="lg" href="{start(plan)}">{e(CTA[lang][0])}</a></section>')
 
 
 def blog():
@@ -593,7 +584,7 @@ def home():
             '<p class="msg me"><span class="who">You</span>What should I fix first?</p>'
             '<p class="tool"><span aria-hidden="true">&#9656;</span> Read from sus.bot: incidents of your latest crawl</p>'
             '<div class="msg bot"><span class="who">Assistant</span><p>Start with what keeps pages out of search:</p>'
-            '<ol>' + ''.join(f'<li>{art("splat-b", "splat-dot")}<span>{t}</span></li>' for t in ['Pages set to noindex by their template', 'A sitemap that lists URLs returning 404', 'Analytics that load before the visitor chooses']) + '</ol>'
+            '<ol><li>Pages set to noindex by their template</li><li>A sitemap that lists URLs returning 404</li><li>Analytics that load before the visitor chooses</li></ol>'
             '<p>I can write the ticket for the first one.</p></div></div>'
             '<figcaption>Example conversation, not real data.</figcaption></figure>')
     hero = (f'<section class="row hero"><div class="col" style="justify-content:center;gap:var(--space-6)">'
@@ -601,7 +592,7 @@ def home():
             '<p class="lead">Your AI assistant is good at planning and writing, but it cannot see your website. sus.bot crawls your site and checks it on 156 points. '
             'Connect the results to Claude or another MCP app, then ask what is wrong, what to fix first and whether the fix worked.</p>'
             f'<div class="actions"><a class="btn" data-size="lg" href="{s}">Check your site free</a></div></div>'
-            f'<div class="col hero-chat" style="flex:1 1 400px;align-self:center">{chat}<div class="hero-art">{art("splat-a", "art-splat")}{art("person-laptop", "art-person")}{art("drop", "art-drop")}</div></div></section>')
+            f'<div class="col" style="flex:1 1 400px;align-self:center">{chat}</div></section>')
     steps = ["Create a free account and add your domain.", "Press Crawl now. We crawl the public pages and run the checks.",
              f"Add the connector {APP}/mcp to Claude or another MCP app and sign in.", "Ask what to fix first."]
     how = win("How it works", '<div class="row pad-lg" style="align-items:center"><div class="col"><h2>From crawl to fix list in four steps.</h2>'
@@ -617,12 +608,12 @@ def home():
              + "</section>")
     checks = win("What gets checked", modules_grid())
     nxt = "".join(
-        f'<li class="bev plan"><div class="tb"><span>Plan</span>{SQ}</div><div class="pad">{art(PLAN_ART[plan], "plan-art")}<h3>{e(q)}</h3><p>{e(t)}</p>'
+        f'<li class="bev plan"><div class="tb"><span>Plan</span>{SQ}</div><div class="pad"><h3>{e(q)}</h3><p>{e(t)}</p>'
         f'<p class="mono muted">{e(price_text(BY[plan]))}</p><div class="go"><a class="btn" data-variant="secondary" data-full href="/{slug}/">See {e(BY[plan]["name"])}</a></div></div></li>'
         for slug, plan, q, t in STORIES)
     ladder = (f'<section class="col"><h2>Four more questions, four more plans.</h2>'
               f'<p class="muted mono">Prices include VAT.</p><ul class="grid grid4" style="align-items:stretch">{nxt}</ul></section>')
-    return hero + (PAST_USERS if SHOW_PAST_USERS else "") + art("drip-edge", "drip drip--v") + how + cards + checks + art("drip-edge", "drip drip--b") + ladder + band("Check your site free.", "free")
+    return hero + (PAST_USERS if SHOW_PAST_USERS else "") + how + cards + checks + ladder + band("Check your site free.", "free")
 
 
 PLAN_ROWS = {
@@ -680,7 +671,7 @@ def pricing():
         label = "Start free" if o["id"] == "free" else f"Choose {o['name']}"
         variant = "" if pref or o["id"] == "free" else ' data-variant="secondary"'
         cards += (f'<li class="bev plan{" pref" if pref else ""}"><div class="tb"><span>Plan</span>{SQ}</div><div class="pad">'
-                  f'{art(PLAN_ART[o["id"]], "plan-art")}<div class="actions" style="justify-content:space-between;min-height:24px"><h2>{e(o["name"])}</h2>{badge}</div>'
+                  f'<div class="actions" style="justify-content:space-between;min-height:24px"><h2>{e(o["name"])}</h2>{badge}</div>'
                   f'<p class="mono muted" style="margin:0">For {e(o["for"])}</p>'
                   f'<p class="price">{price} <small>{e(unit)}</small></p><dl class="ins kv">{rows}</dl>'
                   f'<div class="go">{soon}<a class="btn" data-full{variant} href="{APP}/signup/">{label}</a>'
@@ -739,7 +730,7 @@ def story_page(slug):
             f'<p class="lead">{e(d["lead"])}</p><div class="actions"><a class="btn" data-size="lg" href="{s}">Choose {e(o["name"])}</a>'
             f'<span class="mono muted">{"Prices include VAT. One payment, no subscription." if o["id"] == "golive" else "Prices include VAT. Cancel in one click."}</span></div></div>'
             f'<div class="bev plan" style="flex:1 1 340px;align-self:center"><div class="tb"><span>Plan</span>{SQ}</div><div class="pad">'
-            f'{art(PLAN_ART[d["plan"]], "plan-art")}<h2>{e(o["name"])}</h2><p class="mono muted" style="margin:0">For {e(o["for"])}</p><p class="price">€{o["once"] if o["id"] == "golive" else o["month"]} <small>{"once" if o["id"] == "golive" else "/month"}</small></p>'
+            f'<h2>{e(o["name"])}</h2><p class="mono muted" style="margin:0">For {e(o["for"])}</p><p class="price">€{o["once"] if o["id"] == "golive" else o["month"]} <small>{"once" if o["id"] == "golive" else "/month"}</small></p>'
             f'<p class="mono muted" style="margin:0">{e("Counts toward a yearly plan, so you never pay twice." if o["id"] == "golive" else f"Or €{o[chr(121) + chr(101) + chr(97) + chr(114)]:,} a year: 2 months free.")}</p></div></div></section>')
     who = win("Audience", f'<div class="pad-lg col"><h2>Who it is for.</h2><p>{e(d["who"])}</p></div>')
     gets = win("Included", '<div class="pad-lg col"><h2>What you get.</h2><ul class="plain" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--space-2);font-family:var(--font-mono);font-size:var(--text-sm)">'
